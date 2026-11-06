@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useSearch } from "wouter";
 import { ArrowRight } from "lucide-react";
 import { PageHead, wrap } from "@/components/site";
-import { CONTACT_EMAIL, PURPOSES, buildInquiry, findPurpose, mailto, useSeo, type PurposeSlug } from "@/lib/site";
+import { CONTACT_EMAIL, FOUNDERS, PURPOSES, buildInquiry, findPurpose, mailto, useSeo, type PurposeSlug } from "@/lib/site";
 
 export default function Contact() {
   useSeo(
@@ -34,7 +34,7 @@ export default function Contact() {
             <p>
               Whether you are considering a land opportunity, a potential partnership, or future residence ownership, we welcome thoughtful introductions.
             </p>
-            <a href={`mailto:${CONTACT_EMAIL}`} className="link-quiet mt-8 inline-block pb-1 font-display text-[1.6rem] text-gold sm:text-[2rem]" data-testid="link-contact-email">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="link-quiet email-wrap mt-8 inline-block pb-1 font-display text-[1.6rem] text-gold sm:text-[2rem]" data-testid="link-contact-email">
               {CONTACT_EMAIL}
             </a>
           </>
@@ -108,6 +108,19 @@ export default function Contact() {
                 Opens your email app with a draft addressed to {CONTACT_EMAIL}. Nothing is sent until you choose to send it.
               </p>
               <p className="mt-2 break-words text-[0.75rem] text-ink/45">Subject: {subject}</p>
+            </div>
+            <div className="mt-12">
+              <p className="eyebrow text-gold-deep">Or write to a founder directly</p>
+              <ul className="mt-5">
+                {FOUNDERS.map((f) => (
+                  <li key={f.id} className="flex flex-col gap-1 border-t border-patina/15 py-4 sm:flex-row sm:items-baseline sm:justify-between">
+                    <span className="font-display text-[1.2rem] text-patina">{f.name}</span>
+                    <a href={`mailto:${f.email}`} className="link-quiet email-wrap pb-0.5 text-[0.92rem] text-patina" data-testid={`link-contact-${f.id}`}>
+                      {f.email}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>

@@ -1,26 +1,18 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, X } from "lucide-react";
-import { CONTACT_EMAIL, NAV, STUDY_CAPTION } from "@/lib/site";
+import { CONTACT_EMAIL, NAV, STUDY_CAPTION, brand } from "@/lib/site";
+import { DrawLine, EASE, Frame } from "@/components/motion";
 
-export function Wordmark({ size = "sm", tone = "light" }: { size?: "sm" | "lg"; tone?: "light" | "dark" }) {
-  const lg = size === "lg";
-  return (
-    <span className={`inline-flex flex-col leading-none ${tone === "light" ? "text-ivory" : "text-patina"}`}>
-      <span
-        className="font-display"
-        style={{ fontSize: lg ? "clamp(3.2rem, 7.6vw, 6.5rem)" : "1.35rem", letterSpacing: lg ? "0.14em" : "0.24em", fontWeight: 400 }}
-      >
-        CRYSTAL
-      </span>
-      <span
-        className="font-sans"
-        style={{ fontSize: lg ? "clamp(.7rem, 1.6vw, 1.05rem)" : ".56rem", letterSpacing: lg ? "0.7em" : "0.58em", marginTop: lg ? "0.9rem" : "0.32rem", paddingLeft: "0.1em", fontWeight: 500 }}
-      >
-        ESTATES
-      </span>
-    </span>
-  );
+/** Original lockup (trimmed losslessly, 1441x420). Ivory lettering, so only used on patina. */
+export function Lockup({ className = "h-9" }: { className?: string }) {
+  return <img src={brand("lockup-trim.png")} alt="Crystal Estates" width={1441} height={420} className={`w-auto ${className}`} decoding="async" />;
+}
+
+/** Original crystalline C alone. */
+export function Mark({ className = "h-8", alt = "" }: { className?: string; alt?: string }) {
+  return <img src={brand("c-160.png")} alt={alt} aria-hidden={alt ? undefined : true} width={155} height={160} className={`w-auto ${className}`} decoding="async" />;
 }
 
 export function ArrowLink({
@@ -39,10 +31,10 @@ export function ArrowLink({
   const styles = {
     solid: "bg-patina text-ivory hover:bg-patina-deep",
     gold: "bg-gold text-ink hover:bg-[#c8b598]",
-    light: "border border-ivory/50 text-ivory hover:bg-ivory hover:text-patina",
+    light: "border border-ivory/45 text-ivory hover:bg-ivory hover:text-patina",
     line: "border border-patina/35 text-patina hover:bg-patina hover:text-ivory",
   }[variant];
-  const cls = `cta-arrow inline-flex items-center justify-between gap-5 px-6 py-3.5 text-[0.82rem] tracking-[0.08em] font-medium transition-colors duration-300 ${styles}`;
+  const cls = `cta-arrow btn-press inline-flex min-h-[3.25rem] items-center justify-between gap-6 px-6 py-3.5 text-[0.82rem] font-medium tracking-[0.08em] ${styles}`;
   const inner = (
     <>
       <span>{children}</span>
@@ -62,62 +54,60 @@ export function ArrowLink({
   );
 }
 
+/** Concept image with architectural frame motion and the honest caption. */
 export function StudyFigure({
   src,
   alt,
   className = "",
-  imgClass = "",
-  aspect = "aspect-[4/5]",
+  aspect = "aspect-[2/1]",
   eager,
   tone = "dark",
   position = "center",
+  caption = STUDY_CAPTION,
 }: {
   src: string;
   alt: string;
   className?: string;
-  imgClass?: string;
   aspect?: string;
   eager?: boolean;
   tone?: "dark" | "light";
   position?: string;
+  caption?: string;
 }) {
   return (
     <figure className={className}>
-      <div className={`relative overflow-hidden bg-sand ${aspect}`}>
-        <img
-          src={src}
-          alt={alt}
-          loading={eager ? "eager" : "lazy"}
-          decoding="async"
-          className={`absolute inset-0 h-full w-full object-cover ${imgClass}`}
-          style={{ objectPosition: position }}
-        />
-      </div>
-      <figcaption className={`mt-3 text-[0.72rem] tracking-[0.06em] ${tone === "dark" ? "text-ink/60" : "text-ivory/65"}`}>
-        {STUDY_CAPTION}
-      </figcaption>
+      <Frame src={src} alt={alt} aspect={aspect} position={position} eager={eager} />
+      <figcaption className={`mt-3 text-[0.72rem] tracking-[0.05em] ${tone === "dark" ? "text-ink/60" : "text-ivory/60"}`}>{caption}</figcaption>
     </figure>
   );
 }
 
 function Header() {
   const [location] = useLocation();
-  const isHome = location === "/";
+  const reduce = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const navigated = useRef(false);
+  const lastLoc = useRef(location);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    setOpen(false);
-  }, [location]);
+    if (lastLoc.current !== location) {
+      lastLoc.current = location;
+      if (open) {
+        navigated.current = true;
+        setOpen(false);
+      }
+    }
+  }, [location, open]);
 
   useEffect(() => {
     if (!open) return;
@@ -125,8 +115,8 @@ function Header() {
     const prev = root.style.overflow;
     root.style.overflow = "hidden";
     const panel = panelRef.current;
-    const focusables = () => Array.from(panel?.querySelectorAll<HTMLElement>("a,button") ?? []);
-    focusables()[0]?.focus();
+    const focusables = () => Array.from(panel?.querySelectorAll<HTMLElement>("a[href],button") ?? []);
+    const t = window.setTimeout(() => focusables()[0]?.focus({ preventScroll: true }), 60);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
@@ -147,34 +137,46 @@ function Header() {
       }
     };
     document.addEventListener("keydown", onKey);
-    const trigger = triggerRef.current;
     return () => {
+      window.clearTimeout(t);
       root.style.overflow = prev;
       document.removeEventListener("keydown", onKey);
-      trigger?.focus({ preventScroll: true });
     };
   }, [open]);
 
-  const solid = !isHome || scrolled;
+  const onMenuGone = () => {
+    if (navigated.current) {
+      navigated.current = false;
+      return; // the shell moves focus to the new page
+    }
+    triggerRef.current?.focus({ preventScroll: true });
+  };
+
+  const items = [...NAV, { href: "/contact", label: "Begin a Conversation" }];
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,padding,box-shadow] duration-500 ${
-        solid ? "bg-patina/97 py-3 shadow-[0_1px_0_rgba(185,164,134,0.18)]" : "bg-transparent py-6"
+      className={`fixed inset-x-0 top-0 z-50 bg-patina transition-[padding,box-shadow] duration-500 ${
+        scrolled ? "py-3 shadow-[0_1px_0_rgba(185,164,134,0.2)]" : "py-5 lg:py-6"
       }`}
     >
       <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-5 sm:px-8 lg:px-14">
-        <Link href="/" aria-label="Crystal Estates, home" data-testid="link-home-logo" className="shrink-0">
-          <Wordmark />
+        <Link href="/" aria-label="Crystal Estates, home" data-testid="link-home-logo" className="flex shrink-0 items-center py-1">
+          <Mark className="h-8 sm:hidden" />
+          <span className="hidden sm:block">
+            <Lockup className={`transition-[height] duration-500 ${scrolled ? "h-12" : "h-14 lg:h-16"}`} />
+          </span>
         </Link>
-        <nav aria-label="Primary" className="hidden lg:flex items-center gap-9">
+        <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex xl:gap-9">
           {NAV.map((n) => (
             <Link
               key={n.href}
               href={n.href}
               data-testid={`link-nav-${n.href.slice(1)}`}
               aria-current={location === n.href ? "page" : undefined}
-              className={`link-quiet pb-0.5 text-[0.84rem] tracking-[0.04em] text-ivory/85 hover:text-ivory ${location === n.href ? "!bg-[length:100%_1px] text-ivory" : ""}`}
+              className={`link-quiet whitespace-nowrap pb-0.5 text-[0.84rem] tracking-[0.03em] hover:text-ivory ${
+                location === n.href ? "!bg-[length:100%_1px] text-ivory" : "text-ivory/80"
+              }`}
             >
               {n.label}
             </Link>
@@ -182,7 +184,8 @@ function Header() {
           <Link
             href="/contact"
             data-testid="link-nav-contact"
-            className="cta-arrow inline-flex items-center gap-3 border border-gold/70 px-5 py-2.5 text-[0.8rem] tracking-[0.06em] text-ivory transition-colors hover:bg-gold hover:text-ink"
+            aria-current={location === "/contact" ? "page" : undefined}
+            className="cta-arrow btn-press inline-flex items-center gap-3 whitespace-nowrap border border-gold/70 px-5 py-2.5 text-[0.8rem] tracking-[0.06em] text-ivory hover:bg-gold hover:text-ink"
           >
             Begin a Conversation <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden />
           </Link>
@@ -190,7 +193,7 @@ function Header() {
         <button
           ref={triggerRef}
           type="button"
-          className="lg:hidden inline-flex items-center gap-3 py-2 text-[0.78rem] tracking-[0.2em] uppercase text-ivory"
+          className="inline-flex min-h-11 items-center gap-3 px-1 text-[0.76rem] uppercase tracking-[0.2em] text-ivory lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen(true)}
@@ -199,56 +202,74 @@ function Header() {
           Menu
           <span aria-hidden className="flex flex-col gap-[5px]">
             <span className="block h-px w-6 bg-ivory" />
-            <span className="block h-px w-4 self-end bg-ivory" />
+            <span className="block h-px w-4 self-end bg-gold" />
           </span>
         </button>
       </div>
 
-      {open && (
-        <div
-          id="mobile-menu"
-          ref={panelRef}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Site menu"
-          className="page-in fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-patina px-5 pb-10 pt-6 sm:px-8 lg:hidden"
-        >
-          <div className="flex items-center justify-between">
-            <Link href="/" aria-label="Crystal Estates, home" data-testid="link-menu-home">
-              <Wordmark />
-            </Link>
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              className="inline-flex items-center gap-2 py-2 text-[0.78rem] uppercase tracking-[0.2em] text-ivory"
-              data-testid="button-menu-close"
-            >
-              Close <X className="h-4 w-4" strokeWidth={1.5} aria-hidden />
-            </button>
-          </div>
-          <nav aria-label="Mobile" className="mt-14 flex flex-col">
-            {NAV.map((n, i) => (
-              <Link
-                key={n.href}
-                href={n.href}
-                data-testid={`link-menu-${n.href.slice(1)}`}
-                className="flex items-baseline gap-5 border-b border-ivory/12 py-5 text-ivory"
-              >
-                <span className="text-[0.7rem] tracking-[0.2em] text-gold">0{i + 1}</span>
-                <span className="font-display text-[2.1rem] font-light leading-none">{n.label}</span>
+      <AnimatePresence onExitComplete={onMenuGone}>
+        {open && (
+          <motion.div
+            id="mobile-menu"
+            ref={panelRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
+            className="fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-patina px-5 pb-10 pt-5 sm:px-8 lg:hidden"
+            initial={reduce ? { opacity: 0 } : { clipPath: "inset(0% 0% 100% 0%)" }}
+            animate={reduce ? { opacity: 1 } : { clipPath: "inset(0% 0% 0% 0%)" }}
+            exit={reduce ? { opacity: 0 } : { clipPath: "inset(0% 0% 100% 0%)", transition: { duration: 0.45, delay: 0.12, ease: EASE } }}
+            transition={{ duration: 0.6, ease: EASE }}
+          >
+            <div className="flex items-center justify-between">
+              <Link href="/" aria-label="Crystal Estates, home" data-testid="link-menu-home" className="py-1">
+                <Lockup className="h-12 sm:h-14" />
               </Link>
-            ))}
-          </nav>
-          <div className="mt-auto pt-12">
-            <ArrowLink href="/contact" variant="gold" testId="link-menu-contact">
-              Begin a Conversation
-            </ArrowLink>
-            <a href={`mailto:${CONTACT_EMAIL}`} className="mt-6 block text-sm text-ivory/70" data-testid="link-menu-email">
-              {CONTACT_EMAIL}
-            </a>
-          </div>
-        </div>
-      )}
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                className="inline-flex min-h-11 items-center gap-2 px-1 text-[0.76rem] uppercase tracking-[0.2em] text-ivory"
+                data-testid="button-menu-close"
+              >
+                Close <X className="h-4 w-4" strokeWidth={1.5} aria-hidden />
+              </button>
+            </div>
+            <nav aria-label="Mobile" className="mt-12 flex flex-col">
+              {items.map((n, i) => (
+                <motion.div
+                  key={n.href}
+                  initial={reduce ? false : { opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.18 + i * 0.05, ease: EASE } }}
+                  exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8, transition: { duration: 0.2, delay: (items.length - i) * 0.025 } }}
+                  className="relative"
+                >
+                  <Link
+                    href={n.href}
+                    data-testid={`link-menu-${n.href.slice(1)}`}
+                    aria-current={location === n.href ? "page" : undefined}
+                    className="flex items-baseline gap-5 py-5 text-ivory"
+                  >
+                    <span className="w-6 text-[0.7rem] tracking-[0.2em] text-gold">0{i + 1}</span>
+                    <span className={`font-display text-[clamp(1.8rem,7vw,2.4rem)] font-light leading-none ${i === items.length - 1 ? "italic text-sand" : ""}`}>{n.label}</span>
+                  </Link>
+                  <DrawLine tone="light" delay={0.25 + i * 0.05} />
+                </motion.div>
+              ))}
+            </nav>
+            <motion.div
+              className="mt-auto pt-12"
+              initial={reduce ? false : { opacity: 0 }}
+              animate={{ opacity: 1, transition: { delay: 0.5, duration: 0.5 } }}
+              exit={{ opacity: 0, transition: { duration: 0.15 } }}
+            >
+              <p className="eyebrow text-gold">Main inbox</p>
+              <a href={`mailto:${CONTACT_EMAIL}`} className="email-wrap mt-3 block font-display text-[1.35rem] text-ivory" data-testid="link-menu-email">
+                {CONTACT_EMAIL}
+              </a>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
@@ -257,76 +278,126 @@ function Footer() {
   return (
     <footer className="bg-patina text-ivory">
       <div className="mx-auto max-w-[1440px] px-5 pb-10 pt-24 sm:px-8 lg:px-14 lg:pt-32">
-        <div className="grid gap-16 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <Link href="/" aria-label="Crystal Estates, home" data-testid="link-footer-logo">
-              <Wordmark size="lg" />
+        <div className="grid gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <Link href="/" aria-label="Crystal Estates, home" data-testid="link-footer-logo" className="inline-block">
+              <Lockup className="h-14 sm:h-16" />
             </Link>
           </div>
-          <div className="lg:col-span-5 lg:pt-6">
-            <p className="font-display text-[1.65rem] font-light leading-snug text-ivory/90 sm:text-[1.9rem]">
-              Exceptional Places. Effortless Living.
+          <div className="lg:col-span-5 lg:col-start-8">
+            <p className="font-display text-[1.7rem] font-light leading-snug text-ivory/90 sm:text-[2rem]">Exceptional Places. Effortless Living.</p>
+            <p className="mt-4 max-w-sm text-[0.92rem] leading-relaxed text-ivory/60">
+              A new design-led residential developer, shaping its first retreats in Southern California.
             </p>
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="link-quiet mt-8 inline-block pb-1 text-[1.05rem] text-gold"
-              data-testid="link-footer-email"
-            >
+            <a href={`mailto:${CONTACT_EMAIL}`} className="link-quiet email-wrap mt-8 inline-block pb-1 text-[1.05rem] text-gold" data-testid="link-footer-email">
               {CONTACT_EMAIL}
             </a>
           </div>
         </div>
-        <div className="mt-20 flex flex-col gap-8 border-t border-ivory/15 pt-8 md:flex-row md:items-center md:justify-between">
+        <DrawLine tone="light" className="mt-20" />
+        <div className="flex flex-col gap-8 pt-8 md:flex-row md:items-center md:justify-between">
           <nav aria-label="Footer" className="flex flex-wrap gap-x-8 gap-y-3">
             {[...NAV, { href: "/contact", label: "Contact" }].map((n) => (
-              <Link
-                key={n.href}
-                href={n.href}
-                className="link-quiet pb-0.5 text-[0.82rem] text-ivory/75 hover:text-ivory"
-                data-testid={`link-footer-${n.href.slice(1)}`}
-              >
+              <Link key={n.href} href={n.href} className="link-quiet pb-0.5 text-[0.82rem] text-ivory/75 hover:text-ivory" data-testid={`link-footer-${n.href.slice(1)}`}>
                 {n.label}
               </Link>
             ))}
           </nav>
-          <p className="text-[0.75rem] tracking-[0.04em] text-ivory/50">
-            © {new Date().getFullYear()} Crystal Estates · Design-led development · Southern California
-          </p>
+          <p className="text-[0.75rem] tracking-[0.04em] text-ivory/50">© {new Date().getFullYear()} Crystal Estates · Design-led development · Southern California</p>
         </div>
       </div>
     </footer>
   );
 }
 
-export function SiteShell({ children }: { children: ReactNode }) {
+/**
+ * Shell with route transitions. Each keyed page receives the location it was
+ * rendered for, so the exiting page keeps its own route during the exit.
+ */
+export function SiteShell({ render }: { render: (location: string) => ReactNode }) {
   const [location] = useLocation();
+  const reduce = useReducedMotion();
+  const first = useRef(true);
+  const mainRef = useRef<HTMLElement>(null);
+  const path = location.split("?")[0];
+
+  const onSwap = () => {
+    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+    if (first.current) return;
+    mainRef.current?.focus({ preventScroll: true });
+  };
+
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [location]);
+    first.current = false;
+  }, []);
+
   return (
     <div className="grain flex min-h-[100dvh] flex-col">
       <a href="#main" className="skip-link" data-testid="link-skip">
         Skip to content
       </a>
       <Header />
-      <main id="main" tabIndex={-1} className="flex-1 outline-none" key={location}>
-        <div className="page-in">{children}</div>
+      <main id="main" ref={mainRef} tabIndex={-1} className="flex-1 bg-patina outline-none">
+        <AnimatePresence mode="wait" initial={false} onExitComplete={onSwap}>
+          <motion.div
+            key={path}
+            className="bg-ivory"
+            initial={reduce ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0, transition: { duration: reduce ? 0 : 0.55, ease: EASE } }}
+            exit={reduce ? { opacity: 1, transition: { duration: 0 } } : { opacity: 0, transition: { duration: 0.28, ease: "easeIn" } }}
+          >
+            {render(path)}
+          </motion.div>
+        </AnimatePresence>
       </main>
       <Footer />
     </div>
   );
 }
 
-/** Interior page masthead: patina band with large serif title. */
-export function PageHead({ eyebrow, title, intro }: { eyebrow: string; title: string; intro?: ReactNode }) {
+/** Interior masthead: patina field, crystalline C as quiet architectural identity, drawn base line. */
+export function PageHead({ eyebrow, title, intro, testId }: { eyebrow: string; title: string; intro?: ReactNode; testId?: string }) {
+  const reduce = useReducedMotion();
   return (
-    <section className="bg-patina text-ivory">
-      <div className="mx-auto grid max-w-[1440px] gap-10 px-5 pb-20 pt-36 sm:px-8 lg:grid-cols-12 lg:px-14 lg:pb-28 lg:pt-48">
-        <p className="eyebrow text-gold lg:col-span-3 lg:pt-5">{eyebrow}</p>
-        <div className="lg:col-span-9">
-          <h1 className="font-display text-[clamp(2.6rem,7vw,6.2rem)] font-light leading-[1.02]">{title}</h1>
-          {intro && <div className="mt-10 max-w-2xl text-[1.08rem] leading-relaxed text-ivory/80">{intro}</div>}
+    <section className="relative overflow-hidden bg-patina text-ivory">
+      <motion.img
+        src={brand("crystalline-c.png")}
+        alt=""
+        aria-hidden
+        className="pointer-events-none absolute -right-[8vw] top-[18%] hidden w-[34vw] max-w-[520px] opacity-[0.13] md:block"
+        initial={reduce ? false : { opacity: 0, x: 24 }}
+        animate={{ opacity: 0.13, x: 0 }}
+        transition={{ duration: 1.6, ease: EASE, delay: 0.1 }}
+      />
+      <div className="relative mx-auto grid max-w-[1440px] gap-8 px-5 pb-16 pt-32 sm:px-8 lg:grid-cols-12 lg:px-14 lg:pb-24 lg:pt-44">
+        <div className="flex items-center gap-3 lg:col-span-3 lg:items-start lg:pt-5">
+          <Mark className="h-5 md:hidden" />
+          <p className="eyebrow text-gold">{eyebrow}</p>
         </div>
+        <div className="lg:col-span-8">
+          <motion.h1
+            className="text-balance font-display text-[clamp(2.5rem,6.6vw,5.9rem)] font-light leading-[1.02]"
+            initial={reduce ? false : { opacity: 0.85, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: EASE }}
+            data-testid={testId}
+          >
+            {title}
+          </motion.h1>
+          {intro && (
+            <motion.div
+              className="mt-10 max-w-2xl text-[1.08rem] leading-relaxed text-ivory/80"
+              initial={reduce ? false : { opacity: 0.85, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
+            >
+              {intro}
+            </motion.div>
+          )}
+        </div>
+      </div>
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+        <DrawLine tone="gold" delay={0.3} />
       </div>
     </section>
   );

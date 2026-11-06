@@ -8,13 +8,14 @@ import Founders from "@/pages/founders";
 import PrivateAccess from "@/pages/private-access";
 import Contact from "@/pages/contact";
 import NotFound from "@/pages/not-found";
-import { Route, Switch, useLocation, Router as WouterRouter } from "wouter";
+import { Route, Switch, Router as WouterRouter } from "wouter";
 
 function Router() {
   return (
-    <SiteShell>
-      <RoutedErrorBoundary>
-        <Switch>
+    <SiteShell
+      render={(loc) => (
+        <RoutedErrorBoundary loc={loc}>
+          <Switch location={loc}>
           <Route path="/" component={Home} />
           <Route path="/about" component={About} />
           <Route path="/approach" component={Approach} />
@@ -22,15 +23,15 @@ function Router() {
           <Route path="/private-access" component={PrivateAccess} />
           <Route path="/contact" component={Contact} />
           <Route component={NotFound} />
-        </Switch>
-      </RoutedErrorBoundary>
-    </SiteShell>
+          </Switch>
+        </RoutedErrorBoundary>
+      )}
+    />
   );
 }
 
-function RoutedErrorBoundary({ children }: { children: ReactNode }) {
-  const [location] = useLocation();
-  return <ErrorBoundary resetKey={location}>{children}</ErrorBoundary>;
+function RoutedErrorBoundary({ children, loc }: { children: ReactNode; loc: string }) {
+  return <ErrorBoundary resetKey={loc}>{children}</ErrorBoundary>;
 }
 
 function App() {

@@ -9,8 +9,14 @@ Crystal Estates currently has no projects. The website is intended to demonstrat
 
 **How to apply:** Present developments, residences, amenities and managed ownership as intentions until the owner confirms otherwise. Never imply existing inventory, approved sites, completed developments, reservations or launch dates. Caption conceptual residence images as architectural studies, not company projects. Do not invent testimonials, awards, partner endorsements or delivery experience.
 
-Preserve the supplied faceted crystalline C rather than recreating it. Keep ESTATES below CRYSTAL in the identity. Founder portraits are intentionally deferred; use designed initials rather than invented likenesses.
+Preserve the supplied faceted crystalline C rather than recreating it. Keep ESTATES below CRYSTAL in the identity. Use the actual supplied founder portraits; never generate likenesses or edit their faces.
 
 **Why:** The user approved this identity and explicitly prohibited substitute marks and AI people.
 
-**How to apply:** When original assets are unavailable, tell the owner directly; do not claim that temporary text treatments or generated studies are the original supplied assets.
+**How to apply:** When original assets are unavailable, tell the owner directly; do not claim that temporary text treatments or generated studies are the original supplied assets. The owner has since supplied the actual identity and portraits and explicitly rejected text-only branding and soft square images enlarged into broad hero sections.
+
+Calm does not mean basic fades everywhere. The owner explicitly wants coordinated architectural linework, image framing, page/menu transitions and smooth detail expansion, while preserving immediate readability and reduced-motion accessibility.
+
+**Why:** The owner rejected the initial build's basic motion and repeated the requirement for advanced, deliberate animation and graphics.
+
+**How to apply:** Make motion a coordinated part of the architectural editorial presentation rather than a generic fade wrapper. Avoid perpetual distractions, scroll hijacking and animation-dependent hidden content. Size photography within the real source resolution rather than disguising interpolation as detail.

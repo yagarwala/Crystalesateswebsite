@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Plus } from "lucide-react";
 import { ArrowLink, PageHead, StudyFigure, wrap } from "@/components/site";
-import { img, useSeo } from "@/lib/site";
+import { brand, useSeo } from "@/lib/site";
+import { Collapse, DrawLine } from "@/components/motion";
 
 const STAGES = [
   {
@@ -69,10 +70,10 @@ export default function Approach() {
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
               <StudyFigure
-                src={img("courtyard-study.jpg")}
-                alt="Limestone courtyard with oak ceiling and olive tree in warm afternoon light"
+                src={brand("pavilion.webp")}
+                alt="Concept study: an open living room behind glass, an olive tree on the limestone terrace"
                 aspect="aspect-[3/4]"
-                position="55% 50%"
+                position="88% 50%"
               />
               <p className="mt-6 text-[0.85rem] leading-relaxed text-ink/60">
                 The imagery throughout this site illustrates our design direction. It does not depict a current Crystal Estates development.
@@ -83,7 +84,8 @@ export default function Approach() {
             {STAGES.map((s, i) => {
               const isOpen = open === i;
               return (
-                <li key={s.title} className="border-t border-patina/20 last:border-b">
+                <li key={s.title}>
+                  <DrawLine delay={i * 0.1} />
                   <h2>
                     <button
                       type="button"
@@ -103,18 +105,17 @@ export default function Approach() {
                     </button>
                   </h2>
                   <p className="-mt-4 pb-8 pl-[3.25rem] pr-8 text-[1.02rem] leading-relaxed text-ink/80 sm:pl-[4.75rem]">{s.summary}</p>
-                  <div
-                    id={`stage-${i}`}
-                    hidden={!isOpen}
-                    className="page-in space-y-4 pb-10 pl-[3.25rem] pr-4 text-[0.98rem] leading-[1.8] text-ink/65 sm:pl-[4.75rem]"
-                  >
+                  <Collapse open={isOpen} id={`stage-${i}`} className="space-y-4 pb-10 pl-[3.25rem] pr-4 text-[0.98rem] leading-[1.8] text-ink/65 sm:pl-[4.75rem]">
                     {s.detail.map((d) => (
                       <p key={d.slice(0, 20)}>{d}</p>
                     ))}
-                  </div>
+                  </Collapse>
                 </li>
               );
             })}
+            <li aria-hidden>
+              <DrawLine delay={0.5} />
+            </li>
           </ol>
         </div>
       </section>

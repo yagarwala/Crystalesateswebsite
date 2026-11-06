@@ -1,0 +1,198 @@
+import { chromium } from "playwright";
+import { mkdir, writeFile } from "node:fs/promises";
+import assert from "node:assert/strict";
+
+const output = new URL("../../generated-artifacts/crystal-review/", import.meta.url);
+await mkdir(output, { recursive: true });
+const base = process.env.REVIEW_BASE_URL || "http://localhost:80";
+const browser = await chromium.launch({
+  executablePath: "/repl/tools/bin/chromium",
+  headless: true,
+  args: ["--no-sandbox", "--disable-dev-shm-usage"],
+});
+const errors = [];
+const report = { layouts: [], interactions: [], imageSizes: [], errors };
+const routes = ["/", "/about", "/approach", "/founders", "/private-access", "/contact"];
+const widths = [360, 390, 768, 1024, 1440, 1920];
+const context = await browser.newContext();
+const page = await context.newPage();
+page.on("pageerror", (error) => errors.push(error.message));
+page.on("console", (message) => {
+  if (message.type() === "error") errors.push(message.text());
+});
+
+async function settle() {
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(1100);
+}
+
+try {
+  for (const width of widths) {
+    const height = width < 768 ? 844 : width === 1024 ? 700 : 960;
+    await page.setViewportSize({ width, height });
+    for (const route of routes) {
+      const response = await page.goto(`${base}${route}`, { waitUntil: "networkidle" });
+      assert.equal(response.status(), 200, `${route} direct visit`);
+      await settle();
+      assert.equal(await page.locator("h1").count(), 1, `${route}: one primary heading`);
+      assert.ok(await page.locator("header img").count(), `${route}: original logo`);
+      if (route === "/") {
+        const ctas = await page.locator('[data-testid^="link-hero-"]').evaluateAll((links) =>
+          links.map((link) => ({ text: link.textContent, bottom: link.getBoundingClientRect().bottom, viewport: innerHeight })),
+        );
+        for (const cta of ctas) assert.ok(cta.bottom <= cta.viewport, `Hero action visible at ${width}: ${cta.text}`);
+      }
+      // Scroll through the actual page so lazy images and scroll-linked states run.
+      const total = await page.evaluate(() => document.documentElement.scrollHeight);
+      for (let y = 0; y < total; y += Math.floor(height * 0.75)) {
+        await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), y);
+        await page.waitForTimeout(90);
+      }
+      await page.waitForTimeout(600);
+      const data = await page.evaluate(() => ({
+        overflow: document.documentElement.scrollWidth > innerWidth + 1,
+        images: [...document.images].map((image) => ({
+          src: new URL(image.currentSrc || image.src).pathname,
+          loaded: image.complete && image.naturalWidth > 0,
+          natural: [image.naturalWidth, image.naturalHeight],
+          rendered: [Math.round(image.getBoundingClientRect().width), Math.round(image.getBoundingClientRect().height)],
+        })),
+        emails: [...document.querySelectorAll('a[href^="mailto:"]')].map((link) => link.getAttribute("href")),
+      }));
+      assert.ok(!data.overflow, `${route} at ${width}: horizontal overflow`);
+      for (const image of data.images) {
+        assert.ok(image.loaded, `${route} at ${width}: image ${image.src} loaded`);
+        assert.ok(!image.src.includes("hero-retreat"), "Rejected image not used");
+      }
+      if (route === "/" || route === "/founders") {
+        assert.ok(data.emails.some((href) => href.toLowerCase() === "mailto:oliver@crystalestates.us"));
+        assert.ok(data.emails.some((href) => href.toLowerCase() === "mailto:yuvraj@crystalestates.us"));
+      }
+      report.layouts.push({ route, width, height, overflow: data.overflow, images: data.images.length });
+      if (width === 1440 || width === 390) {
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+        await page.waitForTimeout(700);
+        const name = `${route === "/" ? "home" : route.slice(1)}-${width}`;
+        await page.screenshot({ path: new URL(`${name}-first.png`, output).pathname });
+        await page.screenshot({ path: new URL(`${name}-full.png`, output).pathname, fullPage: true });
+      }
+      if (route === "/" && (width === 1920 || width === 390)) {
+        report.imageSizes.push({ width, images: data.images });
+      }
+    }
+  }
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${base}/`);
+  await settle();
+  const tabs = page.getByRole("tab");
+  assert.equal(await tabs.count(), 3);
+  await tabs.nth(0).scrollIntoViewIfNeeded();
+  await tabs.nth(0).focus();
+  await page.keyboard.press("ArrowRight");
+  assert.equal(await tabs.nth(1).getAttribute("aria-selected"), "true");
+  await page.keyboard.press("End");
+  assert.equal(await tabs.nth(2).getAttribute("aria-selected"), "true");
+  await tabs.nth(0).click();
+  assert.equal(await tabs.nth(0).getAttribute("aria-selected"), "true");
+  report.interactions.push("Chapter selection: click, arrow keys and End");
+
+  await page.goto(`${base}/approach`);
+  await settle();
+  const stages = page.locator("main button[aria-expanded]");
+  assert.equal(await stages.count(), 5);
+  for (let i = 0; i < 5; i++) {
+    if ((await stages.nth(i).getAttribute("aria-expanded")) === "true") await stages.nth(i).click();
+    await stages.nth(i).click();
+    assert.equal(await stages.nth(i).getAttribute("aria-expanded"), "true");
+    await page.waitForTimeout(650);
+    const panel = stages.nth(i);
+    await panel.click();
+    assert.equal(await panel.getAttribute("aria-expanded"), "false");
+    await page.waitForTimeout(650);
+  }
+  report.interactions.push("Five approach stages expand and collapse");
+
+  await page.goto(`${base}/founders`);
+  await settle();
+  const bios = page.locator("main button[aria-expanded]");
+  assert.equal(await bios.count(), 2);
+  for (let i = 0; i < 2; i++) {
+    await bios.nth(i).click();
+    assert.equal(await bios.nth(i).getAttribute("aria-expanded"), "true");
+    await page.waitForTimeout(650);
+    await bios.nth(i).click();
+    assert.equal(await bios.nth(i).getAttribute("aria-expanded"), "false");
+  }
+  report.interactions.push("Both founder biographies expand and collapse");
+
+  await page.goto(`${base}/contact?purpose=broker`);
+  await settle();
+  const draft = page.locator('[data-testid="link-email-crystal"]');
+  assert.ok(decodeURIComponent(await draft.getAttribute("href")).includes("Broker Introduction"));
+  const radios = page.getByRole("radio");
+  for (let i = 0; i < await radios.count(); i++) {
+    await radios.nth(i).check({ force: true });
+    assert.equal(await radios.nth(i).isChecked(), true);
+    assert.ok((await draft.getAttribute("href")).startsWith("mailto:admin@crystalestates.us?"));
+  }
+  assert.equal(await page.locator("form").count(), 0, "No unconfigured form");
+  report.interactions.push("All contact purposes and contextual mailto drafts");
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${base}/`);
+  await settle();
+  const menuOpen = page.locator('[data-testid="button-menu-open"]');
+  await menuOpen.click();
+  await page.waitForTimeout(700);
+  assert.equal(await menuOpen.getAttribute("aria-expanded"), "true");
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(800);
+  assert.equal(await menuOpen.getAttribute("aria-expanded"), "false");
+  assert.equal(await menuOpen.evaluate((element) => document.activeElement === element), true);
+  assert.ok(await page.evaluate(() => getComputedStyle(document.documentElement).overflow !== "hidden"));
+  await menuOpen.click();
+  await page.waitForTimeout(700);
+  const dialog = page.getByRole("dialog");
+  const menuLinks = dialog.locator("a,button");
+  await menuLinks.last().focus();
+  await page.keyboard.press("Tab");
+  assert.equal(await menuLinks.first().evaluate((element) => document.activeElement === element), true);
+  await dialog.getByRole("link", { name: "Founders", exact: false }).click();
+  await page.waitForTimeout(1000);
+  assert.ok(page.url().endsWith("/founders"));
+  assert.ok(await page.evaluate(() => getComputedStyle(document.documentElement).overflow !== "hidden"));
+  report.interactions.push("Mobile menu: Escape, focus restoration/trap, navigation and scroll unlock");
+
+  await page.goto(`${base}/not-a-page`);
+  assert.ok(await page.getByRole("heading", { level: 1 }).innerText());
+  report.interactions.push("Graceful unknown route");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(`${base}/`);
+  await settle();
+  assert.ok(await page.locator("h1").isVisible());
+  await page.screenshot({ path: new URL("home-reduced-motion.png", output).pathname });
+  report.interactions.push("Reduced-motion static hero is visible");
+
+  const touchContext = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const touchPage = await touchContext.newPage();
+  await touchPage.goto(`${base}/`, { waitUntil: "networkidle" });
+  await touchPage.getByRole("tab").nth(1).tap();
+  assert.equal(await touchPage.getByRole("tab").nth(1).getAttribute("aria-selected"), "true");
+  await touchPage.locator('[data-testid="button-menu-open"]').tap();
+  await touchPage.waitForTimeout(700);
+  await touchPage.locator('[data-testid="button-menu-close"]').tap();
+  await touchPage.waitForTimeout(800);
+  assert.equal(await touchPage.locator('[data-testid="button-menu-open"]').getAttribute("aria-expanded"), "false");
+  await touchContext.close();
+  report.interactions.push("Touch: chapter selection and menu open/close");
+  assert.equal(errors.length, 0, `Browser errors: ${errors.join("; ")}`);
+  report.passed = true;
+} catch (error) {
+  report.passed = false;
+  report.failure = error.stack;
+  process.exitCode = 1;
+} finally {
+  await writeFile(new URL("report.json", output), JSON.stringify(report, null, 2));
+  await browser.close();
+  console.log(JSON.stringify(report, null, 2));
+}

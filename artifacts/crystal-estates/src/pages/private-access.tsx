@@ -1,6 +1,7 @@
-import { CONTACT_EMAIL, img, mailto, useSeo } from "@/lib/site";
+import { CONTACT_EMAIL, brand, mailto, useSeo } from "@/lib/site";
 import { PageHead, StudyFigure, wrap } from "@/components/site";
 import { ArrowRight } from "lucide-react";
+import { DrawLine } from "@/components/motion";
 
 const JOURNEY = [
   ["Discover", "You come to know Crystal Estates, our thinking and the places we hope to create."],
@@ -51,8 +52,8 @@ export default function PrivateAccess() {
             </div>
           </div>
           <StudyFigure
-            src={img("hero-retreat.jpg")}
-            alt="A limestone retreat among olive trees at dusk"
+            src={brand("pavilion.webp")}
+            alt="Concept study: a limestone pavilion and olive tree beside a still pool in late light"
             className="lg:col-span-6 lg:col-start-7"
             aspect="aspect-[4/3]"
             position="70% 50%"
@@ -74,9 +75,10 @@ export default function PrivateAccess() {
             {JOURNEY.map(([t, d], i) => (
               <li
                 key={t}
-                className={`border-t border-patina/25 py-8 md:pr-6 ${i >= 3 ? "text-ink/70" : ""}`}
+                className={`py-8 md:pr-6 ${i >= 3 ? "text-ink/70" : ""}`}
                 data-testid={`stage-journey-${i + 1}`}
               >
+                <DrawLine delay={i * 0.15} className="-mt-8 mb-8" />
                 <span className="text-[0.75rem] tracking-[0.18em] text-gold-deep">0{i + 1}</span>
                 <h3 className="mt-4 font-display text-[1.5rem] leading-tight text-patina">{t}</h3>
                 <p className="mt-3 text-[0.94rem] leading-relaxed">{d}</p>

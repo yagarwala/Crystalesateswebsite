@@ -1,7 +1,8 @@
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
 import { ArrowLink, PageHead, StudyFigure, wrap } from "@/components/site";
-import { img, useSeo } from "@/lib/site";
+import { brand, useSeo } from "@/lib/site";
+import { DrawLine, Frame, Rise } from "@/components/motion";
 
 const ELEMENTS = [
   ["Natural light", "Rooms that follow the day, so mornings and evenings each have their own character."],
@@ -31,11 +32,11 @@ export default function About() {
       <section className="on-ivory bg-ivory">
         <div className={`${wrap} grid gap-14 py-24 lg:grid-cols-12 lg:py-36`}>
           <StudyFigure
-            src={img("courtyard-study.jpg")}
-            alt="Light and shadow moving across a textured limestone wall beside an olive tree"
+            src={brand("pavilion.webp")}
+            alt="Concept study: a limestone pier and timber soffit casting a deep shaded edge beside a pool"
             className="lg:col-span-6"
             aspect="aspect-[5/6]"
-            position="40% 50%"
+            position="40% 40%"
           />
           <div className="lg:col-span-5 lg:col-start-8 lg:pt-24">
             <h2 className="font-display text-[clamp(1.9rem,3.6vw,2.9rem)] font-light leading-[1.1] text-patina">
@@ -46,9 +47,12 @@ export default function About() {
             </p>
             <dl className="mt-12">
               {ELEMENTS.map(([t, d]) => (
-                <div key={t} className="grid gap-1 border-t border-patina/15 py-5 sm:grid-cols-[9rem_1fr] sm:gap-6">
+                <div key={t}>
+                  <DrawLine />
+                  <div className="grid gap-1 py-5 sm:grid-cols-[9rem_1fr] sm:gap-6">
                   <dt className="font-display text-[1.2rem] text-patina">{t}</dt>
                   <dd className="text-[0.95rem] leading-relaxed text-ink/70">{d}</dd>
+                  </div>
                 </div>
               ))}
             </dl>
@@ -56,16 +60,14 @@ export default function About() {
         </div>
       </section>
 
-      <section className="bg-patina text-ivory">
+      <section className="bg-patina pt-16 text-ivory lg:pt-24">
         <figure>
-          <div className="relative h-[46vh] min-h-[280px] overflow-hidden lg:h-[70vh]">
-            <img
-              src={img("panorama-hills.jpg")}
-              alt="Oak-studded hills and an olive grove around low stone buildings"
-              loading="lazy"
-              decoding="async"
-              className="absolute inset-0 h-full w-full object-cover"
-              style={{ objectPosition: "50% 65%" }}
+          <div className={wrap}>
+            <Frame
+              src={brand("pavilion.webp")}
+              alt="Concept study: a low pavilion opening onto a limestone terrace, pool and oak-covered hills"
+              aspect="aspect-[2/1]"
+              position="50% 50%"
             />
           </div>
           <figcaption className={`${wrap} pt-4 text-[0.72rem] tracking-[0.06em] text-ivory/60`}>
@@ -73,7 +75,7 @@ export default function About() {
           </figcaption>
         </figure>
         <div className={`${wrap} grid gap-12 py-24 lg:grid-cols-12 lg:py-32`}>
-          <h2 className="font-display text-[clamp(2rem,4.2vw,3.4rem)] font-light leading-[1.08] lg:col-span-6">
+          <h2 className="text-balance font-display text-[clamp(2rem,4.2vw,3.4rem)] font-light leading-[1.08] lg:col-span-6">
             Nature is not the view. It is part of the home.
           </h2>
           <p className="text-[1.05rem] leading-[1.8] text-ivory/80 lg:col-span-5 lg:col-start-8">
@@ -99,9 +101,9 @@ export default function About() {
               </p>
             </div>
           </div>
-          <p className="mx-auto mt-24 max-w-4xl text-center font-display text-[clamp(2rem,4.6vw,3.8rem)] font-light italic leading-[1.15] text-patina">
+          <Rise as="p" className="mx-auto mt-24 max-w-4xl text-center font-display text-[clamp(2rem,4.6vw,3.8rem)] font-light italic leading-[1.15] text-patina">
             We want to create places that make life feel beautiful.
-          </p>
+          </Rise>
           <div className="mt-20 flex flex-col items-start gap-4 sm:flex-row sm:justify-center">
             <ArrowLink href="/approach" testId="link-about-approach">
               Our Approach
