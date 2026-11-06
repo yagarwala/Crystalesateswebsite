@@ -1,0 +1,1 @@
+- [Founding-stage truthfulness](founding-stage.md) — Crystal Estates has no current projects; distinguish ambitions and conceptual imagery from actual developments.

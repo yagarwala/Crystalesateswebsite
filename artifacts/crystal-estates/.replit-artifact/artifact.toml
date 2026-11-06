@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Crystal Estates"
+description = "The founding website of Crystal Estates, a design-led residential development company focused on architecture, nature and considered living in Southern California."
+version = "1.0.0"
+id = "artifacts/crystal-estates"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25299
+
+[services.development]
+run = "pnpm --filter @workspace/crystal-estates run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/crystal-estates", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/crystal-estates/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25299"
+BASE_PATH = "/"
