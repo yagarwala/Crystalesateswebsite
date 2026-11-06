@@ -41,6 +41,18 @@ Website references are exclusively local copies and derivatives; temporary trans
 - Email delivery itself is not a website service: links open the visitor's email app and the visitor must send the draft. No mail was sent during testing.
 - Nothing was published.
 
+## Focused editorial and interaction review
+- The approved composition and original supplied assets are preserved. Yuvraj's teaser and main biography now use the owner's supplied real-estate-focused copy; Oliver's biography is unchanged.
+- All specified image/drawing captions and their caption containers are removed, without replacement disclaimers. Existing company-stage copy and descriptive image alt text remain.
+- The chapter image is now a single persistent photograph with an animated crop; its connecting spine progresses between chapter centres. Endpoint alignment was measured within two pixels at 390 and 1440 widths.
+- The wall photograph has a small dimensional arrival and a non-looping, fine-pointer light response without transforming the photograph. Touch and reduced motion retain a static treatment.
+- Menu scroll locking and keyboard handling persist throughout the closing animation; scroll and focus are restored after exit. Detail expansions use coordinated height and text motion.
+- Current focused regression passed 18 route/width combinations (all six pages at 360, 390 and 1440), exact new/retired copy assertions, image loads, founder mail links, chapter keyboard/touch controls, five approach expansions, two biography expansions, contact contexts, direct routes, menu behaviour, reduced motion and overflow checks.
+- Dedicated motion checks sampled intermediate crop/line states, wall pointer tracking, intermediate opening/closing heights, and menu presence/scroll lock during exit. No errors were recorded in these fresh browser runs.
+- TypeScript and production build pass. Desktop and mobile spacing captures were inspected.
+- Reproduce with `REVIEW_WIDTHS=360,390,1440 node scripts/src/crystal-review.mjs` and `node scripts/src/crystal-motion-review.mjs`.
+- Verification uses Chromium, including mobile/touch emulation; physical devices and Safari were not tested in this pass. No inquiry emails were sent, and the website was not published.
+
 ## Enquiries
 - All enquiries open a pre-filled draft in the visitor's own email app (mailto to admin@crystalestates.us). The site does not send, store, or receive anything.
 - Purpose options, context copy and email draft text live in `src/lib/site.ts` (`PURPOSES`, `buildInquiry`). A future delivery integration (form service or CRM) can reuse `buildInquiry` as the single source of subject/body.

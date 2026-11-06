@@ -7,7 +7,7 @@ import { ThemeSelector } from "@/components/themes";
 import { WallSign } from "@/components/wall-sign";
 import { ElevationDrawing } from "@/components/drawing";
 import { FounderEmail, Portrait } from "@/components/founder";
-import { FOUNDERS, STUDY_CAPTION, brand, useSeo } from "@/lib/site";
+import { FOUNDERS, brand, useSeo } from "@/lib/site";
 
 const PARTNERS = [
   { name: "Landowners", slug: "land", line: "If you care for land with real character, we would welcome an early and unhurried conversation about its future." },
@@ -65,7 +65,6 @@ function Hero() {
             eager
             depth={3}
           />
-          <figcaption className="mt-3 text-[0.72rem] tracking-[0.05em] text-ivory/55">{STUDY_CAPTION}</figcaption>
         </figure>
       </div>
     </section>
@@ -132,7 +131,6 @@ export default function Home() {
       <section className="bg-patina text-ivory" aria-labelledby="vision-heading">
         <div className={`${wrap} pt-24 lg:pt-32`}>
           <ElevationDrawing className="w-full max-w-5xl" />
-          <p className="mt-4 text-[0.72rem] tracking-[0.05em] text-ivory/50">Elevation sketch · An expression of our vision.</p>
         </div>
         <div className={`${wrap} grid gap-12 py-20 lg:grid-cols-12 lg:py-28`}>
           <Rise className="lg:col-span-5">

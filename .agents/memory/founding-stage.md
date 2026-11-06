@@ -7,7 +7,7 @@ Crystal Estates currently has no projects. The website is intended to demonstrat
 
 **Why:** The user explicitly said “currently we do not have any projects” and wants a serious, credible founding website.
 
-**How to apply:** Present developments, residences, amenities and managed ownership as intentions until the owner confirms otherwise. Never imply existing inventory, approved sites, completed developments, reservations or launch dates. Caption conceptual residence images as architectural studies, not company projects. Do not invent testimonials, awards, partner endorsements or delivery experience.
+**How to apply:** Present developments, residences, amenities and managed ownership as intentions until the owner confirms otherwise. Never imply existing inventory, approved sites, completed developments, reservations or launch dates. Do not invent testimonials, awards, partner endorsements or delivery experience. The owner subsequently requested removal of the visible architectural-study, elevation-sketch and brand-study captions without replacement disclaimers; retain truthful company-stage copy and descriptive alt text instead.
 
 Preserve the supplied faceted crystalline C rather than recreating it. Keep ESTATES below CRYSTAL in the identity. Use the actual supplied founder portraits; never generate likenesses or edit their faces.
 
@@ -20,3 +20,9 @@ Calm does not mean basic fades everywhere. The owner explicitly wants coordinate
 **Why:** The owner rejected the initial build's basic motion and repeated the requirement for advanced, deliberate animation and graphics.
 
 **How to apply:** Make motion a coordinated part of the architectural editorial presentation rather than a generic fade wrapper. Avoid perpetual distractions, scroll hijacking and animation-dependent hidden content. Size photography within the real source resolution rather than disguising interpolation as detail.
+
+The owner confirmed the current visual direction is “very much how I wanted.” Preserve the composition, palette, assets, portraits and atmosphere in editorial or interaction refinements rather than redesigning them.
+
+**Why:** The owner explicitly approved the direction and scoped the subsequent work as focused polish.
+
+**How to apply:** Improve the existing motion system rather than stacking competing effects. Founder copy should foreground real estate experience; Yuvraj's public biography should not lead with age, childhood, family upbringing, or BIM/digital-twin task examples.

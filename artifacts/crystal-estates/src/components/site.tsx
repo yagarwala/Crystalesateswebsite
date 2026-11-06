@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, X } from "lucide-react";
-import { CONTACT_EMAIL, NAV, STUDY_CAPTION, brand } from "@/lib/site";
+import { CONTACT_EMAIL, NAV, brand } from "@/lib/site";
 import { DrawLine, EASE, Frame } from "@/components/motion";
 
 /** Original lockup (trimmed losslessly, 1441x420). Ivory lettering, so only used on patina. */
@@ -54,30 +54,25 @@ export function ArrowLink({
   );
 }
 
-/** Concept image with architectural frame motion and the honest caption. */
+/** Architectural image with the shared framing motion. */
 export function StudyFigure({
   src,
   alt,
   className = "",
   aspect = "aspect-[2/1]",
   eager,
-  tone = "dark",
   position = "center",
-  caption = STUDY_CAPTION,
 }: {
   src: string;
   alt: string;
   className?: string;
   aspect?: string;
   eager?: boolean;
-  tone?: "dark" | "light";
   position?: string;
-  caption?: string;
 }) {
   return (
     <figure className={className}>
       <Frame src={src} alt={alt} aspect={aspect} position={position} eager={eager} />
-      <figcaption className={`mt-3 text-[0.72rem] tracking-[0.05em] ${tone === "dark" ? "text-ink/60" : "text-ivory/60"}`}>{caption}</figcaption>
     </figure>
   );
 }
@@ -87,6 +82,7 @@ function Header() {
   const reduce = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [menuPresent, setMenuPresent] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const navigated = useRef(false);
@@ -110,7 +106,7 @@ function Header() {
   }, [location, open]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!menuPresent) return;
     const root = document.documentElement;
     const prev = root.style.overflow;
     root.style.overflow = "hidden";
@@ -142,12 +138,14 @@ function Header() {
       root.style.overflow = prev;
       document.removeEventListener("keydown", onKey);
     };
-  }, [open]);
+  }, [menuPresent]);
 
   const onMenuGone = () => {
+    setMenuPresent(false);
     if (navigated.current) {
       navigated.current = false;
-      return; // the shell moves focus to the new page
+      document.getElementById("main")?.focus({ preventScroll: true });
+      return;
     }
     triggerRef.current?.focus({ preventScroll: true });
   };
@@ -196,7 +194,10 @@ function Header() {
           className="inline-flex min-h-11 items-center gap-3 px-1 text-[0.76rem] uppercase tracking-[0.2em] text-ivory lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
-          onClick={() => setOpen(true)}
+          onClick={() => {
+            setMenuPresent(true);
+            setOpen(true);
+          }}
           data-testid="button-menu-open"
         >
           Menu

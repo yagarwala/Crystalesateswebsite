@@ -70,9 +70,6 @@ export default function About() {
               position="50% 50%"
             />
           </div>
-          <figcaption className={`${wrap} pt-4 text-[0.72rem] tracking-[0.06em] text-ivory/60`}>
-            Architectural study · An expression of our vision.
-          </figcaption>
         </figure>
         <div className={`${wrap} grid gap-12 py-24 lg:grid-cols-12 lg:py-32`}>
           <h2 className="text-balance font-display text-[clamp(2rem,4.2vw,3.4rem)] font-light leading-[1.08] lg:col-span-6">

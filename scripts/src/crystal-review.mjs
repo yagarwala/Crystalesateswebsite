@@ -13,7 +13,9 @@ const browser = await chromium.launch({
 const errors = [];
 const report = { layouts: [], interactions: [], imageSizes: [], errors };
 const routes = ["/", "/about", "/approach", "/founders", "/private-access", "/contact"];
-const widths = [360, 390, 768, 1024, 1440, 1920];
+const widths = process.env.REVIEW_WIDTHS
+  ? process.env.REVIEW_WIDTHS.split(",").map(Number)
+  : [360, 390, 768, 1024, 1440, 1920];
 const context = await browser.newContext();
 const page = await context.newPage();
 page.on("pageerror", (error) => errors.push(error.message));
@@ -35,6 +37,15 @@ try {
       assert.equal(response.status(), 200, `${route} direct visit`);
       await settle();
       assert.equal(await page.locator("h1").count(), 1, `${route}: one primary heading`);
+      const publicText = await page.locator("main").innerText();
+      assert.ok(!/Elevation sketch|Architectural study|Brand study|An entrepreneur since twelve|BIM|digital twin/iu.test(publicText), `${route}: retired captions and biography absent`);
+      assert.equal(await page.locator("figcaption").count(), 0, `${route}: no empty caption strips`);
+      if (route === "/") {
+        assert.ok(publicText.includes("Yuvraj brings experience across real estate, construction technology and development strategy. His work spans Clancy Global, real estate investment platform ALT DRX, and his family’s real estate business in India, where he has contributed to structuring acquisitions and development joint ventures."));
+      }
+      if (route === "/founders") {
+        assert.ok(publicText.includes("Yuvraj’s experience spans construction technology, real estate investment and development strategy. At Clancy Global, a construction technology firm, he worked directly with the founder across business strategy, financial modelling, valuations and investor research. At ALT DRX, a fractional real estate investment platform, he contributed to growth initiatives and explored financing partnerships with financial institutions. Through his family’s real estate business in India, he has worked on structuring property acquisitions and development joint ventures. He brings this perspective to Crystal Estates with a focus on thoughtful development, disciplined commercial decisions and lasting partnerships."));
+      }
       assert.ok(await page.locator("header img").count(), `${route}: original logo`);
       if (route === "/") {
         const ctas = await page.locator('[data-testid^="link-hero-"]').evaluateAll((links) =>

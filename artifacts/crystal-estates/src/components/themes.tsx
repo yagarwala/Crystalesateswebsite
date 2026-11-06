@@ -1,7 +1,7 @@
 import { useRef, useState, type KeyboardEvent } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { DrawLine, EASE } from "@/components/motion";
-import { STUDY_CAPTION, brand } from "@/lib/site";
+import { brand } from "@/lib/site";
 
 const THEMES = [
   {
@@ -59,8 +59,15 @@ export function ThemeSelector() {
         </h2>
         <div className="relative mt-12">
           {/* the connecting spine between the three considerations */}
-          <div className="absolute bottom-7 left-[0.7rem] top-7">
+          <div aria-hidden data-testid="chapter-spine" className="absolute bottom-[16.6667%] left-[11.5px] top-[16.6667%]">
             <DrawLine direction="v" tone="dark" />
+            <motion.span
+              data-testid="chapter-progress"
+              className="absolute inset-0 origin-top bg-gold-deep"
+              initial={false}
+              animate={{ scaleY: active / (THEMES.length - 1) }}
+              transition={{ duration: reduce ? 0 : 0.65, ease: EASE }}
+            />
           </div>
           <div role="tablist" aria-label="Considerations" aria-orientation="vertical" className="relative flex flex-col">
             {THEMES.map((th, i) => {
@@ -91,7 +98,7 @@ export function ThemeSelector() {
                       <motion.span
                         layoutId={reduce ? undefined : "theme-line"}
                         className="absolute inset-0 bg-patina"
-                        transition={{ duration: 0.7, ease: EASE }}
+                        transition={{ duration: reduce ? 0 : 0.65, ease: EASE }}
                       />
                     )}
                   </span>
@@ -106,55 +113,32 @@ export function ThemeSelector() {
         <div role="tabpanel" id="consideration-panel" aria-labelledby={`tab-${t.key}`} tabIndex={0} className="outline-offset-4">
           <figure>
             <div className="relative aspect-[4/3] overflow-hidden bg-patina">
-              <img src={brand("pavilion.webp")} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: THEMES[0].position }} loading="lazy" decoding="async" />
-              <AnimatePresence initial={false}>
                 <motion.img
-                  key={t.key}
                   src={brand("pavilion.webp")}
                   alt={t.alt}
                   loading="lazy"
                   decoding="async"
                   className="absolute inset-0 h-full w-full object-cover"
-                  style={{ objectPosition: t.position }}
-                  initial={reduce ? { opacity: 0 } : { clipPath: "inset(0% 0% 0% 100%)" }}
-                  animate={reduce ? { opacity: 1 } : { clipPath: "inset(0% 0% 0% 0%)" }}
-                  exit={{ opacity: 1, transition: { duration: 0.9 } }}
-                  transition={{ duration: 0.9, ease: EASE }}
+                  initial={false}
+                  animate={{ objectPosition: t.position }}
+                  transition={{ duration: reduce ? 0 : 0.8, ease: EASE }}
                   data-testid="img-theme"
                 />
-              </AnimatePresence>
             </div>
-            <figcaption className="mt-3 flex flex-col gap-1 text-[0.72rem] tracking-[0.05em] text-ink/60 sm:flex-row sm:justify-between">
-              <span>{STUDY_CAPTION}</span>
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.span
-                  key={t.key}
-                  className="italic text-ink/55"
-                  initial={reduce ? false : { opacity: 0, x: 8 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -6 }}
-                  transition={{ duration: 0.35 }}
-                >
-                  {t.note}
-                </motion.span>
-              </AnimatePresence>
-            </figcaption>
           </figure>
           <div className="mt-10 grid min-h-[22rem] sm:min-h-[19rem] md:ml-[28%]">
-            <AnimatePresence initial={false}>
               <motion.div
                 key={t.key}
                 className="col-start-1 row-start-1"
-                initial={reduce ? false : { opacity: 0.85, y: 10 }}
-                animate={{ opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.15, ease: EASE } }}
-                exit={{ opacity: 0, y: -6, transition: { duration: 0.2 } }}
+                initial={reduce ? false : { opacity: 0.85, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: reduce ? 0 : 0.55, ease: EASE }}
               >
                 <h3 className="font-display text-[1.75rem] leading-snug text-patina" data-testid="text-theme-title">
                   {t.title}
                 </h3>
                 <p className="mt-4 text-pretty leading-relaxed text-ink/75">{t.body}</p>
               </motion.div>
-            </AnimatePresence>
           </div>
         </div>
       </div>

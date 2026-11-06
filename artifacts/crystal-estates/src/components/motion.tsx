@@ -111,16 +111,17 @@ export function Frame({
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [`-${depth}%`, `${depth}%`]);
+  const travel = Math.min(Math.max(depth, 0), 3);
+  const y = useTransform(scrollYProgress, [0, 1], [`-${travel}%`, `${travel}%`]);
   return (
     <motion.div
       ref={ref}
       className={`relative overflow-hidden bg-patina ${aspect} ${className}`}
       style={style}
-      initial={reduce ? false : { clipPath: "inset(5% 4% 5% 4%)" }}
+      initial={reduce ? false : { clipPath: "inset(2% 2% 2% 2%)" }}
       whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 1.4, ease: EASE }}
+      transition={{ duration: reduce ? 0 : 1.1, ease: EASE }}
     >
       <motion.img
         src={src}
@@ -151,15 +152,15 @@ export function Collapse({ open, id, children, className }: { open: boolean; id:
           initial={reduce ? false : { height: 0, opacity: 0 }}
           animate={reduce ? { opacity: 1 } : { height: "auto", opacity: 1 }}
           exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
-          transition={{ height: { duration: reduce ? 0 : 0.55, ease: EASE }, opacity: { duration: reduce ? 0 : 0.35, delay: reduce ? 0 : 0.05 } }}
+          transition={{ height: { duration: reduce ? 0 : 0.5, ease: EASE }, opacity: { duration: reduce ? 0 : 0.25 } }}
           style={{ overflow: "hidden" }}
         >
           <motion.div
             className={className}
-            initial={reduce ? false : { y: -8 }}
+            initial={reduce ? false : { y: -4 }}
             animate={{ y: 0 }}
-            exit={{ y: -6 }}
-            transition={{ duration: 0.55, ease: EASE }}
+            exit={{ y: reduce ? 0 : -4 }}
+            transition={{ duration: reduce ? 0 : 0.5, ease: EASE }}
           >
             {children}
           </motion.div>

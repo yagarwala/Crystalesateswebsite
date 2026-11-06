@@ -1,5 +1,6 @@
-import { motion, useReducedMotion } from "framer-motion";
-import { BRAND_CAPTION, brand } from "@/lib/site";
+import { useState, type PointerEvent } from "react";
+import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { brand } from "@/lib/site";
 import { EASE } from "@/components/motion";
 
 /**
@@ -9,14 +10,34 @@ import { EASE } from "@/components/motion";
  */
 export function WallSign({ className = "" }: { className?: string }) {
   const reduce = useReducedMotion();
+  const [lit, setLit] = useState(false);
+  const targetX = useMotionValue(50);
+  const targetY = useMotionValue(50);
+  const lightX = useSpring(targetX, { stiffness: 110, damping: 28 });
+  const lightY = useSpring(targetY, { stiffness: 110, damping: 28 });
+  const light = useMotionTemplate`radial-gradient(ellipse at ${lightX}% ${lightY}%, rgba(255,243,219,.65), transparent 65%)`;
+  const followPointer = (event: PointerEvent<HTMLDivElement>) => {
+    if (reduce || event.pointerType !== "mouse" || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    targetX.set(Math.max(0, Math.min(100, ((event.clientX - bounds.left) / bounds.width) * 100)));
+    targetY.set(Math.max(0, Math.min(100, ((event.clientY - bounds.top) / bounds.height) * 100)));
+    setLit(true);
+  };
   return (
     <figure className={className}>
       <motion.div
         className="relative aspect-[2/1] overflow-hidden bg-sand"
-        initial={reduce ? false : { clipPath: "inset(0% 6% 0% 0%)" }}
-        whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
+        initial={reduce ? false : { clipPath: "inset(1% 2% 1% 2%)", y: 10 }}
+        whileInView={{ clipPath: "inset(0% 0% 0% 0%)", y: 0 }}
         viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 1.5, ease: EASE }}
+        transition={{ duration: reduce ? 0 : 1.2, ease: EASE }}
+        onPointerMove={followPointer}
+        onPointerLeave={() => {
+          setLit(false);
+          targetX.set(50);
+          targetY.set(50);
+        }}
+        data-testid="wall-frame"
       >
         <img
           src={brand("wall-sign.webp")}
@@ -40,8 +61,16 @@ export function WallSign({ className = "" }: { className?: string }) {
             transition={{ duration: 2.2, delay: 0.3, ease: EASE }}
           />
         )}
+        <motion.div
+          aria-hidden
+          data-testid="wall-light"
+          className="pointer-events-none absolute inset-0 mix-blend-soft-light"
+          style={{ background: light }}
+          initial={false}
+          animate={{ opacity: lit && !reduce ? 0.16 : 0 }}
+          transition={{ duration: reduce ? 0 : 0.5, ease: EASE }}
+        />
       </motion.div>
-      <figcaption className="mt-3 max-w-xl text-[0.72rem] leading-relaxed tracking-[0.05em] text-ink/60">{BRAND_CAPTION}</figcaption>
     </figure>
   );
 }

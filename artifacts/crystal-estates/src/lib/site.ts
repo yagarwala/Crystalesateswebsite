@@ -4,8 +4,6 @@ export const CONTACT_EMAIL = "admin@crystalestates.us";
 export const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 export const brand = (name: string) => `${BASE}/brand/${name}`;
 
-export const BRAND_CAPTION = "Brand study · The Crystal Estates mark rendered in stone and bronze. A concept, not an existing office or development.";
-
 export const FOUNDERS = [
   {
     id: "oliver",
@@ -31,15 +29,13 @@ export const FOUNDERS = [
     alt: "Portrait of Yuvraj Agarwala, co-founder of Crystal Estates, in a dark suit by a city window",
     focus: "Strategy · Modelling · Technology",
     summary:
-      "An entrepreneur since twelve, Yuvraj works across construction technology, financial modelling and strategy, including building a BIM digital twin for a large residential development and growing up around his family's development work in India.",
-    bio: "Yuvraj Agarwala's entrepreneurial path began at twelve, when he started studying and participating in Indian stock markets. He went on to explore a range of industries and exited an early venture at sixteen. His work since has moved between entrepreneurship, construction technology, investment, financial modelling, strategy and technology operations. At Clancy Global, he worked closely with the founder on strategy, investor research, financial analysis, marketing and emerging technology, and built a BIM digital twin of a 400,000 sq ft residential development. At ALT DRX, a fractional ownership platform, he contributed to marketing, customer acquisition and financing partnerships. He has also grown up around his family's acquisitions, development and joint-venture activity in India.",
+      "Yuvraj brings experience across real estate, construction technology and development strategy. His work spans Clancy Global, real estate investment platform ALT DRX, and his family’s real estate business in India, where he has contributed to structuring acquisitions and development joint ventures.",
+    bio: "Yuvraj’s experience spans construction technology, real estate investment and development strategy. At Clancy Global, a construction technology firm, he worked directly with the founder across business strategy, financial modelling, valuations and investor research. At ALT DRX, a fractional real estate investment platform, he contributed to growth initiatives and explored financing partnerships with financial institutions. Through his family’s real estate business in India, he has worked on structuring property acquisitions and development joint ventures. He brings this perspective to Crystal Estates with a focus on thoughtful development, disciplined commercial decisions and lasting partnerships.",
     more: "Yuvraj approaches problems from first principles and across disciplines. At Crystal Estates, he focuses on strategy, modelling and the use of technology to support thoughtful development decisions.",
   },
 ] as const;
 
 export type Founder = (typeof FOUNDERS)[number];
-
-export const STUDY_CAPTION = "Architectural study · An expression of our vision.";
 
 export const NAV = [
   { href: "/about", label: "About" },
