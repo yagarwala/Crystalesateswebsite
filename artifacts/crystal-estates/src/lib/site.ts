@@ -15,8 +15,8 @@ export const FOUNDERS = [
     alt: "Portrait of Oliver Spina, co-founder of Crystal Estates, in a dark suit and tie",
     focus: "Acquisitions · Markets · Disciplined execution",
     summary:
-      "Born and raised in Los Angeles. Oliver's background is in land acquisitions and residential property, from vacant-land deals in Florida and Illinois to UK residential work, and he is studying Real Estate Development at USC.",
-    bio: "Oliver Spina was born and raised in Los Angeles, where an early curiosity about how places are made became a working interest in property. Beginning in ninth grade, he spent three years involved in UK residential property at St Arthur Homes, gaining early exposure to how homes are sourced, assessed and brought to market. While still in high school, he co-founded FST Property Group, focused on vacant-land acquisitions in Florida and Illinois. There he worked across sourcing, seller negotiation, purchase agreements, buyer relationships and closings, and helped build the acquisition team and its technology workflows. He later completed a proptech internship with Serac Group in the UK, and is currently pursuing a bachelor's degree in Real Estate Development at USC.",
+      "Born and raised in Los Angeles, Oliver brings experience in real estate acquisitions and residential property across the United States and United Kingdom. He has studied Real Estate Development at the University of Southern California, combining his academic background with hands-on experience in identifying and pursuing real estate opportunities.",
+    bio: "Born and raised in Los Angeles, Oliver brings experience in real estate acquisitions and residential property across the United States and United Kingdom. He has studied Real Estate Development at the University of Southern California, combining his academic background with hands-on experience in identifying and pursuing real estate opportunities.",
     more: "At Crystal Estates, Oliver focuses on acquisitions, understanding markets and disciplined execution: finding land with genuine character and making sure every step toward it is handled with care.",
   },
   {
