@@ -26,3 +26,9 @@ The owner confirmed the current visual direction is â€œvery much how I wanted.â€
 **Why:** The owner explicitly approved the direction and scoped the subsequent work as focused polish.
 
 **How to apply:** Improve the existing motion system rather than stacking competing effects. Founder copy should foreground real estate experience; Yuvraj's public biography should not lead with age, childhood, family upbringing, or BIM/digital-twin task examples.
+
+For future image refinements, use the owner's supplied image assets. Do not source stock photography or generate replacement images unless the owner asks.
+
+**Why:** The owner canceled the stock-photo direction and supplied finished images for direct use.
+
+**How to apply:** Keep the approved image mapping and treat any new stock or generated imagery as a change of direction that needs the owner's request.

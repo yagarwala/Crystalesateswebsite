@@ -52,11 +52,11 @@ export default function PrivateAccess() {
             </div>
           </div>
           <StudyFigure
-            src={brand("pavilion.webp")}
-            alt="Concept study: a limestone pavilion and olive tree beside a still pool in late light"
+            src={brand("cedar-garden-gate.webp")}
+            alt="A cedar gate set into a pale stone garden wall beneath the tree canopy"
             className="lg:col-span-6 lg:col-start-7"
             aspect="aspect-[4/3]"
-            position="70% 50%"
+            position="50% 50%"
           />
         </div>
       </section>

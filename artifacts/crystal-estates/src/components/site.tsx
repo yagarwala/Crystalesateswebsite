@@ -333,7 +333,7 @@ export function SiteShell({ render }: { render: (location: string) => ReactNode 
   }, []);
 
   return (
-    <div className="grain flex min-h-[100dvh] flex-col">
+    <div className="flex min-h-[100dvh] flex-col">
       <a href="#main" className="skip-link" data-testid="link-skip">
         Skip to content
       </a>

@@ -70,10 +70,10 @@ export default function Approach() {
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
               <StudyFigure
-                src={brand("pavilion.webp")}
-                alt="Concept study: an open living room behind glass, an olive tree on the limestone terrace"
-                aspect="aspect-[3/4]"
-                position="88% 50%"
+                src={brand("limestone-pivot-door.webp")}
+                alt="A timber pivot door and limestone entry detail in natural light"
+                aspect="aspect-[4/3]"
+                position="50% 50%"
               />
               <p className="mt-6 text-[0.85rem] leading-relaxed text-ink/60">
                 The imagery throughout this site illustrates our design direction. It does not depict a current Crystal Estates development.

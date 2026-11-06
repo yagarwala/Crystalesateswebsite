@@ -6,8 +6,9 @@ Originals (backups in `generated-artifacts/crystal-originals/`):
 - `crystalline-c.png` 1264x1304, transparent. Derivatives `c-160.png` 155x160 (mobile header, apple-touch-icon) and `/favicon.png` 64x64.
 - `oliver.jpg` 626x834. Derivative `oliver-portrait.webp` 626x834 (re-encode only, no crop or edit).
 - `yuvraj.webp` 1023x1537. Derivative `yuvraj-portrait.webp` 562x750 (3:4 crop only, eye-line matched to Oliver at ~45% height; no resize, no edit).
-- `pavilion.webp` 1774x887 (+ `pavilion-1200.webp`). Concept study, captioned "Architectural study · An expression of our vision."
-- `wall-sign.webp` 1774x887 (+ `wall-sign-1200.webp`). Shown uncropped; captioned as a brand concept, not an existing office or development.
+- `wall-sign.webp` 1774x887 (+ `wall-sign-1200.webp`). Shown uncropped; remains the single brand-signature image.
+- Five user-supplied editorial images are retained as local WebP files in `public/brand/`, each at its supplied 1536x1024 resolution: `home-oak-residence.webp` (492 KB), `live-oak-path.webp` (598 KB), `limestone-pivot-door.webp` (300 KB), `dappled-courtyard-chairs.webp` (438 KB), and `cedar-garden-gate.webp` (557 KB). The homepage hero also has a 768x512 responsive derivative (141 KB). The corresponding PNG attachments remain the source files.
+- The former pavilion/pool image has been removed from the public asset bundle and all routes.
 - `/og-image.jpg` 1200x630: original lockup + wall-sign image on patina.
 No assets are missing. The previous generated `public/images/*.jpg`, temporary text wordmark, SVG favicon and monogram placeholders have been removed.
 
@@ -44,14 +45,21 @@ Website references are exclusively local copies and derivatives; temporary trans
 ## Focused editorial and interaction review
 - The approved composition and original supplied assets are preserved. Yuvraj's teaser and main biography now use the owner's supplied real-estate-focused copy; Oliver's biography is unchanged.
 - All specified image/drawing captions and their caption containers are removed, without replacement disclaimers. Existing company-stage copy and descriptive image alt text remain.
-- The chapter image is now a single persistent photograph with an animated crop; its connecting spine progresses between chapter centres. Endpoint alignment was measured within two pixels at 390 and 1440 widths.
-- The wall photograph has a small dimensional arrival and a non-looping, fine-pointer light response without transforming the photograph. Touch and reduced motion retain a static treatment.
+- The chapter selector now switches between three distinct local images with a brief crossfade; its connecting spine progresses between chapter centres.
+- The wall photograph remains uncropped and still. The pointer-following light was removed; a low-opacity leaf shadow moves only at the empty left edge and stops for reduced-motion preferences.
 - Menu scroll locking and keyboard handling persist throughout the closing animation; scroll and focus are restored after exit. Detail expansions use coordinated height and text motion.
-- Current focused regression passed 18 route/width combinations (all six pages at 360, 390 and 1440), exact new/retired copy assertions, image loads, founder mail links, chapter keyboard/touch controls, five approach expansions, two biography expansions, contact contexts, direct routes, menu behaviour, reduced motion and overflow checks.
-- Dedicated motion checks sampled intermediate crop/line states, wall pointer tracking, intermediate opening/closing heights, and menu presence/scroll lock during exit. No errors were recorded in these fresh browser runs.
+- The latest focused regression passed all 36 page/width combinations: all six routes at 360, 390, 768, 1024, 1440 and 1920 pixels. It checked image loading and route assignments, no pavilion-image references, no overflow, founder mail links, chapter keyboard/touch behavior, approach and founder details, contact purposes, direct routes, mobile-menu focus/scroll handling, reduced motion and browser errors.
+- Dedicated motion checks sampled the image crossfade, chapter-line alignment, static wall-sign photo with limited leaf-shadow motion, intermediate opening/closing heights, and menu presence/scroll lock during exit. No browser errors were recorded.
 - TypeScript and production build pass. Desktop and mobile spacing captures were inspected.
 - Reproduce with `REVIEW_WIDTHS=360,390,1440 node scripts/src/crystal-review.mjs` and `node scripts/src/crystal-motion-review.mjs`.
 - Verification uses Chromium, including mobile/touch emulation; physical devices and Safari were not tested in this pass. No inquiry emails were sent, and the website was not published.
+
+## Final supplied-image pass
+- Integrated the five exact image attachments without external photo sourcing or image generation. Original files are 1536x1024 PNG; full-resolution WebP copies and one 768x512 hero variant are served locally.
+- Homepage uses the residence only in its hero, then the separate oak-path, pivot-door and courtyard images in the Place / Architecture / Experience selector. About uses courtyard and oak-path images in separate sections; Approach uses the pivot-door image; Private Access uses the gate image.
+- All three selector images are distinct; the five incoming images retain their original pixel dimensions in the full-resolution copies.
+- Removed the global grain overlay, pointer-following wall glow and dark wall-image wash. The existing wordmark, wall-sign artwork, elevation drawing, palette, founder portraits, page hierarchy, copy and contact flow remain.
+- The responsive review checks all six routes at 360, 390, 768, 1024, 1440 and 1920 widths. The latest route and motion reports passed; desktop and mobile full-page captures were visually inspected. The running review preview is `https://3b872827-5b40-4b9b-95c7-8fa63ec6b1ea-00-2o51y02m7kzuu.janeway.replit.dev/`.
 
 ## Enquiries
 - All enquiries open a pre-filled draft in the visitor's own email app (mailto to admin@crystalestates.us). The site does not send, store, or receive anything.

@@ -1,5 +1,5 @@
 import { useRef, useState, type KeyboardEvent } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { DrawLine, EASE } from "@/components/motion";
 import { brand } from "@/lib/site";
 
@@ -9,27 +9,24 @@ const THEMES = [
     label: "Place",
     title: "It begins with the character of the land.",
     body: "Before anything is drawn, we want to understand a site: how the light moves across it, where the landscape opens and closes, what it feels like to arrive. Good retreats belong to their setting and keep a quiet connection to it in every room.",
-    position: "6% 45%",
-    note: "Hills, oak and the long light of late afternoon",
-    alt: "Oak-covered hills beyond a still pool and limestone terrace in late light",
+    image: "live-oak-path.webp",
+    alt: "A footpath winds between mature live oaks on a rolling California hillside",
   },
   {
     key: "architecture",
     label: "Architecture",
     title: "Proportion, material and air, for how people feel.",
     body: "We think of architecture as the way a home makes you feel: generous proportion, honest materials, natural airflow, and privacy that is designed in rather than added later. Calm comes from many small decisions made well.",
-    position: "42% 40%",
-    note: "A limestone pier, a timber soffit, a deep shaded edge",
-    alt: "Limestone pier and timber-lined roof overhang of a low pavilion beside a pool",
+    image: "limestone-pivot-door.webp",
+    alt: "A cedar pivot door set into pale limestone, with soft tree shadows across the wall",
   },
   {
     key: "experience",
     label: "Experience",
     title: "The life that gathers around a home.",
     body: "A retreat is more than its walls. We imagine thoughtfully shared places, a sense of belonging among neighbours, and ownership that feels easy, with the everyday details considered so time there can be spent well.",
-    position: "92% 50%",
-    note: "An open room, an olive tree, the terrace as living space",
-    alt: "An open living room behind glass with an olive tree on the limestone terrace",
+    image: "dappled-courtyard-chairs.webp",
+    alt: "Two teak chairs sit in a stone courtyard beneath the dappled shade of a tree",
   },
 ] as const;
 
@@ -113,17 +110,21 @@ export function ThemeSelector() {
         <div role="tabpanel" id="consideration-panel" aria-labelledby={`tab-${t.key}`} tabIndex={0} className="outline-offset-4">
           <figure>
             <div className="relative aspect-[4/3] overflow-hidden bg-patina">
+              <AnimatePresence initial={false} mode="sync">
                 <motion.img
-                  src={brand("pavilion.webp")}
+                  key={t.key}
+                  src={brand(t.image)}
                   alt={t.alt}
-                  loading="lazy"
+                  loading="eager"
                   decoding="async"
                   className="absolute inset-0 h-full w-full object-cover"
-                  initial={false}
-                  animate={{ objectPosition: t.position }}
-                  transition={{ duration: reduce ? 0 : 0.8, ease: EASE }}
+                  initial={reduce ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: reduce ? 0 : 0.34, ease: EASE }}
                   data-testid="img-theme"
                 />
+              </AnimatePresence>
             </div>
           </figure>
           <div className="mt-10 grid min-h-[22rem] sm:min-h-[19rem] md:ml-[28%]">

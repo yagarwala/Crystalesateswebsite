@@ -73,8 +73,20 @@ try {
       assert.ok(!data.overflow, `${route} at ${width}: horizontal overflow`);
       for (const image of data.images) {
         assert.ok(image.loaded, `${route} at ${width}: image ${image.src} loaded`);
-        assert.ok(!image.src.includes("hero-retreat"), "Rejected image not used");
+        assert.ok(!/pavilion/i.test(image.src), `${route} at ${width}: retired pavilion image not used`);
       }
+      const imagePaths = data.images.map((image) => image.src);
+      const hasImage = (name) => imagePaths.some((src) => src.includes(name));
+      if (route === "/") {
+        assert.ok(hasImage("home-oak-residence"), `Home hero uses its dedicated residence image at ${width}`);
+        assert.ok(hasImage("live-oak-path"), `Home Place image loads at ${width}`);
+      }
+      if (route === "/about") {
+        assert.ok(hasImage("dappled-courtyard-chairs"), `About courtyard image loads at ${width}`);
+        assert.ok(hasImage("live-oak-path"), `About landscape image loads at ${width}`);
+      }
+      if (route === "/approach") assert.ok(hasImage("limestone-pivot-door"), `Approach material image loads at ${width}`);
+      if (route === "/private-access") assert.ok(hasImage("cedar-garden-gate"), `Private Access image loads at ${width}`);
       if (route === "/" || route === "/founders") {
         assert.ok(data.emails.some((href) => href.toLowerCase() === "mailto:oliver@crystalestates.us"));
         assert.ok(data.emails.some((href) => href.toLowerCase() === "mailto:yuvraj@crystalestates.us"));
@@ -103,9 +115,23 @@ try {
   assert.equal(await tabs.nth(1).getAttribute("aria-selected"), "true");
   await page.keyboard.press("End");
   assert.equal(await tabs.nth(2).getAttribute("aria-selected"), "true");
-  await tabs.nth(0).click();
-  assert.equal(await tabs.nth(0).getAttribute("aria-selected"), "true");
-  report.interactions.push("Chapter selection: click, arrow keys and End");
+  const expectedThemeImages = ["live-oak-path.webp", "limestone-pivot-door.webp", "dappled-courtyard-chairs.webp"];
+  const selectedImages = [];
+  for (let i = 0; i < 3; i++) {
+    await tabs.nth(i).click();
+    const image = page.locator('[data-testid="img-theme"]').last();
+    await page.waitForFunction((filename) => {
+      const current = document.querySelectorAll('[data-testid="img-theme"]');
+      const incoming = current[current.length - 1];
+      return incoming?.getAttribute("src")?.includes(filename);
+    }, expectedThemeImages[i]);
+    await image.evaluate((el) => el.decode());
+    await page.waitForTimeout(380);
+    selectedImages.push(await page.locator('[data-testid="img-theme"]').getAttribute("src"));
+  }
+  assert.equal(new Set(selectedImages).size, 3, "Each consideration tab has a different image");
+  assert.ok(expectedThemeImages.every((name) => selectedImages.some((src) => src.includes(name))));
+  report.interactions.push("Chapter selection: three distinct photographs, click, arrow keys and End");
 
   await page.goto(`${base}/approach`);
   await settle();
@@ -189,6 +215,7 @@ try {
   await touchPage.goto(`${base}/`, { waitUntil: "networkidle" });
   await touchPage.getByRole("tab").nth(1).tap();
   assert.equal(await touchPage.getByRole("tab").nth(1).getAttribute("aria-selected"), "true");
+  await touchPage.waitForFunction(() => document.querySelector('[data-testid="img-theme"]')?.getAttribute("src")?.includes("limestone-pivot-door.webp"));
   await touchPage.locator('[data-testid="button-menu-open"]').tap();
   await touchPage.waitForTimeout(700);
   await touchPage.locator('[data-testid="button-menu-close"]').tap();

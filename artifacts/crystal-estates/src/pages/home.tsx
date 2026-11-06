@@ -56,12 +56,12 @@ function Hero() {
         </div>
         <figure className="lg:col-span-6">
           <Frame
-            src={brand("pavilion.webp")}
-            srcSet={`${brand("pavilion-1200.webp")} 1200w, ${brand("pavilion.webp")} 1774w`}
+            src={brand("home-oak-residence.webp")}
+            srcSet={`${brand("home-oak-residence-768.webp")} 768w, ${brand("home-oak-residence.webp")} 1536w`}
             sizes="(min-width: 1024px) 58vw, 100vw"
-            alt="Concept study: a low limestone pavilion with a timber soffit, glass walls and an olive tree beside a still pool, hills beyond"
-            aspect="aspect-[4/3] lg:aspect-[5/4]"
-            position="58% 50%"
+            alt="Limestone residence beneath a mature oak, set among rolling Southern California hills"
+            aspect="aspect-[4/3]"
+            position="50% 50%"
             eager
             depth={3}
           />
@@ -226,11 +226,11 @@ export default function Home() {
       <section className="on-ivory bg-ivory">
         <div className={`${wrap} grid items-center gap-14 py-24 lg:grid-cols-12 lg:py-36`}>
           <StudyFigure
-            src={brand("pavilion.webp")}
-            alt="Concept study: a stone vessel and a limestone pier reflected in a still pool"
+            src={brand("cedar-garden-gate.webp")}
+            alt="A cedar garden gate opens through a limestone wall beneath mature trees"
             className="lg:col-span-5"
-            aspect="aspect-[4/5]"
-            position="30% 50%"
+            aspect="aspect-[4/3]"
+            position="50% 50%"
           />
           <Rise className="lg:col-span-6 lg:col-start-7">
             <p className="eyebrow text-gold-deep">Private Access</p>

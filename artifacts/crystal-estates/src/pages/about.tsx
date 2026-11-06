@@ -32,11 +32,11 @@ export default function About() {
       <section className="on-ivory bg-ivory">
         <div className={`${wrap} grid gap-14 py-24 lg:grid-cols-12 lg:py-36`}>
           <StudyFigure
-            src={brand("pavilion.webp")}
-            alt="Concept study: a limestone pier and timber soffit casting a deep shaded edge beside a pool"
+            src={brand("dappled-courtyard-chairs.webp")}
+            alt="Two teak chairs and a low table in a sun-dappled stone courtyard"
             className="lg:col-span-6"
-            aspect="aspect-[5/6]"
-            position="40% 40%"
+            aspect="aspect-[4/3]"
+            position="50% 50%"
           />
           <div className="lg:col-span-5 lg:col-start-8 lg:pt-24">
             <h2 className="font-display text-[clamp(1.9rem,3.6vw,2.9rem)] font-light leading-[1.1] text-patina">
@@ -64,8 +64,8 @@ export default function About() {
         <figure>
           <div className={wrap}>
             <Frame
-              src={brand("pavilion.webp")}
-              alt="Concept study: a low pavilion opening onto a limestone terrace, pool and oak-covered hills"
+              src={brand("live-oak-path.webp")}
+              alt="A quiet path passes through live oaks on a rolling California hillside"
               aspect="aspect-[2/1]"
               position="50% 50%"
             />
