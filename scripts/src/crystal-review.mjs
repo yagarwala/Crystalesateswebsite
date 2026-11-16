@@ -13,14 +13,19 @@ const browser = await chromium.launch({
 const errors = [];
 const report = { layouts: [], interactions: [], imageSizes: [], errors };
 const routes = ["/", "/about/", "/approach/", "/founders/", "/private-access/", "/contact/", "/landowners/", "/faq/", "/privacy/"];
+const expectStatic404 = process.env.REVIEW_EXPECT_STATIC_404 === "1";
 const widths = process.env.REVIEW_WIDTHS
   ? process.env.REVIEW_WIDTHS.split(",").map(Number)
   : [360, 390, 768, 1024, 1440, 1920];
 const context = await browser.newContext();
 const page = await context.newPage();
+let expectingNotFoundDocument = false;
 page.on("pageerror", (error) => errors.push(error.message));
 page.on("console", (message) => {
-  if (message.type() === "error") errors.push(message.text());
+  if (message.type() === "error") {
+    if (expectingNotFoundDocument && message.text().includes("status of 404 (Not Found)")) return;
+    errors.push(message.text());
+  }
 });
 
 async function settle() {
@@ -203,8 +208,18 @@ try {
   await noJsPage.goto(`${base}/faq/`, { waitUntil: "networkidle" });
   assert.equal(await noJsPage.locator("main details").count(), 11, "FAQ answers remain available with JavaScript disabled");
   assert.ok((await noJsPage.locator("main").textContent()).includes("We are building Crystal Estates around joint ventures."));
+  await noJsPage.goto(`${base}/approach/`, { waitUntil: "networkidle" });
+  assert.ok(await noJsPage.locator("#stage-1").isVisible(), "Collapsed approach details are visible without JavaScript");
+  assert.ok((await noJsPage.locator("#stage-1").innerText()).includes("Digital modelling"));
+  await noJsPage.goto(`${base}/founders/`, { waitUntil: "networkidle" });
+  const collapsedBioId = await noJsPage.locator('button[data-testid^="button-readmore-"]').first().getAttribute("aria-controls");
+  assert.ok(collapsedBioId);
+  assert.ok(await noJsPage.locator(`#${collapsedBioId}`).isVisible(), "Collapsed founder details are visible without JavaScript");
+  assert.ok((await noJsPage.locator(`#${collapsedBioId}`).innerText()).toLowerCase().includes("focus"));
+  await noJsPage.goto(`${base}/contact/`, { waitUntil: "networkidle" });
+  assert.ok(await noJsPage.getByLabel("Name").count(), "Form fields are present in static HTML");
   await noJsContext.close();
-  report.interactions.push("FAQ answers remain in the HTML without JavaScript");
+  report.interactions.push("FAQ, collapsed approach/founder details and contact fields remain readable without JavaScript");
 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${base}/`);
@@ -278,16 +293,20 @@ try {
   }
   await page.getByTestId("form-contact-submit").click();
   assert.ok(await page.locator("#form-contact-name-error").isVisible(), "Inline required-field messages appear");
-  await page.getByLabel("Name").fill("Test Submission");
-  await page.getByLabel("Email").fill("test@example.com");
-  await purposeSelect.selectOption("other");
-  await page.getByLabel("Message").fill("Automated development test; please ignore.");
-  await page.waitForTimeout(3_200);
-  await page.getByTestId("form-contact-submit").click();
-  await page.waitForSelector('[data-testid="form-contact-success"]', { timeout: 10_000 });
-  assert.ok((await page.getByTestId("form-contact-success").innerText()).includes("Thank you. We read every note ourselves and will reply personally."));
-  assert.equal(await contactForm.count(), 0, "Success replaces the form");
-  report.interactions.push("Contact purpose selector, validation and successful database submission");
+  if (process.env.REVIEW_SKIP_API_SUBMIT !== "1") {
+    await page.getByLabel("Name").fill("Test Submission");
+    await page.getByLabel("Email").fill("test@example.com");
+    await purposeSelect.selectOption("other");
+    await page.getByLabel("Message").fill("Automated development test; please ignore.");
+    await page.waitForTimeout(3_200);
+    await page.getByTestId("form-contact-submit").click();
+    await page.waitForSelector('[data-testid="form-contact-success"]', { timeout: 10_000 });
+    assert.ok((await page.getByTestId("form-contact-success").innerText()).includes("Thank you. We read every note ourselves and will reply personally."));
+    assert.equal(await contactForm.count(), 0, "Success replaces the form");
+    report.interactions.push("Contact purpose selector, validation and successful database submission");
+  } else {
+    report.interactions.push("Contact purpose selector and validation (API submission skipped)");
+  }
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${base}/`);
@@ -314,7 +333,11 @@ try {
   assert.ok(await page.evaluate(() => getComputedStyle(document.documentElement).overflow !== "hidden"));
   report.interactions.push("Mobile menu: Escape, focus restoration/trap, navigation and scroll unlock");
 
-  await page.goto(`${base}/not-a-page`);
+  expectingNotFoundDocument = expectStatic404;
+  const notFoundResponse = await page.goto(`${base}/not-a-page`);
+  expectingNotFoundDocument = false;
+  if (expectStatic404) assert.equal(notFoundResponse?.status(), 404, "Unknown static routes return a real 404 status");
+  else assert.ok(notFoundResponse?.ok(), "Development preview responds with the app shell");
   assert.ok(await page.getByRole("heading", { level: 1 }).innerText());
   report.interactions.push("Graceful unknown route");
   await page.emulateMedia({ reducedMotion: "reduce" });

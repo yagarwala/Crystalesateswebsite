@@ -8,13 +8,16 @@ export default function Contact() {
   useSeo("contact");
   const search = useSearch();
   const fromQuery = findPurpose(new URLSearchParams(search).get("purpose"))?.slug;
-  const [purpose, setPurpose] = useState<PurposeSlug>(fromQuery ?? "other");
-  const [touched, setTouched] = useState(Boolean(fromQuery));
+  const [purpose, setPurpose] = useState<PurposeSlug>("other");
+  const [touched, setTouched] = useState(false);
 
   useEffect(() => {
     if (fromQuery) {
       setPurpose(fromQuery);
       setTouched(true);
+    } else {
+      setPurpose("other");
+      setTouched(false);
     }
   }, [fromQuery]);
 

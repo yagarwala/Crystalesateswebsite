@@ -375,7 +375,7 @@ export function PageHead({ eyebrow, title, intro, testId, banner }: { eyebrow: s
         src={brand("crystalline-c.png")}
         alt=""
         aria-hidden
-        className="pointer-events-none absolute -right-[8vw] top-[18%] hidden w-[34vw] max-w-[520px] opacity-[0.13] md:block"
+        className="page-head-brand-mark pointer-events-none absolute -right-[8vw] top-[18%] hidden w-[34vw] max-w-[520px] opacity-[0.13] md:block"
         initial={reduce ? false : { opacity: 0, x: 24 }}
         animate={{ opacity: 0.13, x: 0 }}
         transition={{ duration: 1.6, ease: EASE, delay: 0.1 }}

@@ -20,8 +20,36 @@ serve = "static"
 publicDir = "artifacts/crystal-estates/dist/public"
 
 [[services.production.rewrites]]
-from = "/*"
-to = "/index.html"
+from = "/about"
+to = "/about/index.html"
+
+[[services.production.rewrites]]
+from = "/approach"
+to = "/approach/index.html"
+
+[[services.production.rewrites]]
+from = "/founders"
+to = "/founders/index.html"
+
+[[services.production.rewrites]]
+from = "/landowners"
+to = "/landowners/index.html"
+
+[[services.production.rewrites]]
+from = "/private-access"
+to = "/private-access/index.html"
+
+[[services.production.rewrites]]
+from = "/contact"
+to = "/contact/index.html"
+
+[[services.production.rewrites]]
+from = "/faq"
+to = "/faq/index.html"
+
+[[services.production.rewrites]]
+from = "/privacy"
+to = "/privacy/index.html"
 
 [services.env]
 PORT = "25299"

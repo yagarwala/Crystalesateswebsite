@@ -1,5 +1,5 @@
 import { useRef, type CSSProperties, type ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
 export const EASE = [0.22, 0.7, 0.18, 1] as const;
 
@@ -139,34 +139,18 @@ export function Frame({
   );
 }
 
-/** Smooth height collapse. Closed content is unmounted, so nothing hidden is focusable. */
+/** Smooth height collapse with every detail kept in the server-rendered HTML. */
 export function Collapse({ open, id, children, className }: { open: boolean; id: string; children: ReactNode; className?: string }) {
-  const reduce = useReducedMotion();
   return (
-    <div id={id}>
-    <AnimatePresence initial={false}>
-      {open && (
-        <motion.div
-          key="c"
-          aria-hidden={!open}
-          initial={reduce ? false : { height: 0, opacity: 0 }}
-          animate={reduce ? { opacity: 1 } : { height: "auto", opacity: 1 }}
-          exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
-          transition={{ height: { duration: reduce ? 0 : 0.5, ease: EASE }, opacity: { duration: reduce ? 0 : 0.25 } }}
-          style={{ overflow: "hidden" }}
-        >
-          <motion.div
-            className={className}
-            initial={reduce ? false : { y: -4 }}
-            animate={{ y: 0 }}
-            exit={{ y: reduce ? 0 : -4 }}
-            transition={{ duration: reduce ? 0 : 0.5, ease: EASE }}
-          >
-            {children}
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <div
+      id={id}
+      className="collapse-panel"
+      data-prerender-collapse=""
+      data-open={open ? "true" : "false"}
+    >
+      <div className="collapse-panel__clip">
+        <div className={className}>{children}</div>
+      </div>
     </div>
   );
 }

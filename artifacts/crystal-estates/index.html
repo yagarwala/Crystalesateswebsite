@@ -28,6 +28,22 @@
     <link rel="apple-touch-icon" href="%BASE_URL%brand/c-160.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <noscript>
+      <style>
+        #root .page-in { animation: none !important; opacity: 1 !important; transform: none !important; }
+        #root [style*="opacity: 0"], #root [style*="opacity:0"] { opacity: 1 !important; }
+        #root [style*="transform"] { transform: none !important; }
+        #root [style*="clip-path"] { clip-path: none !important; }
+        #root .page-head-brand-mark { opacity: .13 !important; }
+        #root [data-prerender-collapse] {
+          grid-template-rows: minmax(0, 1fr) !important;
+          opacity: 1 !important;
+          visibility: visible !important;
+          transition: none !important;
+        }
+        #root .collapse-panel__clip { min-height: auto !important; overflow: visible !important; }
+      </style>
+    </noscript>
     <!-- Enable after privacy policy is published and a GA4 Measurement ID exists
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
     <script>
@@ -40,7 +56,6 @@
   </head>
   <body>
     <div id="root"></div>
-    <!-- CRYSTAL_FAQ_FALLBACK_START --><!-- CRYSTAL_FAQ_FALLBACK_END -->
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

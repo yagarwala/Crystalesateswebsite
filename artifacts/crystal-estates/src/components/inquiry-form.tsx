@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { Link } from "wouter";
 import { useCreateInquiry, type InquiryInput } from "@workspace/api-client-react";
 import { CONTACT_EMAIL, PURPOSES, type PurposeSlug } from "@/lib/site";
@@ -58,8 +58,12 @@ export function InquiryForm({
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
   const [submitError, setSubmitError] = useState(false);
   const [success, setSuccess] = useState(false);
-  const [renderedAt] = useState(() => Date.now());
+  const [renderedAt, setRenderedAt] = useState<number | null>(null);
   const mutation = useCreateInquiry();
+
+  useEffect(() => {
+    setRenderedAt(Date.now());
+  }, []);
 
   function update(field: keyof FormValues, value: string) {
     setValues((current) => ({ ...current, [field]: value }));
@@ -108,7 +112,7 @@ export function InquiryForm({
       approximateLandSize: values.approximateLandSize.trim() || null,
       message: values.message.trim() || null,
       honeypot: values.honeypot,
-      renderedAt,
+      renderedAt: renderedAt ?? Date.now(),
     };
 
     setSubmitError(false);
@@ -251,7 +255,7 @@ export function InquiryForm({
           onChange={(event) => update("honeypot", event.target.value)}
         />
       </div>
-      <input type="hidden" name="renderedAt" value={renderedAt} />
+      <input type="hidden" name="renderedAt" value={renderedAt ?? ""} />
 
       {submitError && (
         <p className="text-[0.88rem] leading-relaxed text-[#8a4d3b]" role="alert" data-testid={`${testId}-error`}>
