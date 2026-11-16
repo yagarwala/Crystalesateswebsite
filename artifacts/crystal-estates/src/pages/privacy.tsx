@@ -30,7 +30,7 @@ export default function Privacy() {
               <DrawLine />
               <h2 className="mt-5 font-display text-[1.8rem] font-light text-patina">Who we are</h2>
               <p className="mt-3">
-                Crystal Estates (crystalestates.us) is a design-led residential developer based in California. This policy explains what personal information we collect through this website, how we use it, and the choices you have. Questions: {emailLink}.
+                This website is operated by Crystal Estates Development LLC (&quot;Crystal Estates&quot;), a design-led residential developer based in California. This policy explains what personal information we collect through this website, how we use it, and the choices you have. Questions: {emailLink}.
               </p>
             </section>
 

@@ -313,7 +313,7 @@ function Footer() {
               <Link href="/faq/" className="link-quiet pb-0.5 text-[0.75rem] text-ivory/60 hover:text-ivory" data-testid="link-footer-faq">FAQ</Link>
               <Link href="/privacy/" className="link-quiet pb-0.5 text-[0.75rem] text-ivory/60 hover:text-ivory" data-testid="link-footer-privacy">Privacy</Link>
             </nav>
-            <p className="text-[0.75rem] tracking-[0.04em] text-ivory/50">© 2026 Crystal Estates · Design-led development · Southern California</p>
+            <p className="text-[0.75rem] tracking-[0.04em] text-ivory/50">© 2026 Crystal Estates Development LLC · Design-led development · Southern California</p>
           </div>
         </div>
       </div>

@@ -205,7 +205,7 @@ export function structuredData(page: SeoPageKey) {
     "@type": "Organization",
     "@id": ORGANIZATION_ID,
     name: "Crystal Estates",
-    alternateName: "Crystal Estates Southern California",
+    legalName: "Crystal Estates Development LLC",
     url: `${SITE_ORIGIN}/`,
     logo: {
       "@type": "ImageObject",
@@ -216,7 +216,7 @@ export function structuredData(page: SeoPageKey) {
     image: SOCIAL_IMAGE,
     slogan: "Exceptional Places. Effortless Living.",
     description:
-      "Crystal Estates is a design-led residential developer founded in California in 2026. It is shaping a small number of private weekend retreats within reach of Los Angeles and San Diego, working in joint ventures with landowners. Its first developments are still being planned.",
+      "Crystal Estates is a design-led residential developer founded in California in 2026. It intends to shape a small number of private weekend retreats within reach of Los Angeles and San Diego, and selectively around the San Francisco Bay Area, through joint ventures with landowners. Its first developments are still being planned.",
     foundingDate: "2026",
     foundingLocation: {
       "@type": "Place",
@@ -226,6 +226,7 @@ export function structuredData(page: SeoPageKey) {
       { "@type": "AdministrativeArea", name: "Southern California" },
       { "@type": "City", name: "Los Angeles" },
       { "@type": "City", name: "San Diego" },
+      { "@type": "AdministrativeArea", name: "San Francisco Bay Area" },
     ],
     knowsAbout: [
       "design-led residential development",
@@ -277,6 +278,7 @@ export function structuredData(page: SeoPageKey) {
       worksFor: { "@id": ORGANIZATION_ID },
       image: `${SITE_ORIGIN}/brand/oliver-portrait.webp`,
       email: "Oliver@crystalestates.us",
+      sameAs: "https://www.linkedin.com/in/oliver-spina/",
     },
   ];
 

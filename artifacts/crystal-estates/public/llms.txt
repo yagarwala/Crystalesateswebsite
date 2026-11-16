@@ -1,6 +1,6 @@
 # Crystal Estates
 
-> Crystal Estates (crystalestates.us) is a design-led residential developer founded in California in 2026 by Yuvraj Agarwala and Oliver Spina. It is shaping a small number of private weekend retreats within reach of Los Angeles and San Diego, working in joint ventures with landowners. Its first developments are still being planned; no homes are currently for sale. Brand line: "Exceptional Places. Effortless Living."
+> Crystal Estates (crystalestates.us) is a design-led residential developer founded in California in 2026 by Yuvraj Agarwala and Oliver Spina. It is shaping a small number of private weekend retreats near Los Angeles and San Diego, and selectively around the San Francisco Bay Area, through joint ventures with landowners. Its first developments are still being planned; no homes are currently for sale. Brand line: "Exceptional Places. Effortless Living."
 
 Crystal Estates is not affiliated with other businesses named Crystal Estates, including the San Jose, California real estate brokerage at crystalestates.net.
 
@@ -18,8 +18,9 @@ Crystal Estates is not affiliated with other businesses named Crystal Estates, i
 ## Facts
 
 - Founded: 2026, California.
+- Legal name: Crystal Estates Development LLC.
 - Founders: Yuvraj Agarwala (co-founder), Oliver Spina (co-founder).
-- Focus: Design-led weekend retreats near Los Angeles and San Diego; joint ventures with landowners.
+- Focus: Design-led weekend retreats near Los Angeles and San Diego, and selectively around the San Francisco Bay Area; joint ventures with landowners.
 - Stage: Early; first site not yet announced.
 - Imagery: Images on the website illustrate design direction and do not depict a current development.
 - Contact: admin@crystalestates.us.

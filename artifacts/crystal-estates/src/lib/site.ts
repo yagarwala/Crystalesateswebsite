@@ -31,7 +31,7 @@ export const FOUNDERS = [
     id: "oliver",
     name: "Oliver Spina",
     email: "Oliver@crystalestates.us",
-    linkedin: null,
+    linkedin: "https://www.linkedin.com/in/oliver-spina/",
     portrait: "oliver-portrait.webp",
     w: 626,
     h: 834,
