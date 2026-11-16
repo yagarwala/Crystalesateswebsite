@@ -151,10 +151,13 @@ function Header() {
   };
 
   const items = [...NAV, { href: "/contact", label: "Begin a Conversation" }];
+  const isHome = location === "/";
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 bg-patina transition-[padding,box-shadow] duration-500 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-[padding,box-shadow,background-color] duration-500 ${
+        isHome && !scrolled ? "bg-transparent" : "bg-patina"
+      } ${
         scrolled ? "py-3 shadow-[0_1px_0_rgba(185,164,134,0.2)]" : "py-5 lg:py-6"
       }`}
     >

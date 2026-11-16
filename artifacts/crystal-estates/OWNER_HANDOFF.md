@@ -7,14 +7,15 @@ Originals (backups in `generated-artifacts/crystal-originals/`):
 - `oliver.jpg` 626x834. Derivative `oliver-portrait.webp` 626x834 (re-encode only, no crop or edit).
 - `yuvraj.webp` 1023x1537. Derivative `yuvraj-portrait.webp` 562x750 (3:4 crop only, eye-line matched to Oliver at ~45% height; no resize, no edit).
 - `wall-sign.webp` 1774x887 (+ `wall-sign-1200.webp`). Shown uncropped; remains the single brand-signature image.
-- Five user-supplied editorial images are retained as local WebP files in `public/brand/`, each at its supplied 1536x1024 resolution: `home-oak-residence.webp` (492 KB), `live-oak-path.webp` (598 KB), `limestone-pivot-door.webp` (300 KB), `dappled-courtyard-chairs.webp` (438 KB), and `cedar-garden-gate.webp` (557 KB). The homepage hero also has a 768x512 responsive derivative (141 KB). The corresponding PNG attachments remain the source files.
+- Five user-supplied editorial images are retained as local WebP files in `public/brand/`, each at its supplied 1536x1024 resolution: `home-oak-residence.webp` (492 KB), `live-oak-path.webp` (598 KB), `limestone-pivot-door.webp` (300 KB), `dappled-courtyard-chairs.webp` (438 KB), and `cedar-garden-gate.webp` (557 KB). The former home-oak-residence image also has a 768x512 derivative (141 KB); the corresponding PNG attachments remain the source files.
+- The current full-bleed homepage hero is the separately supplied image, retained as `assets-source/crystal-estates-hero-original.png` (1672x941) and served locally as `public/brand/california-fullbleed-hero.webp` (1672x941, about 442 KB). The temporary signed download URL is not used by the site.
 - The former pavilion/pool image has been removed from the public asset bundle and all routes.
 - `/og-image.jpg` 1200x630: original lockup + wall-sign image on patina.
 No assets are missing. The previous generated `public/images/*.jpg`, temporary text wordmark, SVG favicon and monogram placeholders have been removed.
 
 ## Publishing-dependent information
 - **Canonical / absolute URLs:** After the production domain is known, add `<link rel="canonical">` and make `og:url` / `og:image` absolute in `index.html`.
-- Founder addresses shown on site: Oliver@crystalestates.us, yuvraj@crystalestates.us (in `src/lib/site.ts`, `FOUNDERS`). Main inbox: admin@crystalestates.us.
+- Founder order is Yuvraj Agarwala, then Oliver Spina. Yuvraj's visible LinkedIn link points to `https://www.linkedin.com/in/yuvraj-agarwala-b376572a5/`. Founder addresses shown on site: Oliver@crystalestates.us, yuvraj@crystalestates.us. Main inbox: admin@crystalestates.us.
 - Publishing status was checked: this project is not published and has no assigned production URL yet. No production URL has been invented or taken from the development domain.
 
 ## Source transfers
@@ -36,7 +37,7 @@ Website references are exclusively local copies and derivatives; temporary trans
 - Hero actions remain in the first viewport at the tested widths. A separate 1024 × 650 screenshot confirmed short-laptop visibility.
 - Checked chapter selection by click, arrows and End; all five approach expansions; both founder biography expansions; all seven contact purposes and their email drafts.
 - Checked mobile menu Escape, keyboard focus containment/restoration, navigation and scroll unlocking; touch chapter selection and menu open/close.
-- Checked direct route loads, unknown-route handling, reduced-motion hero visibility and both founders' email links on Home and Founders.
+- Checked direct route loads, unknown-route handling, reduced-motion hero visibility, supplied hero loading and crops, transparent-to-green header behavior, founder order and ordinals, both founders' email links, and Yuvraj's LinkedIn link on Home and Founders.
 - Desktop/mobile first-viewport and full-page captures were inspected, including the uncropped wall-sign composition and real portrait crops.
 - Repeatable browser check: `node scripts/src/crystal-review.mjs`. Captures and the detailed report are in the ignored `generated-artifacts/crystal-review/` directory.
 - Email delivery itself is not a website service: links open the visitor's email app and the visitor must send the draft. No mail was sent during testing.
@@ -55,8 +56,8 @@ Website references are exclusively local copies and derivatives; temporary trans
 - Verification uses Chromium, including mobile/touch emulation; physical devices and Safari were not tested in this pass. No inquiry emails were sent, and the website was not published.
 
 ## Final supplied-image pass
-- Integrated the five exact image attachments without external photo sourcing or image generation. Original files are 1536x1024 PNG; full-resolution WebP copies and one 768x512 hero variant are served locally.
-- Homepage uses the residence only in its hero, then the separate oak-path, pivot-door and courtyard images in the Place / Architecture / Experience selector. About uses courtyard and oak-path images in separate sections; Approach uses the pivot-door image; Private Access uses the gate image.
+- Integrated the five exact editorial image attachments without external photo sourcing or image generation. Original files are 1536x1024 PNG; full-resolution WebP copies and a former 768x512 hero variant are retained locally. The later bespoke full-bleed hero is separately stored and served locally.
+- Homepage uses the newly supplied full-bleed hero; the Place / Architecture / Experience selector continues to use separate oak-path, pivot-door and courtyard images. About uses courtyard and oak-path images in separate sections; Approach uses the pivot-door image; Private Access uses the gate image.
 - All three selector images are distinct; the five incoming images retain their original pixel dimensions in the full-resolution copies.
 - Removed the global grain overlay, pointer-following wall glow and dark wall-image wash. The existing wordmark, wall-sign artwork, elevation drawing, palette, founder portraits, page hierarchy, copy and contact flow remain.
 - The responsive review checks all six routes at 360, 390, 768, 1024, 1440 and 1920 widths. The latest route and motion reports passed; desktop and mobile full-page captures were visually inspected. The running review preview is `https://3b872827-5b40-4b9b-95c7-8fa63ec6b1ea-00-2o51y02m7kzuu.janeway.replit.dev/`.

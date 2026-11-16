@@ -1,8 +1,8 @@
 import { Link } from "wouter";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { ArrowLink, Mark, StudyFigure, wrap } from "@/components/site";
-import { DrawLine, EASE, Frame, Rise } from "@/components/motion";
+import { ArrowLink, StudyFigure, wrap } from "@/components/site";
+import { DrawLine, EASE, Rise } from "@/components/motion";
 import { ThemeSelector } from "@/components/themes";
 import { WallSign } from "@/components/wall-sign";
 import { ElevationDrawing } from "@/components/drawing";
@@ -27,14 +27,26 @@ function Hero() {
           transition: { duration: 0.85, delay, ease: EASE },
         };
   return (
-    <section className="home-hero relative overflow-hidden bg-patina text-ivory" aria-labelledby="hero-heading">
-      <div className={`${wrap} hero-layout grid items-center gap-10 pb-14 pt-28 sm:pt-32 lg:min-h-[min(100svh,980px)] lg:grid-cols-12 lg:gap-12 lg:pb-16 lg:pt-32`}>
-        <div className="lg:col-span-6">
-          <motion.div className="flex items-center gap-4" {...enter(0, 6)}>
-            <Mark className="h-7" />
-            <p className="eyebrow text-gold">Design-led development · Southern California</p>
+    <section className="home-hero relative isolate overflow-hidden bg-patina text-ivory" aria-labelledby="hero-heading">
+      <img
+        src={brand("california-fullbleed-hero.webp")}
+        alt="A shaded oak garden beside a contemporary limestone residence and reflecting pool"
+        width={1672}
+        height={941}
+        fetchPriority="high"
+        decoding="async"
+        className="hero-image absolute inset-0 h-full w-full object-cover"
+        data-testid="img-home-hero"
+      />
+      <div className="hero-shade pointer-events-none absolute inset-0" aria-hidden />
+      <div className={`${wrap} hero-layout relative z-10 flex w-full items-center pt-28 pb-12 sm:pt-32 lg:pt-36 lg:pb-16`}>
+        <div className="max-w-[54rem]">
+          <motion.div {...enter(0, 6)}>
+            <p className="hero-eyebrow eyebrow normal-case tracking-[0.08em] text-ivory/90" data-testid="text-hero-eyebrow">
+              Design - Led Real Estate Developers based in California
+            </p>
           </motion.div>
-          <h1 id="hero-heading" className="mt-7 font-display text-[clamp(2.7rem,min(4.4vw,8vh),4.5rem)] font-light leading-[1.04]">
+          <h1 id="hero-heading" className="mt-7 font-display text-[clamp(2.5rem,5.4vw,5.8rem)] font-light leading-[1.02]">
             <motion.span className="block" {...enter(0.08)}>
               Exceptional Places.
             </motion.span>
@@ -54,18 +66,6 @@ function Hero() {
             </ArrowLink>
           </motion.div>
         </div>
-        <figure className="lg:col-span-6">
-          <Frame
-            src={brand("home-oak-residence.webp")}
-            srcSet={`${brand("home-oak-residence-768.webp")} 768w, ${brand("home-oak-residence.webp")} 1536w`}
-            sizes="(min-width: 1024px) 58vw, 100vw"
-            alt="Limestone residence beneath a mature oak, set among rolling Southern California hills"
-            aspect="aspect-[4/3]"
-            position="50% 50%"
-            eager
-            depth={3}
-          />
-        </figure>
       </div>
     </section>
   );
@@ -74,7 +74,7 @@ function Hero() {
 export default function Home() {
   useSeo(
     "Crystal Estates · Exceptional Places. Effortless Living.",
-    "Crystal Estates is a new design-led real estate company shaping intimate residential retreats in Southern California. Founded by Oliver Spina and Yuvraj Agarwala.",
+    "Crystal Estates is a new design-led real estate company shaping intimate residential retreats in Southern California. Founded by Yuvraj Agarwala and Oliver Spina.",
   );
   return (
     <>
@@ -87,6 +87,10 @@ export default function Home() {
             <h2 className="text-balance font-display text-[clamp(2.2rem,5vw,4.4rem)] font-light leading-[1.05] text-patina">
               The spaces we inhabit shape the lives we live.
             </h2>
+            <p className="mt-8 flex flex-wrap items-baseline gap-x-3 text-patina" aria-label="5+ years of industry experience" data-testid="text-industry-experience">
+              <span aria-hidden className="font-display text-[3.5rem] font-light leading-none sm:text-[4.25rem]">5+</span>
+              <span className="text-[0.95rem] leading-relaxed text-ink/75">years of industry experience</span>
+            </p>
           </Rise>
           <div className="relative lg:col-span-4 lg:col-start-9 lg:pl-10 lg:pt-4">
             <div className="absolute inset-y-0 left-0 hidden lg:block">

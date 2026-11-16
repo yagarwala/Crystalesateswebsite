@@ -6,23 +6,10 @@ export const brand = (name: string) => `${BASE}/brand/${name}`;
 
 export const FOUNDERS = [
   {
-    id: "oliver",
-    name: "Oliver Spina",
-    email: "Oliver@crystalestates.us",
-    portrait: "oliver-portrait.webp",
-    w: 626,
-    h: 834,
-    alt: "Portrait of Oliver Spina, co-founder of Crystal Estates, in a dark suit and tie",
-    focus: "Acquisitions · Markets · Disciplined execution",
-    summary:
-      "Born and raised in Los Angeles, Oliver brings experience in real estate acquisitions and residential property across the United States and United Kingdom. He has studied Real Estate Development at the University of Southern California, combining his academic background with hands-on experience in identifying and pursuing real estate opportunities.",
-    bio: "Born and raised in Los Angeles, Oliver brings experience in real estate acquisitions and residential property across the United States and United Kingdom. He has studied Real Estate Development at the University of Southern California, combining his academic background with hands-on experience in identifying and pursuing real estate opportunities.",
-    more: "At Crystal Estates, Oliver focuses on acquisitions, understanding markets and disciplined execution: finding land with genuine character and making sure every step toward it is handled with care.",
-  },
-  {
     id: "yuvraj",
     name: "Yuvraj Agarwala",
     email: "yuvraj@crystalestates.us",
+    linkedin: "https://www.linkedin.com/in/yuvraj-agarwala-b376572a5/",
     portrait: "yuvraj-portrait.webp",
     w: 562,
     h: 750,
@@ -32,6 +19,21 @@ export const FOUNDERS = [
       "Yuvraj brings experience across real estate, construction technology and development strategy. His work spans Clancy Global, real estate investment platform ALT DRX, and his family’s real estate business in India, where he has contributed to structuring acquisitions and development joint ventures.",
     bio: "Yuvraj’s experience spans construction technology, real estate investment and development strategy. At Clancy Global, a construction technology firm, he worked directly with the founder across business strategy, financial modelling, valuations and investor research. At ALT DRX, a fractional real estate investment platform, he contributed to growth initiatives and explored financing partnerships with financial institutions. Through his family’s real estate business in India, he has worked on structuring property acquisitions and development joint ventures. He brings this perspective to Crystal Estates with a focus on thoughtful development, disciplined commercial decisions and lasting partnerships.",
     more: "Yuvraj approaches problems from first principles and across disciplines. At Crystal Estates, he focuses on strategy, modelling and the use of technology to support thoughtful development decisions.",
+  },
+  {
+    id: "oliver",
+    name: "Oliver Spina",
+    email: "Oliver@crystalestates.us",
+    linkedin: null,
+    portrait: "oliver-portrait.webp",
+    w: 626,
+    h: 834,
+    alt: "Portrait of Oliver Spina, co-founder of Crystal Estates, in a dark suit and tie",
+    focus: "Acquisitions · Markets · Disciplined execution",
+    summary:
+      "Born and raised in Los Angeles, Oliver brings experience in real estate acquisitions and residential property across the United States and United Kingdom. He has studied Real Estate Development at the University of Southern California, combining his academic background with hands-on experience in identifying and pursuing real estate opportunities.",
+    bio: "Born and raised in Los Angeles, Oliver brings experience in real estate acquisitions and residential property across the United States and United Kingdom. He has studied Real Estate Development at the University of Southern California, combining his academic background with hands-on experience in identifying and pursuing real estate opportunities.",
+    more: "At Crystal Estates, Oliver focuses on acquisitions, understanding markets and disciplined execution: finding land with genuine character and making sure every step toward it is handled with care.",
   },
 ] as const;
 

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Mail, Plus } from "lucide-react";
+import { ArrowUpRight, Mail, Plus } from "lucide-react";
 import { brand, type Founder } from "@/lib/site";
 import { Collapse, EASE } from "@/components/motion";
 
@@ -35,15 +35,31 @@ export function Portrait({ f, className = "" }: { f: Founder; className?: string
 }
 
 export function FounderEmail({ f, tone = "dark" }: { f: Founder; tone?: "dark" | "light" }) {
+  const linkTone = tone === "dark" ? "text-patina" : "text-gold";
   return (
-    <a
-      href={`mailto:${f.email}`}
-      className={`link-quiet email-wrap mt-6 inline-flex items-center gap-2.5 pb-0.5 text-[0.95rem] ${tone === "dark" ? "text-patina" : "text-gold"}`}
-      data-testid={`link-email-${f.id}`}
-    >
-      <Mail className="h-4 w-4 shrink-0" strokeWidth={1.4} aria-hidden />
-      <span>{f.email}</span>
-    </a>
+    <div className={`mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.95rem] ${linkTone}`}>
+      <a
+        href={`mailto:${f.email}`}
+        className="link-quiet email-wrap inline-flex items-center gap-2.5 pb-0.5"
+        data-testid={`link-email-${f.id}`}
+      >
+        <Mail className="h-4 w-4 shrink-0" strokeWidth={1.4} aria-hidden />
+        <span>{f.email}</span>
+      </a>
+      {f.linkedin && (
+        <a
+          href={f.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${f.name} on LinkedIn (opens in a new tab)`}
+          className="link-quiet inline-flex items-center gap-1 pb-0.5"
+          data-testid={`link-linkedin-${f.id}`}
+        >
+          <span>LinkedIn</span>
+          <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden />
+        </a>
+      )}
+    </div>
   );
 }
 

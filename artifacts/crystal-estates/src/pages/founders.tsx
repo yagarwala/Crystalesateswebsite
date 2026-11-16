@@ -6,7 +6,7 @@ import { FOUNDERS, useSeo } from "@/lib/site";
 export default function Founders() {
   useSeo(
     "Founders",
-    "Crystal Estates is founded by Oliver Spina and Yuvraj Agarwala, bringing complementary experience in property acquisitions, entrepreneurship, construction technology and development strategy.",
+    "Crystal Estates is founded by Yuvraj Agarwala and Oliver Spina, bringing complementary experience in property acquisitions, entrepreneurship, construction technology and development strategy.",
   );
   return (
     <>
@@ -15,7 +15,7 @@ export default function Founders() {
         title="Built with a long view."
         intro={
           <p>
-            Crystal Estates is founded by Oliver Spina and Yuvraj Agarwala, bringing complementary experience in property acquisitions, entrepreneurship, construction technology and development strategy.
+            Crystal Estates is founded by Yuvraj Agarwala and Oliver Spina, bringing complementary experience in property acquisitions, entrepreneurship, construction technology and development strategy.
           </p>
         }
       />

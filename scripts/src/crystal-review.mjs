@@ -41,10 +41,57 @@ try {
       assert.ok(!/Elevation sketch|Architectural study|Brand study|An entrepreneur since twelve|BIM|digital twin/iu.test(publicText), `${route}: retired captions and biography absent`);
       assert.equal(await page.locator("figcaption").count(), 0, `${route}: no empty caption strips`);
       if (route === "/") {
+        assert.equal((await page.locator('[data-testid="text-hero-eyebrow"]').innerText()).trim(), "Design - Led Real Estate Developers based in California");
+        assert.ok(publicText.includes("Exceptional Places.") && publicText.includes("Effortless Living."));
+        assert.equal(
+          await page.getByTestId("text-industry-experience").getAttribute("aria-label"),
+          "5+ years of industry experience",
+        );
+        const founderNames = await page.locator('[data-testid^="card-home-founder-"] h3').allInnerTexts();
+        assert.deepEqual(founderNames, ["Yuvraj Agarwala", "Oliver Spina"]);
+        assert.equal(await page.getByTestId("link-linkedin-yuvraj").getAttribute("href"), "https://www.linkedin.com/in/yuvraj-agarwala-b376572a5/");
+        assert.equal(await page.locator('[data-testid="link-hero-philosophy"]').getAttribute("href"), "/about");
+        assert.equal(await page.locator('[data-testid="link-hero-contact"]').getAttribute("href"), "/contact");
+        const heroHeight = await page.locator(".home-hero").evaluate((el) => el.getBoundingClientRect().height);
+        assert.ok(heroHeight >= height - 1, `Full-bleed hero covers the opening viewport at ${width}`);
+        const heroPosition = await page.locator('[data-testid="img-home-hero"]').evaluate((el) => getComputedStyle(el).objectPosition);
+        if (width < 768) assert.equal(heroPosition, "45% 50%", "Mobile hero keeps the architecture-focused crop");
+        const headerColor = await page.locator("header").evaluate((el) => getComputedStyle(el).backgroundColor);
+        assert.ok(headerColor === "rgba(0, 0, 0, 0)" || headerColor === "transparent", "Home header overlays the hero transparently");
+        await page.evaluate(() => {
+          document.documentElement.style.scrollBehavior = "auto";
+          window.scrollTo(0, 720);
+        });
+        await page.waitForFunction(
+          () => getComputedStyle(document.querySelector("header")).backgroundColor === "rgb(22, 53, 47)",
+          null,
+          { timeout: 1000 },
+        );
+        await page.evaluate(() => {
+          window.scrollTo(0, 0);
+          document.documentElement.style.removeProperty("scroll-behavior");
+        });
+        await page.waitForFunction(
+          () => ["rgba(0, 0, 0, 0)", "transparent"].includes(getComputedStyle(document.querySelector("header")).backgroundColor),
+          null,
+          { timeout: 1000 },
+        );
         assert.ok(publicText.includes("Yuvraj brings experience across real estate, construction technology and development strategy. His work spans Clancy Global, real estate investment platform ALT DRX, and his family’s real estate business in India, where he has contributed to structuring acquisitions and development joint ventures."));
       }
       if (route === "/founders") {
+        const founderCards = page.locator('main [data-testid^="card-founder-"]');
+        const founderNames = await founderCards.locator("h2").allInnerTexts();
+        assert.deepEqual(founderNames, ["Yuvraj Agarwala", "Oliver Spina"]);
+        assert.ok((await page.getByTestId("card-founder-yuvraj").innerText()).includes("01 · Co-founder"));
+        assert.ok((await page.getByTestId("card-founder-oliver").innerText()).includes("02 · Co-founder"));
+        assert.equal(await page.getByTestId("link-linkedin-yuvraj").getAttribute("href"), "https://www.linkedin.com/in/yuvraj-agarwala-b376572a5/");
         assert.ok(publicText.includes("Yuvraj’s experience spans construction technology, real estate investment and development strategy. At Clancy Global, a construction technology firm, he worked directly with the founder across business strategy, financial modelling, valuations and investor research. At ALT DRX, a fractional real estate investment platform, he contributed to growth initiatives and explored financing partnerships with financial institutions. Through his family’s real estate business in India, he has worked on structuring property acquisitions and development joint ventures. He brings this perspective to Crystal Estates with a focus on thoughtful development, disciplined commercial decisions and lasting partnerships."));
+      } else if (route !== "/") {
+        assert.equal(
+          await page.locator("header").evaluate((el) => getComputedStyle(el).backgroundColor),
+          "rgb(22, 53, 47)",
+          `${route}: internal-page header remains green`,
+        );
       }
       assert.ok(await page.locator("header img").count(), `${route}: original logo`);
       if (route === "/") {
@@ -78,7 +125,7 @@ try {
       const imagePaths = data.images.map((image) => image.src);
       const hasImage = (name) => imagePaths.some((src) => src.includes(name));
       if (route === "/") {
-        assert.ok(hasImage("home-oak-residence"), `Home hero uses its dedicated residence image at ${width}`);
+        assert.ok(hasImage("california-fullbleed-hero.webp"), `Home hero uses the supplied full-bleed asset at ${width}`);
         assert.ok(hasImage("live-oak-path"), `Home Place image loads at ${width}`);
       }
       if (route === "/about") {
