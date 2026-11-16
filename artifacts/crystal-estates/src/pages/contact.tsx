@@ -5,10 +5,7 @@ import { PageHead, wrap } from "@/components/site";
 import { CONTACT_EMAIL, FOUNDERS, PURPOSES, buildInquiry, findPurpose, mailto, useSeo, type PurposeSlug } from "@/lib/site";
 
 export default function Contact() {
-  useSeo(
-    "Contact",
-    "Begin the conversation with Crystal Estates about land opportunities, partnerships, design, delivery, brokerage or future residences.",
-  );
+  useSeo("contact");
   const search = useSearch();
   const fromQuery = findPurpose(new URLSearchParams(search).get("purpose"))?.slug;
   const [purpose, setPurpose] = useState<PurposeSlug>(fromQuery ?? "other");

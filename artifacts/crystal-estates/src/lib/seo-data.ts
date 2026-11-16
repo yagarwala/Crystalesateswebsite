@@ -1,0 +1,362 @@
+export const SITE_ORIGIN = "https://crystalestates.us";
+export const ORGANIZATION_ID = `${SITE_ORIGIN}/#organization`;
+export const WEBSITE_ID = `${SITE_ORIGIN}/#website`;
+export const SOCIAL_IMAGE = `${SITE_ORIGIN}/og-image.jpg`;
+export const SOCIAL_IMAGE_ALT = "Crystal Estates · Exceptional Places. Effortless Living.";
+
+export type FaqItem = {
+  question: string;
+  answer: string;
+  linkText?: string;
+  linkHref?: string;
+};
+
+export const FAQ_ITEMS = [
+  {
+    question: "What is Crystal Estates?",
+    answer:
+      "Crystal Estates is a design-led residential developer founded in California in 2026 by Yuvraj Agarwala and Oliver Spina. We intend to create a small number of private weekend retreats within reach of Los Angeles and San Diego.",
+  },
+  {
+    question: "Is Crystal Estates connected to other companies with the same name?",
+    answer:
+      "No. Crystal Estates at crystalestates.us is an independent company. It is not affiliated with other businesses called Crystal Estates, including the real estate brokerage in San Jose.",
+  },
+  {
+    question: "Where will Crystal Estates build?",
+    answer:
+      "In Southern California, within an easy drive of Los Angeles and San Diego. We are studying a number of areas and will share specific places only when a site is secured.",
+  },
+  {
+    question: "Are any homes available now?",
+    answer:
+      "Not yet. Our first developments are still being shaped. You can register your interest on the Private Access page, and we will write to you personally when there is something meaningful to share.",
+    linkText: "Private Access page",
+    linkHref: "/private-access/",
+  },
+  {
+    question: "What does \"invite-only\" mean?",
+    answer:
+      "We intend to share future residences through personal introductions and carefully managed releases, rather than broad public marketing. Registering interest is free and does not commit you to anything.",
+  },
+  {
+    question: "How does working with a landowner work?",
+    answer:
+      "We are building Crystal Estates around joint ventures. Rather than selling land outright, a landowner contributes it to a shared project and takes part in its outcome. Each arrangement is specific to the site, agreed in writing, and reviewed by the landowner's own advisors.",
+    linkText: "joint ventures",
+    linkHref: "/landowners/",
+  },
+  {
+    question: "What kind of land are you looking for?",
+    answer:
+      "Land with natural character, such as mature trees, views, gentle topography, vineyards or orchards, within reach of Los Angeles or San Diego. If a site is not right for an intimate retreat, we will say so.",
+  },
+  {
+    question: "Do you work with brokers?",
+    answer:
+      "Yes. If you know of land suited to a small, design-led retreat, we would be glad to hear from you.",
+  },
+  {
+    question: "Are the images on the website real projects?",
+    answer:
+      "No. The imagery illustrates our design direction. It does not depict a current Crystal Estates development.",
+  },
+  {
+    question: "Who are the founders?",
+    answer:
+      "Yuvraj Agarwala and Oliver Spina. Oliver was born and raised in Los Angeles and has studied Real Estate Development at the University of Southern California. Yuvraj's background spans construction technology, real estate investment and his family's real estate business in India.",
+  },
+  {
+    question: "How do I contact Crystal Estates?",
+    answer:
+      "Write to admin@crystalestates.us, or use the contact page. We read every note ourselves.",
+    linkText: "contact page",
+    linkHref: "/contact/",
+  },
+] as const satisfies readonly FaqItem[];
+
+export type SeoPageKey =
+  | "home"
+  | "about"
+  | "approach"
+  | "founders"
+  | "private-access"
+  | "contact"
+  | "landowners"
+  | "faq"
+  | "privacy"
+  | "not-found";
+
+type SeoPage = {
+  path: string | null;
+  title: string;
+  description: string;
+  breadcrumb?: string;
+  robots?: "index, follow" | "noindex, follow";
+};
+
+export const SEO_PAGES: Record<SeoPageKey, SeoPage> = {
+  home: {
+    path: "/",
+    title: "Crystal Estates · Design-Led Retreats in Southern California",
+    description:
+      "A design-led developer shaping a small number of private weekend retreats within reach of Los Angeles and San Diego. Exceptional Places. Effortless Living.",
+  },
+  about: {
+    path: "/about/",
+    title: "About Crystal Estates · A More Considered Way of Living",
+    description:
+      "Crystal Estates designs intimate residential retreats in Southern California around light, landscape, material and privacy, rather than status.",
+    breadcrumb: "About",
+  },
+  approach: {
+    path: "/approach/",
+    title: "Our Approach to Design-Led Development · Crystal Estates",
+    description:
+      "Five stages that guide how Crystal Estates intends to work: understand the place, design for people, plan the whole setting, build with discipline.",
+    breadcrumb: "Approach",
+  },
+  founders: {
+    path: "/founders/",
+    title: "Founders Yuvraj Agarwala & Oliver Spina · Crystal Estates",
+    description:
+      "Crystal Estates was founded in California in 2026 by Yuvraj Agarwala and Oliver Spina. Meet the founders and how each contributes to the company.",
+    breadcrumb: "Founders",
+  },
+  "private-access": {
+    path: "/private-access/",
+    title: "Private Access to Future Residences · Crystal Estates",
+    description:
+      "Future Crystal Estates residences will be shared by personal introduction. Register your interest in a private introduction.",
+    breadcrumb: "Private Access",
+  },
+  contact: {
+    path: "/contact/",
+    title: "Contact Crystal Estates · Land, Partnerships & Residences",
+    description:
+      "Write to Crystal Estates about land, design and delivery partnerships, investment, broker introductions or future residences.",
+    breadcrumb: "Contact",
+  },
+  landowners: {
+    path: "/landowners/",
+    title: "Land Joint Ventures in Southern California · Crystal Estates",
+    description:
+      "For Southern California landowners: a joint venture with Crystal Estates to shape a small, design-led retreat on your land. Begin a private conversation.",
+    breadcrumb: "For landowners",
+  },
+  faq: {
+    path: "/faq/",
+    title: "Questions About Crystal Estates · FAQ",
+    description:
+      "Plain answers about Crystal Estates: who we are, where we work, how landowner joint ventures work, and how future residences will be introduced.",
+    breadcrumb: "FAQ",
+  },
+  privacy: {
+    path: "/privacy/",
+    title: "Privacy Policy (Draft) · Crystal Estates",
+    description:
+      "How Crystal Estates handles the personal information you send through this website. Draft for legal review.",
+    breadcrumb: "Privacy",
+    robots: "noindex, follow",
+  },
+  "not-found": {
+    path: null,
+    title: "Page Not Found · Crystal Estates",
+    description: "This page could not be found. Return to Crystal Estates.",
+    robots: "noindex, follow",
+  },
+};
+
+const ROUTE_TO_PAGE: Record<string, SeoPageKey> = {
+  "/": "home",
+  "/index.html": "home",
+  "/about": "about",
+  "/approach": "approach",
+  "/founders": "founders",
+  "/private-access": "private-access",
+  "/contact": "contact",
+  "/landowners": "landowners",
+  "/faq": "faq",
+  "/privacy": "privacy",
+  "/404": "not-found",
+};
+
+export function resolveSeoPageKey(pathname: string): SeoPageKey {
+  const path = pathname.split(/[?#]/, 1)[0].replace(/\/+$/, "") || "/";
+  return ROUTE_TO_PAGE[path] ?? "not-found";
+}
+
+export function canonicalUrl(page: SeoPageKey): string | null {
+  const path = SEO_PAGES[page].path;
+  return path ? `${SITE_ORIGIN}${path}` : null;
+}
+
+export function currentPageUrl(page: SeoPageKey, pathname: string): string {
+  const canonical = canonicalUrl(page);
+  if (canonical) return canonical;
+
+  const path = pathname.split(/[?#]/, 1)[0];
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  return `${SITE_ORIGIN}${normalized === "/" ? "/" : `${normalized.replace(/\/+$/, "")}/`}`;
+}
+
+export function structuredData(page: SeoPageKey) {
+  const organization = {
+    "@type": "Organization",
+    "@id": ORGANIZATION_ID,
+    name: "Crystal Estates",
+    alternateName: "Crystal Estates Southern California",
+    url: `${SITE_ORIGIN}/`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE_ORIGIN}/brand/c-160.png`,
+      width: 155,
+      height: 160,
+    },
+    image: SOCIAL_IMAGE,
+    slogan: "Exceptional Places. Effortless Living.",
+    description:
+      "Crystal Estates is a design-led residential developer founded in California in 2026. It is shaping a small number of private weekend retreats within reach of Los Angeles and San Diego, working in joint ventures with landowners. Its first developments are still being planned.",
+    foundingDate: "2026",
+    foundingLocation: {
+      "@type": "Place",
+      name: "California, United States",
+    },
+    areaServed: [
+      { "@type": "AdministrativeArea", name: "Southern California" },
+      { "@type": "City", name: "Los Angeles" },
+      { "@type": "City", name: "San Diego" },
+    ],
+    knowsAbout: [
+      "design-led residential development",
+      "landowner joint ventures",
+      "weekend homes",
+      "residential retreats",
+    ],
+    email: "admin@crystalestates.us",
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer inquiries",
+      email: "admin@crystalestates.us",
+      areaServed: "US-CA",
+      availableLanguage: "English",
+    },
+    founder: [
+      { "@id": `${SITE_ORIGIN}/founders/#yuvraj-agarwala` },
+      { "@id": `${SITE_ORIGIN}/founders/#oliver-spina` },
+    ],
+    disambiguatingDescription:
+      "Not affiliated with other companies named Crystal Estates, including the San Jose real estate brokerage at crystalestates.net.",
+  };
+
+  const graph: Record<string, unknown>[] = [
+    organization,
+    {
+      "@type": "WebSite",
+      "@id": WEBSITE_ID,
+      url: `${SITE_ORIGIN}/`,
+      name: "Crystal Estates",
+      publisher: { "@id": ORGANIZATION_ID },
+      inLanguage: "en-US",
+    },
+    {
+      "@type": "Person",
+      "@id": `${SITE_ORIGIN}/founders/#yuvraj-agarwala`,
+      name: "Yuvraj Agarwala",
+      jobTitle: "Co-founder",
+      worksFor: { "@id": ORGANIZATION_ID },
+      image: `${SITE_ORIGIN}/brand/yuvraj-portrait.webp`,
+      email: "yuvraj@crystalestates.us",
+      sameAs: "https://www.linkedin.com/in/yuvraj-agarwala-b376572a5/",
+    },
+    {
+      "@type": "Person",
+      "@id": `${SITE_ORIGIN}/founders/#oliver-spina`,
+      name: "Oliver Spina",
+      jobTitle: "Co-founder",
+      worksFor: { "@id": ORGANIZATION_ID },
+      image: `${SITE_ORIGIN}/brand/oliver-portrait.webp`,
+      email: "Oliver@crystalestates.us",
+    },
+  ];
+
+  const pageData = SEO_PAGES[page];
+  const pageUrl = canonicalUrl(page);
+  if (page !== "home" && page !== "not-found" && pageData.breadcrumb && pageUrl) {
+    graph.push({
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: `${SITE_ORIGIN}/`,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: pageData.breadcrumb,
+          item: pageUrl,
+        },
+      ],
+    });
+  }
+
+  if (page === "faq") {
+    graph.push({
+      "@type": "FAQPage",
+      mainEntity: FAQ_ITEMS.map(({ question, answer }) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: answer,
+        },
+      })),
+    });
+  }
+
+  return { "@context": "https://schema.org", "@graph": graph };
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+export function renderSeoHead(page: SeoPageKey): string {
+  const pageData = SEO_PAGES[page];
+  const canonical = canonicalUrl(page);
+  const canonicalTags = canonical
+    ? `<link rel="canonical" href="${escapeHtml(canonical)}" />\n<meta property="og:url" content="${escapeHtml(canonical)}" />`
+    : "";
+  const jsonLd = JSON.stringify(structuredData(page), null, 2).replace(/</g, "\\u003c");
+
+  return `<!-- CRYSTAL_SEO_HEAD_START -->
+<title>${escapeHtml(pageData.title)}</title>
+<meta name="description" content="${escapeHtml(pageData.description)}" />
+<meta name="robots" content="${pageData.robots ?? "index, follow"}" />
+${canonicalTags}
+<meta property="og:title" content="${escapeHtml(pageData.title)}" />
+<meta property="og:description" content="${escapeHtml(pageData.description)}" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Crystal Estates" />
+<meta property="og:image" content="${SOCIAL_IMAGE}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="${escapeHtml(SOCIAL_IMAGE_ALT)}" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="${escapeHtml(pageData.title)}" />
+<meta name="twitter:description" content="${escapeHtml(pageData.description)}" />
+<meta name="twitter:image" content="${SOCIAL_IMAGE}" />
+<script id="crystal-structured-data" type="application/ld+json">${jsonLd}</script>
+<!-- CRYSTAL_SEO_HEAD_END -->`;
+}
+
+export function serializeStructuredData(page: SeoPageKey): string {
+  return JSON.stringify(structuredData(page)).replace(/</g, "\\u003c");
+}

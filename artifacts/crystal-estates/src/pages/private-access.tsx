@@ -15,10 +15,7 @@ const SUBJECT = "Future introductions · Crystal Estates";
 const BODY = "Hello Oliver and Yuvraj,\n\nI would like to register my interest in future introductions.\n\nA little about me:\n\nWhat draws me to a retreat in Southern California:\n\nKind regards,\n";
 
 export default function PrivateAccess() {
-  useSeo(
-    "Private Access",
-    "Some places are meant to be discovered. Register your interest in future personal introductions to Crystal Estates residential retreats.",
-  );
+  useSeo("private-access");
   return (
     <>
       <PageHead

@@ -2,7 +2,7 @@ import { ArrowLink, wrap } from "@/components/site";
 import { useSeo } from "@/lib/site";
 
 export default function NotFound() {
-  useSeo("Page not found", "This page could not be found. Return to Crystal Estates.");
+  useSeo("not-found");
   return (
     <section className="bg-patina text-ivory">
       <div className={`${wrap} flex min-h-[80dvh] flex-col justify-end pb-24 pt-40`}>
@@ -13,7 +13,7 @@ export default function NotFound() {
         <p className="mt-8 max-w-lg text-ivory/75">The page you were looking for may have moved, or never existed. Let us take you somewhere considered.</p>
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
           <ArrowLink href="/" variant="gold" testId="link-404-home">Return home</ArrowLink>
-          <ArrowLink href="/contact" variant="light" testId="link-404-contact">Begin a Conversation</ArrowLink>
+          <ArrowLink href="/contact/" variant="light" testId="link-404-contact">Begin a Conversation</ArrowLink>
         </div>
       </div>
     </section>

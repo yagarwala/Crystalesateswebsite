@@ -1,0 +1,96 @@
+import { ArrowLink, PageHead, wrap } from "@/components/site";
+import { DrawLine } from "@/components/motion";
+import { CONTACT_EMAIL, useSeo } from "@/lib/site";
+
+export default function Landowners() {
+  useSeo("landowners");
+
+  return (
+    <>
+      <PageHead
+        eyebrow="Landowners"
+        title="For landowners"
+        intro={
+          <p>
+            If you own land with real character within reach of Los Angeles or San Diego, we would welcome a quiet, unhurried conversation about its future.
+          </p>
+        }
+      />
+
+      <section className="on-ivory bg-ivory">
+        <div className={`${wrap} grid gap-14 py-20 lg:grid-cols-12 lg:py-28`}>
+          <div className="space-y-12 lg:col-span-8 lg:col-start-4">
+            <section>
+              <DrawLine />
+              <h2 className="mt-6 font-display text-[clamp(1.8rem,3.5vw,2.8rem)] font-light leading-tight text-patina">
+                A partnership, not a purchase.
+              </h2>
+              <p className="mt-5 max-w-3xl text-[1.02rem] leading-[1.8] text-ink/75">
+                We are building Crystal Estates around joint ventures with landowners. Instead of selling your land outright, you would contribute it to a shared project and take part in its outcome. Every arrangement is specific to the site, agreed in writing, and reviewed by your own advisors.
+              </p>
+            </section>
+
+            <section>
+              <DrawLine />
+              <h2 className="mt-6 font-display text-[clamp(1.8rem,3.5vw,2.8rem)] font-light leading-tight text-patina">
+                The land we look for.
+              </h2>
+              <p className="mt-5 max-w-3xl text-[1.02rem] leading-[1.8] text-ink/75">
+                Land with natural character: mature trees, views, gentle topography, vineyards or orchards, within an easy drive of Los Angeles or San Diego.
+              </p>
+            </section>
+
+            <section>
+              <DrawLine />
+              <h2 className="mt-6 font-display text-[clamp(1.8rem,3.5vw,2.8rem)] font-light leading-tight text-patina">
+                How a conversation begins.
+              </h2>
+              <ol className="mt-6 space-y-5 text-[1.02rem] leading-[1.8] text-ink/75">
+                <li className="grid grid-cols-[2.5rem_1fr] gap-3">
+                  <span className="font-display text-[1.3rem] text-gold-deep">1</span>
+                  <span>You tell us a little about the land.</span>
+                </li>
+                <li className="grid grid-cols-[2.5rem_1fr] gap-3">
+                  <span className="font-display text-[1.3rem] text-gold-deep">2</span>
+                  <span>We look at it privately and honestly. If it is not right for an intimate retreat, we will say so.</span>
+                </li>
+                <li className="grid grid-cols-[2.5rem_1fr] gap-3">
+                  <span className="font-display text-[1.3rem] text-gold-deep">3</span>
+                  <span>If it is, we discuss a possible structure, and you take whatever time and advice you need.</span>
+                </li>
+              </ol>
+            </section>
+
+            <section>
+              <DrawLine />
+              <h2 className="mt-6 font-display text-[clamp(1.8rem,3.5vw,2.8rem)] font-light leading-tight text-patina">
+                What we will not do.
+              </h2>
+              <p className="mt-5 max-w-3xl text-[1.02rem] leading-[1.8] text-ink/75">
+                We will not pressure you, share your details, or ask for exclusivity before you are ready.
+              </p>
+            </section>
+
+            <div className="border-l border-gold/60 pl-5">
+              <p className="text-[0.92rem] leading-relaxed text-ink/65">
+                We are a new company and our first project is still being shaped. We would rather tell you that plainly than overstate it.
+              </p>
+            </div>
+
+            <div className="flex flex-col items-start gap-5 pt-2">
+              <ArrowLink href="/contact/?purpose=land" variant="solid" testId="link-landowners-contact">
+                Begin a conversation
+              </ArrowLink>
+              <p className="text-[0.88rem] text-ink/65">
+                Or write to{" "}
+                <a className="link-quiet email-wrap text-patina" href={`mailto:${CONTACT_EMAIL}`}>
+                  {CONTACT_EMAIL}
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

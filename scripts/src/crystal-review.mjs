@@ -12,7 +12,7 @@ const browser = await chromium.launch({
 });
 const errors = [];
 const report = { layouts: [], interactions: [], imageSizes: [], errors };
-const routes = ["/", "/about", "/approach", "/founders", "/private-access", "/contact"];
+const routes = ["/", "/about/", "/approach/", "/founders/", "/private-access/", "/contact/", "/landowners/", "/faq/", "/privacy/"];
 const widths = process.env.REVIEW_WIDTHS
   ? process.env.REVIEW_WIDTHS.split(",").map(Number)
   : [360, 390, 768, 1024, 1440, 1920];
@@ -37,6 +37,31 @@ try {
       assert.equal(response.status(), 200, `${route} direct visit`);
       await settle();
       assert.equal(await page.locator("h1").count(), 1, `${route}: one primary heading`);
+      if (route !== "/") {
+        assert.equal(
+          await page.locator('link[rel="canonical"]').getAttribute("href"),
+          `https://crystalestates.us${route}`,
+          `${route}: absolute trailing-slash canonical`,
+        );
+        assert.equal(await page.locator('meta[property="og:url"]').getAttribute("content"), `https://crystalestates.us${route}`);
+      }
+      if (route === "/privacy/") {
+        assert.equal(await page.locator('meta[name="robots"]').getAttribute("content"), "noindex, follow");
+        assert.ok((await page.locator("main").innerText()).includes("Draft for legal review. This policy has not yet been finalised and may change."));
+        assert.ok((await page.locator("main").innerText()).includes("Last updated: November 2026 (draft)"));
+      }
+      if (route === "/faq/") {
+        assert.equal(await page.locator("main details").count(), 11);
+        const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+        const faqData = graph["@graph"].find((entry) => entry["@type"] === "FAQPage");
+        assert.equal(faqData.mainEntity.length, 11, "FAQPage JSON-LD includes every displayed question");
+        assert.ok((await page.locator("main").innerText()).includes("Are any homes available now?"));
+      }
+      if (route === "/landowners/") {
+        assert.ok((await page.locator("main").innerText()).includes("A partnership, not a purchase."));
+        assert.equal(await page.getByTestId("link-landowners-contact").getAttribute("href"), "/contact/?purpose=land");
+        assert.ok((await page.locator("main").innerText()).includes("admin@crystalestates.us"));
+      }
       const publicText = await page.locator("main").innerText();
       assert.ok(!/Elevation sketch|Architectural study|Brand study|An entrepreneur since twelve|BIM|digital twin/iu.test(publicText), `${route}: retired captions and biography absent`);
       assert.equal(await page.locator("figcaption").count(), 0, `${route}: no empty caption strips`);
@@ -45,13 +70,13 @@ try {
         assert.ok(publicText.includes("Exceptional Places.") && publicText.includes("Effortless Living."));
         assert.equal(
           await page.getByTestId("text-industry-experience").getAttribute("aria-label"),
-          "5+ years of industry experience",
+          "5+ years of combined team experience",
         );
         const founderNames = await page.locator('[data-testid^="card-home-founder-"] h3').allInnerTexts();
         assert.deepEqual(founderNames, ["Yuvraj Agarwala", "Oliver Spina"]);
         assert.equal(await page.getByTestId("link-linkedin-yuvraj").getAttribute("href"), "https://www.linkedin.com/in/yuvraj-agarwala-b376572a5/");
-        assert.equal(await page.locator('[data-testid="link-hero-philosophy"]').getAttribute("href"), "/about");
-        assert.equal(await page.locator('[data-testid="link-hero-contact"]').getAttribute("href"), "/contact");
+        assert.equal(await page.locator('[data-testid="link-hero-philosophy"]').getAttribute("href"), "/about/");
+        assert.equal(await page.locator('[data-testid="link-hero-contact"]').getAttribute("href"), "/contact/");
         const heroHeight = await page.locator(".home-hero").evaluate((el) => el.getBoundingClientRect().height);
         assert.ok(heroHeight >= height - 1, `Full-bleed hero covers the opening viewport at ${width}`);
         const heroPosition = await page.locator('[data-testid="img-home-hero"]').evaluate((el) => getComputedStyle(el).objectPosition);
@@ -78,7 +103,7 @@ try {
         );
         assert.ok(publicText.includes("Yuvraj brings experience across real estate, construction technology and development strategy. His work spans Clancy Global, real estate investment platform ALT DRX, and his family’s real estate business in India, where he has contributed to structuring acquisitions and development joint ventures."));
       }
-      if (route === "/founders") {
+      if (route === "/founders/") {
         const founderCards = page.locator('main [data-testid^="card-founder-"]');
         const founderNames = await founderCards.locator("h2").allInnerTexts();
         assert.deepEqual(founderNames, ["Yuvraj Agarwala", "Oliver Spina"]);
@@ -94,6 +119,19 @@ try {
         );
       }
       assert.ok(await page.locator("header img").count(), `${route}: original logo`);
+      const internalHrefs = await page.locator('a[href^="/"]').evaluateAll((links) =>
+        links.map((link) => link.getAttribute("href")),
+      );
+      for (const href of internalHrefs) {
+        const path = href.split("?")[0];
+        assert.ok(path === "/" || path.endsWith("/"), `${route}: internal URL uses a trailing slash (${href})`);
+      }
+      assert.ok(
+        (await page.locator('header a[href="/landowners/"]').count()) > 0,
+        `${route}: Landowners appears in primary navigation`,
+      );
+      assert.ok((await page.locator('footer a[href="/faq/"]').count()) > 0, `${route}: FAQ appears in footer`);
+      assert.ok((await page.locator('footer a[href="/privacy/"]').count()) > 0, `${route}: Privacy appears in footer`);
       if (route === "/") {
         const ctas = await page.locator('[data-testid^="link-hero-"]').evaluateAll((links) =>
           links.map((link) => ({ text: link.textContent, bottom: link.getBoundingClientRect().bottom, viewport: innerHeight })),
@@ -128,13 +166,13 @@ try {
         assert.ok(hasImage("california-fullbleed-hero.webp"), `Home hero uses the supplied full-bleed asset at ${width}`);
         assert.ok(hasImage("live-oak-path"), `Home Place image loads at ${width}`);
       }
-      if (route === "/about") {
+      if (route === "/about/") {
         assert.ok(hasImage("dappled-courtyard-chairs"), `About courtyard image loads at ${width}`);
         assert.ok(hasImage("live-oak-path"), `About landscape image loads at ${width}`);
       }
-      if (route === "/approach") assert.ok(hasImage("limestone-pivot-door"), `Approach material image loads at ${width}`);
-      if (route === "/private-access") assert.ok(hasImage("cedar-garden-gate"), `Private Access image loads at ${width}`);
-      if (route === "/" || route === "/founders") {
+      if (route === "/approach/") assert.ok(hasImage("limestone-pivot-door"), `Approach material image loads at ${width}`);
+      if (route === "/private-access/") assert.ok(hasImage("cedar-garden-gate"), `Private Access image loads at ${width}`);
+      if (route === "/" || route === "/founders/") {
         assert.ok(data.emails.some((href) => href.toLowerCase() === "mailto:oliver@crystalestates.us"));
         assert.ok(data.emails.some((href) => href.toLowerCase() === "mailto:yuvraj@crystalestates.us"));
       }
@@ -142,7 +180,7 @@ try {
       if (width === 1440 || width === 390) {
         await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
         await page.waitForTimeout(700);
-        const name = `${route === "/" ? "home" : route.slice(1)}-${width}`;
+        const name = `${route === "/" ? "home" : route.slice(1).replaceAll("/", "")}-${width}`;
         await page.screenshot({ path: new URL(`${name}-first.png`, output).pathname });
         await page.screenshot({ path: new URL(`${name}-full.png`, output).pathname, fullPage: true });
       }
@@ -151,6 +189,14 @@ try {
       }
     }
   }
+  const noJsContext = await browser.newContext({ javaScriptEnabled: false });
+  const noJsPage = await noJsContext.newPage();
+  await noJsPage.goto(`${base}/faq/`, { waitUntil: "networkidle" });
+  assert.equal(await noJsPage.locator("main details").count(), 11, "FAQ answers remain available with JavaScript disabled");
+  assert.ok((await noJsPage.locator("main").textContent()).includes("We are building Crystal Estates around joint ventures."));
+  await noJsContext.close();
+  report.interactions.push("FAQ answers remain in the HTML without JavaScript");
+
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${base}/`);
   await settle();
@@ -209,7 +255,7 @@ try {
   }
   report.interactions.push("Both founder biographies expand and collapse");
 
-  await page.goto(`${base}/contact?purpose=broker`);
+  await page.goto(`${base}/contact/?purpose=broker`);
   await settle();
   const draft = page.locator('[data-testid="link-email-crystal"]');
   assert.ok(decodeURIComponent(await draft.getAttribute("href")).includes("Broker Introduction"));
@@ -243,7 +289,7 @@ try {
   assert.equal(await menuLinks.first().evaluate((element) => document.activeElement === element), true);
   await dialog.getByRole("link", { name: "Founders", exact: false }).click();
   await page.waitForTimeout(1000);
-  assert.ok(page.url().endsWith("/founders"));
+  assert.ok(page.url().endsWith("/founders/"));
   assert.ok(await page.evaluate(() => getComputedStyle(document.documentElement).overflow !== "hidden"));
   report.interactions.push("Mobile menu: Escape, focus restoration/trap, navigation and scroll unlock");
 

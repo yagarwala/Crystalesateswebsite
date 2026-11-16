@@ -79,6 +79,7 @@ export function StudyFigure({
 
 function Header() {
   const [location] = useLocation();
+  const currentPath = location.replace(/\/+$/, "") || "/";
   const reduce = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -150,7 +151,7 @@ function Header() {
     triggerRef.current?.focus({ preventScroll: true });
   };
 
-  const items = [...NAV, { href: "/contact", label: "Begin a Conversation" }];
+  const items = [...NAV, { href: "/contact/", label: "Begin a Conversation" }];
   const isHome = location === "/";
 
   return (
@@ -173,8 +174,8 @@ function Header() {
             <Link
               key={n.href}
               href={n.href}
-              data-testid={`link-nav-${n.href.slice(1)}`}
-              aria-current={location === n.href ? "page" : undefined}
+              data-testid={`link-nav-${n.href.slice(1).replace(/\/$/, "")}`}
+              aria-current={currentPath === n.href.replace(/\/+$/, "") ? "page" : undefined}
               className={`link-quiet whitespace-nowrap pb-0.5 text-[0.84rem] tracking-[0.03em] hover:text-ivory ${
                 location === n.href ? "!bg-[length:100%_1px] text-ivory" : "text-ivory/80"
               }`}
@@ -183,9 +184,9 @@ function Header() {
             </Link>
           ))}
           <Link
-            href="/contact"
+            href="/contact/"
             data-testid="link-nav-contact"
-            aria-current={location === "/contact" ? "page" : undefined}
+            aria-current={currentPath === "/contact" ? "page" : undefined}
             className="cta-arrow btn-press inline-flex items-center gap-3 whitespace-nowrap border border-gold/70 px-5 py-2.5 text-[0.8rem] tracking-[0.06em] text-ivory hover:bg-gold hover:text-ink"
           >
             Begin a Conversation <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden />
@@ -249,8 +250,8 @@ function Header() {
                 >
                   <Link
                     href={n.href}
-                    data-testid={`link-menu-${n.href.slice(1)}`}
-                    aria-current={location === n.href ? "page" : undefined}
+                    data-testid={`link-menu-${n.href.slice(1).replace(/\/$/, "")}`}
+                    aria-current={currentPath === n.href.replace(/\/+$/, "") ? "page" : undefined}
                     className="flex items-baseline gap-5 py-5 text-ivory"
                   >
                     <span className="w-6 text-[0.7rem] tracking-[0.2em] text-gold">0{i + 1}</span>
@@ -301,13 +302,19 @@ function Footer() {
         <DrawLine tone="light" className="mt-20" />
         <div className="flex flex-col gap-8 pt-8 md:flex-row md:items-center md:justify-between">
           <nav aria-label="Footer" className="flex flex-wrap gap-x-8 gap-y-3">
-            {[...NAV, { href: "/contact", label: "Contact" }].map((n) => (
-              <Link key={n.href} href={n.href} className="link-quiet pb-0.5 text-[0.82rem] text-ivory/75 hover:text-ivory" data-testid={`link-footer-${n.href.slice(1)}`}>
+            {[...NAV, { href: "/contact/", label: "Contact" }].map((n) => (
+              <Link key={n.href} href={n.href} className="link-quiet pb-0.5 text-[0.82rem] text-ivory/75 hover:text-ivory" data-testid={`link-footer-${n.href.slice(1).replace(/\/$/, "")}`}>
                 {n.label}
               </Link>
             ))}
           </nav>
-          <p className="text-[0.75rem] tracking-[0.04em] text-ivory/50">© {new Date().getFullYear()} Crystal Estates · Design-led development · Southern California</p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <nav aria-label="Information" className="flex gap-x-5">
+              <Link href="/faq/" className="link-quiet pb-0.5 text-[0.75rem] text-ivory/60 hover:text-ivory" data-testid="link-footer-faq">FAQ</Link>
+              <Link href="/privacy/" className="link-quiet pb-0.5 text-[0.75rem] text-ivory/60 hover:text-ivory" data-testid="link-footer-privacy">Privacy</Link>
+            </nav>
+            <p className="text-[0.75rem] tracking-[0.04em] text-ivory/50">© 2026 Crystal Estates · Design-led development · Southern California</p>
+          </div>
         </div>
       </div>
     </footer>
@@ -360,7 +367,7 @@ export function SiteShell({ render }: { render: (location: string) => ReactNode 
 }
 
 /** Interior masthead: patina field, crystalline C as quiet architectural identity, drawn base line. */
-export function PageHead({ eyebrow, title, intro, testId }: { eyebrow: string; title: string; intro?: ReactNode; testId?: string }) {
+export function PageHead({ eyebrow, title, intro, testId, banner }: { eyebrow: string; title: string; intro?: ReactNode; testId?: string; banner?: ReactNode }) {
   const reduce = useReducedMotion();
   return (
     <section className="relative overflow-hidden bg-patina text-ivory">
@@ -374,6 +381,7 @@ export function PageHead({ eyebrow, title, intro, testId }: { eyebrow: string; t
         transition={{ duration: 1.6, ease: EASE, delay: 0.1 }}
       />
       <div className="relative mx-auto grid max-w-[1440px] gap-8 px-5 pb-16 pt-32 sm:px-8 lg:grid-cols-12 lg:px-14 lg:pb-24 lg:pt-44">
+        {banner && <div className="lg:col-span-12">{banner}</div>}
         <div className="flex items-center gap-3 lg:col-span-3 lg:items-start lg:pt-5">
           <Mark className="h-5 md:hidden" />
           <p className="eyebrow text-gold">{eyebrow}</p>

@@ -4,10 +4,7 @@ import { FounderProfile } from "@/components/founder";
 import { FOUNDERS, useSeo } from "@/lib/site";
 
 export default function Founders() {
-  useSeo(
-    "Founders",
-    "Crystal Estates is founded by Yuvraj Agarwala and Oliver Spina, bringing complementary experience in property acquisitions, entrepreneurship, construction technology and development strategy.",
-  );
+  useSeo("founders");
   return (
     <>
       <PageHead
@@ -35,7 +32,7 @@ export default function Founders() {
             </p>
           </Rise>
           <div className="lg:col-span-3 lg:col-start-10 lg:self-end">
-            <ArrowLink href="/contact" testId="link-founders-contact">
+            <ArrowLink href="/contact/" testId="link-founders-contact">
               Begin a Conversation
             </ArrowLink>
           </div>

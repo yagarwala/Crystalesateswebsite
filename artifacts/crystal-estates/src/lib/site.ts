@@ -1,4 +1,11 @@
 import { useEffect } from "react";
+import {
+  canonicalUrl,
+  currentPageUrl,
+  SEO_PAGES,
+  serializeStructuredData,
+  type SeoPageKey,
+} from "./seo-data";
 
 export const CONTACT_EMAIL = "admin@crystalestates.us";
 export const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -40,10 +47,11 @@ export const FOUNDERS = [
 export type Founder = (typeof FOUNDERS)[number];
 
 export const NAV = [
-  { href: "/about", label: "About" },
-  { href: "/approach", label: "Approach" },
-  { href: "/founders", label: "Founders" },
-  { href: "/private-access", label: "Private Access" },
+  { href: "/about/", label: "About" },
+  { href: "/approach/", label: "Approach" },
+  { href: "/landowners/", label: "Landowners" },
+  { href: "/founders/", label: "Founders" },
+  { href: "/private-access/", label: "Private Access" },
 ] as const;
 
 /**
@@ -140,15 +148,39 @@ function setMeta(attr: "name" | "property", key: string, content: string) {
   el.setAttribute("content", content);
 }
 
-export function useSeo(title: string, description: string) {
+export function useSeo(page: SeoPageKey) {
   useEffect(() => {
-    const full = title.includes("Crystal Estates") ? title : `${title} · Crystal Estates`;
-    document.title = full;
-    setMeta("name", "description", description);
-    setMeta("property", "og:title", full);
-    setMeta("property", "og:description", description);
-    setMeta("property", "og:url", window.location.href);
-    setMeta("name", "twitter:title", full);
-    setMeta("name", "twitter:description", description);
-  }, [title, description]);
+    const metadata = SEO_PAGES[page];
+    const pageUrl = currentPageUrl(page, window.location.pathname);
+    document.title = metadata.title;
+    setMeta("name", "description", metadata.description);
+    setMeta("name", "robots", metadata.robots ?? "index, follow");
+    setMeta("property", "og:title", metadata.title);
+    setMeta("property", "og:description", metadata.description);
+    setMeta("property", "og:url", pageUrl);
+    setMeta("name", "twitter:title", metadata.title);
+    setMeta("name", "twitter:description", metadata.description);
+
+    const canonical = canonicalUrl(page);
+    const existingCanonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) {
+      const canonicalLink = existingCanonical ?? document.createElement("link");
+      canonicalLink.rel = "canonical";
+      canonicalLink.href = canonical;
+      if (!existingCanonical) document.head.appendChild(canonicalLink);
+    } else {
+      existingCanonical?.remove();
+    }
+
+    let structuredDataScript = document.head.querySelector<HTMLScriptElement>(
+      "#crystal-structured-data",
+    );
+    if (!structuredDataScript) {
+      structuredDataScript = document.createElement("script");
+      structuredDataScript.id = "crystal-structured-data";
+      structuredDataScript.type = "application/ld+json";
+      document.head.appendChild(structuredDataScript);
+    }
+    structuredDataScript.textContent = serializeStructuredData(page);
+  }, [page]);
 }

@@ -49,10 +49,7 @@ const STAGES = [
 
 export default function Approach() {
   const [open, setOpen] = useState<number | null>(0);
-  useSeo(
-    "Approach",
-    "Thoughtfulness before construction. The five guiding stages of how Crystal Estates intends to approach design-led residential development.",
-  );
+  useSeo("approach");
   return (
     <>
       <PageHead
@@ -130,10 +127,10 @@ export default function Approach() {
               We are looking for landowners, architects, builders, brokers and investment partners who share a long view.
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <ArrowLink href="/contact?purpose=architecture" variant="gold" testId="link-approach-design">
+              <ArrowLink href="/contact/?purpose=architecture" variant="gold" testId="link-approach-design">
                 Design & Delivery
               </ArrowLink>
-              <ArrowLink href="/contact" variant="light" testId="link-approach-contact">
+              <ArrowLink href="/contact/" variant="light" testId="link-approach-contact">
                 Begin a Conversation
               </ArrowLink>
             </div>

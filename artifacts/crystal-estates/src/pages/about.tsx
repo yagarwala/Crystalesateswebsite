@@ -13,10 +13,7 @@ const ELEMENTS = [
 ];
 
 export default function About() {
-  useSeo(
-    "About",
-    "Crystal Estates is a design-led real estate development company with a long-term ambition to create intimate residential retreats in Southern California.",
-  );
+  useSeo("about");
   return (
     <>
       <PageHead
@@ -102,16 +99,16 @@ export default function About() {
             We want to create places that make life feel beautiful.
           </Rise>
           <div className="mt-20 flex flex-col items-start gap-4 sm:flex-row sm:justify-center">
-            <ArrowLink href="/approach" testId="link-about-approach">
+            <ArrowLink href="/approach/" testId="link-about-approach">
               Our Approach
             </ArrowLink>
-            <ArrowLink href="/founders" variant="line" testId="link-about-founders">
+            <ArrowLink href="/founders/" variant="line" testId="link-about-founders">
               Meet the Founders
             </ArrowLink>
           </div>
           <p className="mt-10 text-center text-[0.9rem] text-ink/60">
             Or{" "}
-            <Link href="/contact" className="link-quiet inline-flex items-center gap-1 text-patina" data-testid="link-about-contact">
+            <Link href="/contact/" className="link-quiet inline-flex items-center gap-1 text-patina" data-testid="link-about-contact">
               begin a conversation <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden />
             </Link>
           </p>

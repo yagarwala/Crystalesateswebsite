@@ -58,10 +58,10 @@ function Hero() {
             Thoughtfully designed residential retreats shaped by architecture, nature, and a more considered way of living.
           </motion.p>
           <motion.div className="hero-actions mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap" {...enter(0.42, 8)}>
-            <ArrowLink href="/about" variant="gold" testId="link-hero-philosophy">
+            <ArrowLink href="/about/" variant="gold" testId="link-hero-philosophy">
               Discover Our Philosophy
             </ArrowLink>
-            <ArrowLink href="/contact" variant="light" testId="link-hero-contact">
+            <ArrowLink href="/contact/" variant="light" testId="link-hero-contact">
               Begin a Conversation
             </ArrowLink>
           </motion.div>
@@ -72,10 +72,7 @@ function Hero() {
 }
 
 export default function Home() {
-  useSeo(
-    "Crystal Estates · Exceptional Places. Effortless Living.",
-    "Crystal Estates is a new design-led real estate company shaping intimate residential retreats in Southern California. Founded by Yuvraj Agarwala and Oliver Spina.",
-  );
+  useSeo("home");
   return (
     <>
       <Hero />
@@ -87,9 +84,9 @@ export default function Home() {
             <h2 className="text-balance font-display text-[clamp(2.2rem,5vw,4.4rem)] font-light leading-[1.05] text-patina">
               The spaces we inhabit shape the lives we live.
             </h2>
-            <p className="mt-8 flex flex-wrap items-baseline gap-x-3 text-patina" aria-label="5+ years of industry experience" data-testid="text-industry-experience">
+            <p className="mt-8 flex flex-wrap items-baseline gap-x-3 text-patina" aria-label="5+ years of combined team experience" data-testid="text-industry-experience">
               <span aria-hidden className="font-display text-[3.5rem] font-light leading-none sm:text-[4.25rem]">5+</span>
-              <span className="text-[0.95rem] leading-relaxed text-ink/75">years of industry experience</span>
+              <span className="text-[0.95rem] leading-relaxed text-ink/75">years of combined team experience</span>
             </p>
           </Rise>
           <div className="relative lg:col-span-4 lg:col-start-9 lg:pl-10 lg:pt-4">
@@ -100,7 +97,7 @@ export default function Home() {
               <p className="text-[1.08rem] leading-[1.75] text-ink/80">
                 Crystal Estates is being built around a simple ambition: to create places people genuinely want to return to. We bring together thoughtful architecture, natural surroundings and a long view of what makes a home feel exceptional.
               </p>
-              <Link href="/about" className="link-quiet mt-8 inline-flex items-center gap-2 pb-1 text-[0.9rem] text-patina" data-testid="link-intro-about">
+              <Link href="/about/" className="link-quiet mt-8 inline-flex items-center gap-2 pb-1 text-[0.9rem] text-patina" data-testid="link-intro-about">
                 Read about our philosophy <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden />
               </Link>
             </Rise>
@@ -167,7 +164,7 @@ export default function Home() {
                 Two founders, one long view.
               </h2>
             </Rise>
-            <Link href="/founders" className="link-quiet inline-flex items-center gap-2 self-start pb-1 text-[0.9rem] text-patina md:self-auto" data-testid="link-home-founders">
+            <Link href="/founders/" className="link-quiet inline-flex items-center gap-2 self-start pb-1 text-[0.9rem] text-patina md:self-auto" data-testid="link-home-founders">
               Meet the founders <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden />
             </Link>
           </div>
@@ -175,7 +172,7 @@ export default function Home() {
           <div className="mt-14 grid gap-20 md:grid-cols-2 md:gap-10 lg:gap-20">
             {FOUNDERS.map((f, k) => (
               <article key={f.id} className={`grid gap-7 sm:grid-cols-[minmax(0,210px)_1fr] sm:gap-8 ${k === 1 ? "md:mt-24" : ""}`} data-testid={`card-home-founder-${f.id}`}>
-                <Link href="/founders" aria-label={`Read ${f.name}'s full profile`} className="block max-w-[260px] sm:max-w-none" data-testid={`link-home-portrait-${f.id}`}>
+                <Link href="/founders/" aria-label={`Read ${f.name}'s full profile`} className="block max-w-[260px] sm:max-w-none" data-testid={`link-home-portrait-${f.id}`}>
                   <Portrait f={f} />
                 </Link>
                 <div>
@@ -204,7 +201,7 @@ export default function Home() {
               <li key={p.slug}>
                 <DrawLine delay={i * 0.12} />
                 <Link
-                  href={`/contact?purpose=${p.slug}`}
+                  href={p.slug === "land" ? "/landowners/" : `/contact/?purpose=${p.slug}`}
                   data-testid={`link-partner-${p.slug}`}
                   className="group grid gap-3 py-8 transition-colors duration-500 hover:bg-ivory/50 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-8 sm:px-4"
                 >
@@ -245,7 +242,7 @@ export default function Home() {
               In time, we intend to share future residences through personal introductions and carefully managed releases, rather than broad public marketing. Our first developments are still being shaped.
             </p>
             <div className="mt-10">
-              <ArrowLink href="/private-access" testId="link-home-private-access">
+              <ArrowLink href="/private-access/" testId="link-home-private-access">
                 Register Your Interest
               </ArrowLink>
             </div>

@@ -1,51 +1,57 @@
 import type { Plugin } from "vite";
+import {
+  FAQ_ITEMS,
+  renderSeoHead,
+  resolveSeoPageKey,
+  SEO_PAGES,
+  type SeoPageKey,
+} from "./src/lib/seo-data";
 
-const pages: Record<string, { title: string; description: string }> = {
-  "/": {
-    title: "Crystal Estates · Exceptional Places. Effortless Living.",
-    description: "Crystal Estates is a new design-led real estate company shaping intimate residential retreats in Southern California.",
-  },
-  "/about": {
-    title: "About · Crystal Estates",
-    description: "A design-led real estate development company with a long-term ambition to create intimate residential retreats in Southern California.",
-  },
-  "/approach": {
-    title: "Our Approach · Crystal Estates",
-    description: "Discover the principles guiding Crystal Estates: thoughtful architecture, natural context, disciplined development and lasting ownership.",
-  },
-  "/founders": {
-    title: "Founders · Crystal Estates",
-    description: "Meet Oliver Spina and Yuvraj Agarwala, co-founders of Crystal Estates, and the complementary perspectives behind the company.",
-  },
-  "/private-access": {
-    title: "Private Access · Crystal Estates",
-    description: "Our first developments are still being shaped. Express your interest in future personal introductions to Crystal Estates.",
-  },
-  "/contact": {
-    title: "Contact · Crystal Estates",
-    description: "Begin the conversation with Crystal Estates about land opportunities, partnerships, design, delivery, brokerage or future residences.",
-  },
-};
+const SEO_HEAD_BLOCK = /<!-- CRYSTAL_SEO_HEAD_START -->[\s\S]*?<!-- CRYSTAL_SEO_HEAD_END -->/;
+const FAQ_FALLBACK_BLOCK = /<!-- CRYSTAL_FAQ_FALLBACK_START -->[\s\S]*?<!-- CRYSTAL_FAQ_FALLBACK_END -->/;
 
-function applyMetadata(html: string, route: string) {
-  const page = pages[route];
-  if (!page) return html;
-  return html
-    .replace(/<title>[\s\S]*?<\/title>/, `<title>${page.title}</title>`)
-    .replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*(")/g, `$1${page.description}$2`)
-    .replace(/(<meta (?:name|property)="(?:og:title|twitter:title)" content=")[^"]*(")/g, `$1${page.title}$2`)
-    .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${route}$2`);
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
 }
 
-/** Share crawlers receive page-specific metadata without needing JavaScript. */
+function renderFaqFallback(): string {
+  const questions = FAQ_ITEMS.map((item) => {
+    const phraseIndex = item.linkText && item.linkHref ? item.answer.indexOf(item.linkText) : -1;
+    const answer =
+      phraseIndex >= 0 && item.linkText && item.linkHref
+        ? `${escapeHtml(item.answer.slice(0, phraseIndex))}<a href="${escapeHtml(item.linkHref)}">${escapeHtml(item.linkText)}</a>${escapeHtml(item.answer.slice(phraseIndex + item.linkText.length))}`
+        : escapeHtml(item.answer);
+    return `<details class="faq-item border-t border-patina/20 py-6"><summary class="cursor-pointer font-display text-[1.45rem] leading-snug text-patina">${escapeHtml(item.question)}</summary><p class="mt-4 max-w-3xl text-[1rem] leading-[1.8] text-ink/75">${answer}</p></details>`;
+  }).join("");
+
+  return `<noscript><main class="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-14"><p class="eyebrow text-gold-deep">FAQ</p><h1 class="mt-5 font-display text-[clamp(2.5rem,6.6vw,5.9rem)] font-light leading-[1.02] text-patina">Questions, answered plainly.</h1><div class="faq-list mt-12 max-w-4xl">${questions}</div></main></noscript>`;
+}
+
+function applyMetadata(html: string, page: SeoPageKey): string {
+  if (!SEO_HEAD_BLOCK.test(html)) {
+    throw new Error("Crystal Estates SEO head markers are missing from index.html.");
+  }
+  if (!FAQ_FALLBACK_BLOCK.test(html)) {
+    throw new Error("Crystal Estates FAQ fallback markers are missing from index.html.");
+  }
+  return html
+    .replace(SEO_HEAD_BLOCK, () => renderSeoHead(page))
+    .replace(FAQ_FALLBACK_BLOCK, () => `<!-- CRYSTAL_FAQ_FALLBACK_START -->${page === "faq" ? renderFaqFallback() : ""}<!-- CRYSTAL_FAQ_FALLBACK_END -->`);
+}
+
+/** Page metadata and structured data are emitted before crawlers need JavaScript. */
 export function pageMetadata(): Plugin {
   return {
     name: "crystal-page-metadata",
     transformIndexHtml: {
       order: "post",
       handler(html, context) {
-        const requestPath = (context.originalUrl || context.path).split("?")[0];
-        return applyMetadata(html, requestPath.replace(/\/$/, "") || "/");
+        const requestPath = (context.originalUrl || context.path || "/").split("?")[0];
+        return applyMetadata(html, resolveSeoPageKey(requestPath));
       },
     },
     generateBundle: {
@@ -53,13 +59,28 @@ export function pageMetadata(): Plugin {
       handler(_options, bundle) {
         const shell = bundle["index.html"];
         if (!shell || shell.type !== "asset") return;
-        for (const route of Object.keys(pages).filter((path) => path !== "/")) {
+
+        const shellHtml =
+          typeof shell.source === "string"
+            ? shell.source
+            : new TextDecoder().decode(shell.source);
+        const homeHtml = applyMetadata(shellHtml, "home");
+        shell.source = homeHtml;
+
+        for (const [pageKey, page] of Object.entries(SEO_PAGES) as [SeoPageKey, (typeof SEO_PAGES)[SeoPageKey]][]) {
+          if (!page.path || pageKey === "home" || pageKey === "not-found") continue;
           this.emitFile({
             type: "asset",
-            fileName: `${route.slice(1)}/index.html`,
-            source: applyMetadata(String(shell.source), route),
+            fileName: `${page.path.slice(1)}index.html`,
+            source: applyMetadata(homeHtml, pageKey),
           });
         }
+
+        this.emitFile({
+          type: "asset",
+          fileName: "404.html",
+          source: applyMetadata(homeHtml, "not-found"),
+        });
       },
     },
   };

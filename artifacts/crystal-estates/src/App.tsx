@@ -5,6 +5,9 @@ import Home from "@/pages/home";
 import About from "@/pages/about";
 import Approach from "@/pages/approach";
 import Founders from "@/pages/founders";
+import Landowners from "@/pages/landowners";
+import Faq from "@/pages/faq";
+import Privacy from "@/pages/privacy";
 import PrivateAccess from "@/pages/private-access";
 import Contact from "@/pages/contact";
 import NotFound from "@/pages/not-found";
@@ -15,11 +18,14 @@ function Router() {
     <SiteShell
       render={(loc) => (
         <RoutedErrorBoundary loc={loc}>
-          <Switch location={loc}>
+          <Switch location={loc.replace(/\/+$/, "") || "/"}>
           <Route path="/" component={Home} />
           <Route path="/about" component={About} />
           <Route path="/approach" component={Approach} />
+          <Route path="/landowners" component={Landowners} />
           <Route path="/founders" component={Founders} />
+          <Route path="/faq" component={Faq} />
+          <Route path="/privacy" component={Privacy} />
           <Route path="/private-access" component={PrivateAccess} />
           <Route path="/contact" component={Contact} />
           <Route component={NotFound} />
