@@ -63,6 +63,9 @@ Website references are exclusively local copies and derivatives; temporary trans
 - The responsive review checks all six routes at 360, 390, 768, 1024, 1440 and 1920 widths. The latest route and motion reports passed; desktop and mobile full-page captures were visually inspected. The running review preview is `https://3b872827-5b40-4b9b-95c7-8fa63ec6b1ea-00-2o51y02m7kzuu.janeway.replit.dev/`.
 
 ## Enquiries
-- All enquiries open a pre-filled draft in the visitor's own email app (mailto to admin@crystalestates.us). The site does not send, store, or receive anything.
-- Purpose options, context copy and email draft text live in `src/lib/site.ts` (`PURPOSES`, `buildInquiry`). A future delivery integration (form service or CRM) can reuse `buildInquiry` as the single source of subject/body.
-- Contact supports `/contact?purpose=land|investment|architecture|construction|broker|residences|other`.
+- Contact, landowner and private-access forms submit to `/api/inquiries` and accepted submissions are stored in the development PostgreSQL database in `public.inquiries`.
+- To review submissions, open Replit's **Database** tool, select the development database, open the `inquiries` table, and inspect its rows. The API response never returns saved inquiry details.
+- The table stores the inquiry type, contact details, optional land details/message, creation time, source page path and user agent. The schema was pushed to development only; production was not changed.
+- Optional email notifications use Nodemailer and remain off until `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and `SMTP_PASS` are added through Replit Secrets. `NOTIFY_TO` is optional and defaults to `admin@crystalestates.us`. Without SMTP settings, submissions are still stored and the API logs that notification was skipped. Failed email notifications do not undo a saved inquiry.
+- Contact purpose options and their context/prompts live in `src/lib/site.ts` (`PURPOSES`). The public contact route accepts `/contact/?purpose=land|investment|architecture|construction|broker|residences|other`.
+- The inbox link and founder email links remain available as fallbacks. No SMTP secrets were requested or added, and no inquiry emails were sent during development verification.

@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: inquiries
+    description: Public inquiry submissions
 paths:
   /healthz:
     get:
@@ -24,6 +26,43 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /inquiries:
+    post:
+      operationId: createInquiry
+      tags: [inquiries]
+      summary: Submit an inquiry
+      description: Accepts an inquiry for a response from Crystal Estates.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InquiryInput"
+      responses:
+        "200":
+          description: Inquiry accepted, including silently ignored honeypot submissions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InquiryResult"
+        "400":
+          description: Invalid inquiry
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InquiryError"
+        "429":
+          description: Too many submissions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InquiryError"
+        "500":
+          description: The inquiry could not be saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InquiryError"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +72,64 @@ components:
           type: string
       required:
         - status
+    InquiryInput:
+      type: object
+      description: >
+        Contact submissions require a purpose and message. Landowner submissions
+        require a land location and approximate size. Private-access submissions
+        require a city. The API derives source page path and user agent.
+      required:
+        - formType
+        - name
+        - email
+        - renderedAt
+      properties:
+        formType:
+          type: string
+          enum: [contact, landowner, private_access]
+        purpose:
+          type: ["string", "null"]
+          enum: [land, investment, architecture, construction, broker, residences, other, null]
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        phone:
+          type: ["string", "null"]
+          maxLength: 60
+        city:
+          type: ["string", "null"]
+          maxLength: 120
+        landLocation:
+          type: ["string", "null"]
+          maxLength: 250
+        approximateLandSize:
+          type: ["string", "null"]
+          maxLength: 100
+        message:
+          type: ["string", "null"]
+          maxLength: 4000
+        honeypot:
+          type: string
+          maxLength: 200
+        renderedAt:
+          type: integer
+          minimum: 0
+    InquiryResult:
+      type: object
+      required: [ok]
+      properties:
+        ok:
+          type: boolean
+          const: true
+    InquiryError:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
 

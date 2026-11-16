@@ -59,8 +59,17 @@ try {
       }
       if (route === "/landowners/") {
         assert.ok((await page.locator("main").innerText()).includes("A partnership, not a purchase."));
-        assert.equal(await page.getByTestId("link-landowners-contact").getAttribute("href"), "/contact/?purpose=land");
+        assert.equal(await page.getByTestId("form-landowner").count(), 1);
+        assert.ok(await page.getByLabel("Location of land (city/county)").count());
+        assert.ok(await page.getByLabel("Approximate size").count());
+        assert.ok(await page.getByTestId("form-landowner-submit").isVisible());
         assert.ok((await page.locator("main").innerText()).includes("admin@crystalestates.us"));
+      }
+      if (route === "/private-access/") {
+        assert.equal(await page.getByTestId("form-private-access").count(), 1);
+        assert.ok(await page.getByLabel("City").count());
+        assert.ok(await page.getByLabel("What draws you to a retreat in Southern California?").count());
+        assert.ok(await page.getByTestId("form-private-access-submit").isVisible());
       }
       const publicText = await page.locator("main").innerText();
       assert.ok(!/Elevation sketch|Architectural study|Brand study|An entrepreneur since twelve|BIM|digital twin/iu.test(publicText), `${route}: retired captions and biography absent`);
@@ -257,16 +266,28 @@ try {
 
   await page.goto(`${base}/contact/?purpose=broker`);
   await settle();
-  const draft = page.locator('[data-testid="link-email-crystal"]');
-  assert.ok(decodeURIComponent(await draft.getAttribute("href")).includes("Broker Introduction"));
-  const radios = page.getByRole("radio");
-  for (let i = 0; i < await radios.count(); i++) {
-    await radios.nth(i).check({ force: true });
-    assert.equal(await radios.nth(i).isChecked(), true);
-    assert.ok((await draft.getAttribute("href")).startsWith("mailto:admin@crystalestates.us?"));
+  const contactForm = page.getByTestId("form-contact");
+  const purposeSelect = page.getByLabel("Purpose");
+  assert.equal(await purposeSelect.inputValue(), "broker", "Contact purpose query preselects the form");
+  assert.ok((await page.getByTestId("text-purpose-context").innerText()).includes("Brokers often know a place"));
+  assert.equal(await page.locator("form").count(), 1, "Contact page renders a live form");
+  assert.ok(await page.locator('a[href="mailto:admin@crystalestates.us"]').count(), "Company inbox remains visible");
+  for (const purpose of ["land", "investment", "architecture", "construction", "broker", "residences", "other"]) {
+    await purposeSelect.selectOption(purpose);
+    assert.equal(await purposeSelect.inputValue(), purpose);
   }
-  assert.equal(await page.locator("form").count(), 0, "No unconfigured form");
-  report.interactions.push("All contact purposes and contextual mailto drafts");
+  await page.getByTestId("form-contact-submit").click();
+  assert.ok(await page.locator("#form-contact-name-error").isVisible(), "Inline required-field messages appear");
+  await page.getByLabel("Name").fill("Test Submission");
+  await page.getByLabel("Email").fill("test@example.com");
+  await purposeSelect.selectOption("other");
+  await page.getByLabel("Message").fill("Automated development test; please ignore.");
+  await page.waitForTimeout(3_200);
+  await page.getByTestId("form-contact-submit").click();
+  await page.waitForSelector('[data-testid="form-contact-success"]', { timeout: 10_000 });
+  assert.ok((await page.getByTestId("form-contact-success").innerText()).includes("Thank you. We read every note ourselves and will reply personally."));
+  assert.equal(await contactForm.count(), 0, "Success replaces the form");
+  report.interactions.push("Contact purpose selector, validation and successful database submission");
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${base}/`);

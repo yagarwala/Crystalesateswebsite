@@ -1,6 +1,7 @@
-import { ArrowLink, PageHead, wrap } from "@/components/site";
+import { PageHead, wrap } from "@/components/site";
 import { DrawLine } from "@/components/motion";
 import { CONTACT_EMAIL, useSeo } from "@/lib/site";
+import { InquiryForm } from "@/components/inquiry-form";
 
 export default function Landowners() {
   useSeo("landowners");
@@ -77,12 +78,16 @@ export default function Landowners() {
               </p>
             </div>
 
-            <div className="flex flex-col items-start gap-5 pt-2">
-              <ArrowLink href="/contact/?purpose=land" variant="solid" testId="link-landowners-contact">
-                Begin a conversation
-              </ArrowLink>
+            <div className="pt-2">
+              <InquiryForm
+                formType="landowner"
+                messageLabel="Anything you would like us to know"
+                messagePlaceholder="Share anything else that may help us understand the land."
+                submitLabel="Begin a conversation"
+                testId="form-landowner"
+              />
               <p className="text-[0.88rem] text-ink/65">
-                Or write to{" "}
+                <span className="mt-4 inline-block">Or write to</span>{" "}
                 <a className="link-quiet email-wrap text-patina" href={`mailto:${CONTACT_EMAIL}`}>
                   {CONTACT_EMAIL}
                 </a>

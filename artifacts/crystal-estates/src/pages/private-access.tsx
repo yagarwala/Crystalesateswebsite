@@ -1,7 +1,7 @@
-import { CONTACT_EMAIL, brand, mailto, useSeo } from "@/lib/site";
+import { brand, useSeo } from "@/lib/site";
 import { PageHead, StudyFigure, wrap } from "@/components/site";
-import { ArrowRight } from "lucide-react";
 import { DrawLine } from "@/components/motion";
+import { InquiryForm } from "@/components/inquiry-form";
 
 const JOURNEY = [
   ["Discover", "You come to know Crystal Estates, our thinking and the places we hope to create."],
@@ -10,9 +10,6 @@ const JOURNEY = [
   ["Private Preview", "For future eligible developments, a considered preview of the place, its architecture and its setting."],
   ["Reservation & Ownership", "For future eligible developments, a clear and transparent path toward ownership."],
 ];
-
-const SUBJECT = "Future introductions · Crystal Estates";
-const BODY = "Hello Oliver and Yuvraj,\n\nI would like to register my interest in future introductions.\n\nA little about me:\n\nWhat draws me to a retreat in Southern California:\n\nKind regards,\n";
 
 export default function PrivateAccess() {
   useSeo("private-access");
@@ -34,18 +31,14 @@ export default function PrivateAccess() {
             <p className="font-display text-[clamp(1.8rem,3.4vw,2.7rem)] font-light leading-[1.15] text-patina">
               Our first developments are still being shaped. Register your interest in future introductions.
             </p>
-            <div className="mt-12">
-              <a
-                href={mailto(SUBJECT, BODY)}
-                className="cta-arrow inline-flex items-center gap-5 bg-patina px-6 py-4 text-[0.85rem] tracking-[0.06em] text-ivory transition-colors hover:bg-patina-deep"
-                data-testid="link-register-interest"
-                aria-describedby="email-note"
-              >
-                Register your interest by email <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden />
-              </a>
-              <p id="email-note" className="mt-4 text-[0.82rem] text-ink/60">
-                Opens your email app, addressed to {CONTACT_EMAIL}.
-              </p>
+            <div className="mt-10">
+              <InquiryForm
+                formType="private_access"
+                messageLabel="What draws you to a retreat in Southern California?"
+                messagePlaceholder="A few words are enough."
+                submitLabel="Request a private introduction"
+                testId="form-private-access"
+              />
             </div>
           </div>
           <StudyFigure
