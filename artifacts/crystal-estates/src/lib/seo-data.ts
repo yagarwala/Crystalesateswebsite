@@ -140,7 +140,7 @@ export const SEO_PAGES: Record<SeoPageKey, SeoPage> = {
     path: "/partners/",
     title: "Ecosystem Partners · Crystal Estates",
     description:
-      "Crystal Estates builds productive, transparent relationships with landowners, investors, architects, contractors, brokers and homeowners.",
+      "Crystal Estates builds productive, transparent relationships with buyers, brokers, landowners, development partners and investors.",
     breadcrumb: PARTNER_OVERVIEW.name,
   },
   "partner-buyers": {

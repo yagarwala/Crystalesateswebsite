@@ -13,8 +13,8 @@ export default function Partners() {
         title="Good places are made by many hands."
         intro={
           <p>
-            We build productive, transparent relationships with landowners,
-            investors, architects, contractors, brokers and homeowners.
+            We build productive, transparent relationships with buyers, brokers,
+            landowners, development partners and investors.
           </p>
         }
       />
