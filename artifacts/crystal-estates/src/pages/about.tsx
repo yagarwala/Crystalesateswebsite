@@ -9,7 +9,7 @@ const ELEMENTS = [
   ["Open space", "Room to breathe, inside and out, with clear thresholds between the two."],
   ["Airflow", "Homes that cool and refresh themselves the way buildings in warm climates always have."],
   ["Proportion", "The quiet geometry that makes a room feel right before you can say why."],
-  ["Material", "Stone, timber and plaster chosen to age gracefully and feel good underhand."],
+  ["Material", "Stone, timber and plaster chosen to age gracefully and feel good to the touch."],
 ];
 
 export default function About() {
@@ -73,7 +73,7 @@ export default function About() {
             Nature is not the view. It is part of the home.
           </h2>
           <p className="text-[1.05rem] leading-[1.8] text-ivory/80 lg:col-span-5 lg:col-start-8">
-            We want landscape to be integral rather than decorative: existing trees kept where they stand, gardens that belong to the region, outdoor rooms used as often as indoor ones. A home should make it easy to spend the day outside and natural to come back in.
+              Landscape is integral, never decorative: existing trees kept where they stand, gardens that belong to the region, outdoor rooms used as often as indoor ones. A home should make it easy to spend the day outside and natural to come back in.
           </p>
         </div>
       </section>
@@ -88,7 +88,7 @@ export default function About() {
             </div>
             <div className="space-y-6 text-[1.05rem] leading-[1.8] text-ink/75 lg:col-span-5 lg:col-start-8">
               <p>
-                We are not interested in homes designed to impress from the road. We are interested in homes that make the people inside them feel at ease: private when they want to be, part of something when they choose to be.
+                We design homes to put the people inside them at ease, not to impress from the road: private when they want to be, part of something when they choose to be.
               </p>
               <p>
                 That means modest scale, generous quality, and neighbourhoods small enough for people to know one another.
@@ -96,7 +96,7 @@ export default function About() {
             </div>
           </div>
           <Rise as="p" className="mx-auto mt-24 max-w-4xl text-center font-display text-[clamp(2rem,4.6vw,3.8rem)] font-light italic leading-[1.15] text-patina">
-            We want to create places that make life feel beautiful.
+            We create places that make life feel beautiful.
           </Rise>
           <div className="mt-20 flex flex-col items-start gap-4 sm:flex-row sm:justify-center">
             <ArrowLink href="/approach/" testId="link-about-approach">

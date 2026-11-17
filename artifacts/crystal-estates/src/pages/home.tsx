@@ -108,7 +108,7 @@ export default function Home() {
                 A mark cut like stone, set like a joint.
               </h2>
               <p className="mt-6 text-[1rem] leading-[1.8] text-ink/75">
-                The crystalline C is made of facets that only hold together because each edge is exact. That is the standard we want for every place we make: precise where it matters, warm where you live, and always shaped by its setting.
+                The crystalline C is made of facets that only hold together because each edge is exact. That is the standard for every place we make: precise where it matters, warm where you live, and always shaped by its setting.
               </p>
             </Rise>
           </div>
@@ -135,7 +135,7 @@ export default function Home() {
           </Rise>
           <Rise delay={0.1} className="space-y-6 text-[1.05rem] leading-[1.8] text-ivory/80 lg:col-span-6 lg:col-start-7 lg:pt-3">
             <p>
-              We are beginning in Southern California and, where the right opportunity arises, the San Francisco Bay Area: places close enough to be part of ordinary life, and calm enough to feel like somewhere else entirely.
+              In Southern California and, where the right opportunity arises, the San Francisco Bay Area: places close enough to be part of ordinary life, and calm enough to feel like somewhere else entirely.
             </p>
             <p>
               Private homes, considered shared amenities and natural landscape, held together by managed convenience, so that arriving feels effortless and staying feels unhurried.

@@ -24,7 +24,7 @@ const THEMES = [
     key: "experience",
     label: "Experience",
     title: "The life that gathers around a home.",
-    body: "A community is more than its walls. We imagine thoughtfully shared places, a sense of belonging among neighbours, and ownership that feels easy, with the everyday details considered so time there can be spent well.",
+    body: "A community is more than its walls. We plan thoughtfully shared places, a sense of belonging among neighbours, and ownership that feels easy, with the everyday details considered so time there can be spent well.",
     image: "dappled-courtyard-chairs.webp",
     alt: "Two teak chairs sit in a stone courtyard beneath the dappled shade of a tree",
   },

@@ -34,45 +34,40 @@ export const FAQ_ITEMS = [
       "No. Crystal Estates at crystalestates.us is an independent company. It is not affiliated with other businesses called Crystal Estates, including the real estate brokerage in San Jose.",
   },
   {
-    question: "Where will Crystal Estates build?",
+    question: "Where does Crystal Estates develop?",
     answer:
-      "We are beginning in Southern California, around Los Angeles and San Diego, and will consider the San Francisco Bay Area where the right opportunity arises. We share specific places once a site is secured.",
-  },
-  {
-    question: "How are residences made available?",
-    answer:
-      "By personal introduction rather than public listing. You can register your interest on the Private Access page, and we will write to you personally.",
-    linkText: "Private Access page",
-    linkHref: "/private-access/",
+      "In Southern California, around Los Angeles and San Diego, and in the San Francisco Bay Area where the right opportunity arises. We share specific places once a site is secured.",
   },
   {
     question: "What does \"invite-only\" mean?",
     answer:
-      "Residences are shared through personal introductions and carefully managed releases, rather than broad public marketing. Registering interest is free and does not commit you to anything.",
+      "Residences are shared through personal introductions and carefully managed releases, not public listing. Registering interest on the Private Access page is free and commits you to nothing.",
+    linkText: "Private Access page",
+    linkHref: "/private-access/",
   },
   {
-    question: "How does working with a landowner work?",
+    question: "How do you work with landowners?",
     answer:
       "There is no single structure. Depending on the land and the owner's goals, it may be a joint venture, where the land is contributed to a shared project and the owner takes part in its outcome; an outright acquisition; or another structure we agree together. Each arrangement is specific to the site, agreed in writing, and reviewed by the landowner's own advisors.",
     linkText: "joint venture",
     linkHref: "/landowners/",
   },
   {
-    question: "What kind of land are you looking for?",
+    question: "What kind of land do you look for?",
     answer:
-      "Land with natural character, such as mature trees, views, gentle topography, vineyards or orchards, in Southern California or, where the right opportunity arises, the San Francisco Bay Area. If a site is not right for what we develop, we will say so.",
+      "Land with natural character, such as mature trees, views, gentle topography, vineyards or orchards, in Southern California or, where the right opportunity arises, the San Francisco Bay Area. If a site is not right for what we develop, we say so.",
   },
   {
     question: "Do you work with brokers?",
     answer:
-      "Yes. If you know of land suited to a thoughtfully designed residential development, we welcome an introduction. See our page for brokers.",
+      "Yes. We welcome introductions to land, opportunities and future homeowners. See our page for brokers.",
     linkText: "page for brokers",
     linkHref: "/partners/brokers/",
   },
   {
-    question: "Are the images on the website real projects?",
+    question: "What do the images on this website show?",
     answer:
-      "No. The imagery illustrates our design direction. It does not depict a current Crystal Estates development.",
+      "They are illustrative of our design direction: the light, materials and landscape we design around.",
   },
   {
     question: "Who are the founders?",
@@ -131,7 +126,7 @@ export const SEO_PAGES: Record<SeoPageKey, SeoPage> = {
     path: "/approach/",
     title: "Our Approach to Design-Led Development · Crystal Estates",
     description:
-      "Five stages guide how Crystal Estates works: understand the place, design for people, plan the whole setting, build with discipline.",
+      "Five stages guide how Crystal Estates works: understand the place, design for people, plan the whole setting, develop with discipline, plan for ownership.",
     breadcrumb: "Approach",
   },
   founders: {
@@ -174,7 +169,7 @@ export const SEO_PAGES: Record<SeoPageKey, SeoPage> = {
   },
   "private-access": {
     path: "/private-access/",
-    title: "Private Access to Future Residences · Crystal Estates",
+    title: "Private Access to Crystal Estates Residences",
     description:
       "Crystal Estates residences are shared by personal introduction and carefully managed releases. Register your interest in a private introduction.",
     breadcrumb: "Private Access",
@@ -198,7 +193,7 @@ export const SEO_PAGES: Record<SeoPageKey, SeoPage> = {
     path: "/faq/",
     title: "Questions About Crystal Estates · FAQ",
     description:
-      "Plain answers about Crystal Estates: who we are, what and where we develop, how we work with landowners, and how future residences will be shared.",
+      "Plain answers about Crystal Estates: who we are, what and where we develop, how we work with landowners, and how residences are shared.",
     breadcrumb: "FAQ",
   },
   privacy: {

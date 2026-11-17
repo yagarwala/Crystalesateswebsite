@@ -5,10 +5,10 @@ import { InquiryForm } from "@/components/inquiry-form";
 
 const JOURNEY = [
   ["Discover", "You come to know Crystal Estates, our thinking and the principles that guide each place."],
-  ["Request Access", "You write to us to express interest in a personal introduction."],
+  ["Request Access", "You register your interest in a personal introduction."],
   ["Personal Introduction", "We write to you personally when there is something meaningful to share."],
-  ["Private Preview", "For future eligible developments, a considered preview of the place, its architecture and its setting."],
-  ["Reservation & Ownership", "For future eligible developments, a clear and transparent path toward ownership."],
+  ["Private Preview", "A considered preview of the place, its architecture and its setting."],
+  ["Reservation & Ownership", "A clear, transparent path to ownership, subject to applicable approvals."],
 ];
 
 export default function PrivateAccess() {
@@ -58,21 +58,20 @@ export default function PrivateAccess() {
               The introduction journey.
             </h2>
             <p className="text-[1rem] leading-[1.8] text-ink/70 lg:col-span-5 lg:col-start-8">
-              Registering interest begins a personal conversation. Preview and ownership apply only when a residence is available.
+              Registering interest begins a personal conversation.
             </p>
           </div>
           <ol className="mt-16 grid gap-0 md:grid-cols-5">
             {JOURNEY.map(([t, d], i) => (
               <li
                 key={t}
-                className={`py-8 md:pr-6 ${i >= 3 ? "text-ink/70" : ""}`}
+                className="py-8 md:pr-6"
                 data-testid={`stage-journey-${i + 1}`}
               >
                 <DrawLine delay={i * 0.15} className="-mt-8 mb-8" />
                 <span className="text-[0.75rem] tracking-[0.18em] text-gold-deep">0{i + 1}</span>
                 <h3 className="mt-4 font-display text-[1.5rem] leading-tight text-patina">{t}</h3>
                 <p className="mt-3 text-[0.94rem] leading-relaxed">{d}</p>
-                {i >= 3 && <p className="eyebrow mt-4 text-[0.62rem] text-gold-deep">Future developments only</p>}
               </li>
             ))}
           </ol>

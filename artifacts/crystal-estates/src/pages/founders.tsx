@@ -12,7 +12,7 @@ export default function Founders() {
         title="Built with a long view."
         intro={
           <p>
-            Crystal Estates is founded by Yuvraj Agarwala and Oliver Spina, bringing complementary experience in property acquisitions, entrepreneurship, construction technology and development strategy.
+            Crystal Estates was founded by Yuvraj Agarwala and Oliver Spina, who bring complementary experience in property acquisitions, entrepreneurship, construction technology and development strategy.
           </p>
         }
       />
@@ -26,9 +26,9 @@ export default function Founders() {
       <section className="on-ivory bg-sand">
         <div className={`${wrap} grid gap-12 py-24 lg:grid-cols-12 lg:py-36`}>
           <Rise className="lg:col-span-8">
-            <p className="eyebrow text-gold-deep">A shared intention</p>
+            <p className="eyebrow text-gold-deep">A shared standard</p>
             <p className="mt-8 text-balance font-display text-[clamp(2rem,4.6vw,3.8rem)] font-light leading-[1.12] text-patina">
-              We want Crystal Estates to be known for the care behind every decision.
+              Every decision at Crystal Estates is held to the same standard of care.
             </p>
           </Rise>
           <div className="lg:col-span-3 lg:col-start-10 lg:self-end">

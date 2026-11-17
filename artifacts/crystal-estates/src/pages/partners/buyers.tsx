@@ -24,7 +24,7 @@ export default function PartnerBuyers() {
           <Rise className="lg:col-span-5">
             <DrawLine />
             <h2 className="mt-6 font-display text-[clamp(1.8rem,3.5vw,2.7rem)] font-light leading-tight text-patina">
-              What we are designing toward
+              What we design for
             </h2>
             <p className="mt-5 text-[1.02rem] leading-[1.8] text-ink/75">
               Homes shaped by architecture, nature and effortless ownership.
@@ -35,7 +35,7 @@ export default function PartnerBuyers() {
           <Rise delay={0.1} className="lg:col-span-5 lg:col-start-8">
             <DrawLine />
             <h2 className="mt-6 font-display text-[clamp(1.8rem,3.5vw,2.7rem)] font-light leading-tight text-patina">
-              How introductions will work
+              How introductions work
             </h2>
             <p className="mt-5 text-[1.02rem] leading-[1.8] text-ink/75">
               Registering interest is free and commits you to nothing. We will

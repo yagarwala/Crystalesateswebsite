@@ -31,7 +31,7 @@ export default function Contact() {
         intro={
           <>
             <p>
-              Whether you are considering a land opportunity, a potential partnership, or future residence ownership, we welcome thoughtful introductions.
+              Whether you are a buyer, broker, landowner, development partner or investor, every note is read by the founders.
             </p>
             <a href={`mailto:${CONTACT_EMAIL}`} className="link-quiet email-wrap mt-8 inline-block pb-1 font-display text-[1.6rem] text-gold sm:text-[2rem]" data-testid="link-contact-email">
               {CONTACT_EMAIL}
@@ -45,7 +45,7 @@ export default function Contact() {
             <div key={purpose} className="page-in" aria-live="polite">
               <p className="eyebrow text-gold-deep">{touched ? p.label : "Your introduction"}</p>
               <p className="mt-6 font-display text-[1.55rem] font-light leading-snug text-patina sm:text-[1.8rem]" data-testid="text-purpose-context">
-                {touched ? p.context : "Choose the subject that fits best, then share what would be helpful for us to know."}
+                {touched ? p.context : "Choose the subject that fits, and share what would help us understand."}
               </p>
               <p className="mt-8 text-[0.9rem] text-ink/70">It helps to include:</p>
               <ul className="mt-3 space-y-2">

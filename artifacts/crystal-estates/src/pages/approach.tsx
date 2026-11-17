@@ -10,15 +10,15 @@ const STAGES = [
     summary: "Every decision starts with the land: its light, landscape, access and the community around it.",
     detail: [
       "We begin with careful site research: topography, soils, water, sun paths, prevailing winds, views and existing trees, alongside planning context and the character of nearby towns.",
-      "The aim is to understand what a place wants to be before deciding what to build on it, and to walk away from land that does not suit what we develop.",
+      "We understand what a place wants to be before deciding what to build on it, and we walk away from land that does not suit what we develop.",
     ],
   },
   {
     title: "Design for human experience",
     summary: "Architecture measured by how people feel inside it, not by how it photographs.",
     detail: [
-      "We want to work with architects who respond to context: proportion, natural light, cross-ventilation, privacy between neighbours and materials suited to the climate.",
-      "Digital modelling and other technology can help test these qualities early, so that sunlight, sightlines and space are understood before construction begins rather than discovered after.",
+      "We work with architects who respond to context: proportion, natural light, cross-ventilation, privacy between neighbours and materials suited to the climate.",
+      "Digital modelling tests these qualities early, so that sunlight, sightlines and space are understood before construction begins, not discovered after.",
     ],
   },
   {
@@ -73,7 +73,7 @@ export default function Approach() {
                 position="50% 50%"
               />
               <p className="mt-6 text-[0.85rem] leading-relaxed text-ink/60">
-                The imagery throughout this site illustrates our design direction. It does not depict a current Crystal Estates development.
+                Images throughout this site are illustrative of our design direction.
               </p>
             </div>
           </div>
@@ -124,11 +124,11 @@ export default function Approach() {
           </h2>
           <div className="lg:col-span-5 lg:col-start-8">
             <p className="text-[1.05rem] leading-[1.8] text-ivory/80">
-              We are looking for landowners, architects, builders, brokers and investment partners who share a long view.
+              We work with buyers, brokers, landowners, development partners and investors who share a long view.
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <ArrowLink href="/contact/?purpose=architecture" variant="gold" testId="link-approach-design">
-                Design & Delivery
+              <ArrowLink href="/partners/" variant="gold" testId="link-approach-design">
+                Ecosystem Partners
               </ArrowLink>
               <ArrowLink href="/contact/" variant="light" testId="link-approach-contact">
                 Begin a Conversation
