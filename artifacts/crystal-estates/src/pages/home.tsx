@@ -48,7 +48,7 @@ function Hero() {
             </motion.em>
           </h1>
           <motion.p className="hero-purpose mt-7 max-w-md text-[1.02rem] leading-relaxed text-ivory/80 sm:text-[1.1rem]" {...enter(0.32, 10)}>
-            Thoughtfully designed residences and communities, shaped by architecture, nature and effortless ownership.
+            Thoughtfully designed homes and residential communities in California, shaped by architecture, nature and effortless ownership.
           </motion.p>
           <motion.div className="hero-actions mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap" {...enter(0.42, 8)}>
             <ArrowLink href="/about/" variant="gold" testId="link-hero-philosophy">
@@ -128,19 +128,36 @@ export default function Home() {
         </div>
         <div className={`${wrap} grid gap-12 py-20 lg:grid-cols-12 lg:py-28`}>
           <Rise className="lg:col-span-5">
-            <p className="eyebrow text-gold">The vision</p>
+            <p className="eyebrow text-gold">What we develop</p>
             <h2 id="vision-heading" className="mt-6 font-display text-[clamp(2.6rem,6vw,5rem)] font-light leading-none">
-              A place to return to.
+              From a single home to a community.
             </h2>
           </Rise>
-          <Rise delay={0.1} className="space-y-6 text-[1.05rem] leading-[1.8] text-ivory/80 lg:col-span-6 lg:col-start-7 lg:pt-3">
-            <p>
-              In Southern California and, where the right opportunity arises, the San Francisco Bay Area: places close enough to be part of ordinary life, and calm enough to feel like somewhere else entirely.
-            </p>
-            <p>
-              Private homes, considered shared amenities and natural landscape, held together by managed convenience, so that arriving feels effortless and staying feels unhurried.
-            </p>
-            <p className="font-display text-[1.45rem] font-light italic leading-snug text-sand">
+          <Rise delay={0.1} className="lg:col-span-6 lg:col-start-7 lg:pt-3">
+            <ol className="space-y-7">
+              <li className="grid grid-cols-[2.8rem_minmax(0,1fr)] gap-4">
+                <span className="font-display text-[1.15rem] text-sand">01</span>
+                <div>
+                  <h3 className="font-display text-[1.5rem] leading-tight text-ivory">Single-family homes</h3>
+                  <p className="mt-2 text-[1rem] leading-[1.8] text-ivory/80">We acquire existing houses on well-located lots, or partner with their owners, and replace them with thoughtfully designed new homes.</p>
+                </div>
+              </li>
+              <li className="grid grid-cols-[2.8rem_minmax(0,1fr)] gap-4">
+                <span className="font-display text-[1.15rem] text-sand">02</span>
+                <div>
+                  <h3 className="font-display text-[1.5rem] leading-tight text-ivory">Apartments and condominiums</h3>
+                  <p className="mt-2 text-[1rem] leading-[1.8] text-ivory/80">Residential buildings designed with the same care for light, proportion and privacy as a private home.</p>
+                </div>
+              </li>
+              <li className="grid grid-cols-[2.8rem_minmax(0,1fr)] gap-4">
+                <span className="font-display text-[1.15rem] text-sand">03</span>
+                <div>
+                  <h3 className="font-display text-[1.5rem] leading-tight text-ivory">Weekend-home communities</h3>
+                  <p className="mt-2 text-[1rem] leading-[1.8] text-ivory/80">Small, gated communities of weekend homes in settings of natural beauty in California.</p>
+                </div>
+              </li>
+            </ol>
+            <p className="mt-10 font-display text-[1.45rem] font-light italic leading-snug text-sand">
               We build relationships with people who share a belief in thoughtful places.
             </p>
           </Rise>

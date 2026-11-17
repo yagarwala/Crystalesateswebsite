@@ -15,9 +15,7 @@ export default function PartnerBrokers() {
         title="Introductions, handled with care."
         intro={
           <p>
-            Brokers often know a place, or a person, long before anything is
-            listed. We welcome introductions to land, opportunities and future
-            homeowners.
+            Brokers often know a property, or a person, long before anything is listed. We welcome introductions to existing homes, development sites and future homeowners.
           </p>
         }
       />
@@ -30,10 +28,7 @@ export default function PartnerBrokers() {
                 What we welcome
               </h2>
               <p className="mt-5 text-[1.02rem] leading-[1.8] text-ink/75">
-                Land with natural character in Southern California or, where
-                the right opportunity arises, the San Francisco Bay Area;
-                off-market opportunities; and clients who may one day want a
-                Crystal Estates residence.
+                Single-family rebuild and infill opportunities, including older homes on good lots; sites suited to apartments or condominiums; land with natural character for gated weekend-home communities; and clients who may one day want a Crystal Estates residence. On or off market, throughout California.
               </p>
             </Rise>
             <Rise delay={0.08}>
@@ -42,9 +37,7 @@ export default function PartnerBrokers() {
                 How we work with brokers
               </h2>
               <p className="mt-5 text-[1.02rem] leading-[1.8] text-ink/75">
-                Every introduction is treated privately. Any referral
-                arrangement is discussed openly and agreed in writing before
-                details are shared.
+                Every introduction is treated privately. We consider outright acquisitions, joint ventures with owners and other structures. Any referral arrangement is discussed openly and agreed in writing before details are shared.
               </p>
             </Rise>
           </div>
@@ -56,7 +49,7 @@ export default function PartnerBrokers() {
               <InquiryForm
                 formType="broker"
                 messageLabel="A little about the introduction"
-                messagePlaceholder="Tell us about the land, opportunity or future homeowner."
+                messagePlaceholder="Tell us about the property, opportunity or future homeowner."
                 messageRequired
                 submitLabel="Send an introduction"
                 testId="form-broker"

@@ -233,12 +233,12 @@ export function InquiryForm({
       {formType === "landowner" && (
         <>
           <div>
-            <label htmlFor={`${testId}-landLocation`} className={LABEL_CLASS}>Location of land (city/county)</label>
+            <label htmlFor={`${testId}-landLocation`} className={LABEL_CLASS}>Property location (city or county)</label>
             <input {...inputProps("landLocation")} type="text" maxLength={250} required className={FIELD_CLASS} />
             {fieldError("landLocation")}
           </div>
           <div>
-            <label htmlFor={`${testId}-approximateLandSize`} className={LABEL_CLASS}>Approximate size</label>
+            <label htmlFor={`${testId}-approximateLandSize`} className={LABEL_CLASS}>Approximate lot or land size</label>
             <input {...inputProps("approximateLandSize")} type="text" maxLength={100} required className={FIELD_CLASS} />
             {fieldError("approximateLandSize")}
           </div>
@@ -363,7 +363,7 @@ export function InquiryForm({
           {mutation.isPending ? "Sending…" : submitLabel}
         </button>
         <p className="mt-3 text-[0.75rem] leading-relaxed text-ink/55">
-          We use your details only to reply to you. See our{" "}
+          We use your details to respond to and evaluate your inquiry, and keep them as described in our{" "}
           <Link href="/privacy/" className="link-quiet text-patina">privacy policy</Link>.
         </p>
       </div>

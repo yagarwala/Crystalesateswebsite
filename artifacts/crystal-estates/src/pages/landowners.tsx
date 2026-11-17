@@ -1,5 +1,6 @@
 import { PageHead, wrap } from "@/components/site";
 import { DrawLine } from "@/components/motion";
+import { Link } from "wouter";
 import { CONTACT_EMAIL, useSeo } from "@/lib/site";
 import { InquiryForm } from "@/components/inquiry-form";
 import { getPartnerGroup } from "@/lib/site-data";
@@ -13,10 +14,10 @@ export default function Landowners() {
     <>
       <PageHead
         eyebrow={partnerGroup.name}
-        title="For landowners"
+        title="For owners of homes and land."
         intro={
           <p>
-            If you own land with real character in Southern California or the San Francisco Bay Area, we welcome a quiet, unhurried conversation about its future.
+            If you own an existing house, a residential lot or land with real character in California, we welcome a private, unhurried conversation about its future.
           </p>
         }
       />
@@ -27,20 +28,20 @@ export default function Landowners() {
             <section>
               <DrawLine />
               <h2 className="mt-6 font-display text-[clamp(1.8rem,3.5vw,2.8rem)] font-light leading-tight text-patina">
-                A structure that suits your land.
+                A structure that suits your property.
               </h2>
               <p className="mt-5 max-w-3xl text-[1.02rem] leading-[1.8] text-ink/75">
-                There is no single way to work with us. For some owners a joint venture is right: you contribute the land to a shared project and take part in its outcome. For others an outright acquisition, or another structure we shape together, is a better fit. Every arrangement is specific to the site, agreed in writing, and reviewed by your own advisors.
+                There is no single way to work with us. For some owners an outright sale is right. For others a joint venture is a better fit: you contribute the property to a shared project and take part in its outcome. Seller financing and other structures can be shaped together. Every arrangement is specific to the site, agreed in writing, and reviewed by your own advisors.
               </p>
             </section>
 
             <section>
               <DrawLine />
               <h2 className="mt-6 font-display text-[clamp(1.8rem,3.5vw,2.8rem)] font-light leading-tight text-patina">
-                The land we look for.
+                The properties we look for.
               </h2>
               <p className="mt-5 max-w-3xl text-[1.02rem] leading-[1.8] text-ink/75">
-                Land with natural character: mature trees, views, gentle topography, vineyards or orchards, in Southern California or, where the right opportunity arises, the San Francisco Bay Area.
+                Existing single-family homes on good lots, including older houses ready for a new chapter; sites suited to apartments or condominiums; and land with natural character, such as mature trees, views, gentle topography, vineyards or orchards, for gated weekend-home communities. We consider properties throughout California.
               </p>
             </section>
 
@@ -52,7 +53,7 @@ export default function Landowners() {
               <ol className="mt-6 space-y-5 text-[1.02rem] leading-[1.8] text-ink/75">
                 <li className="grid grid-cols-[2.5rem_1fr] gap-3">
                   <span className="font-display text-[1.3rem] text-gold-deep">1</span>
-                  <span>You tell us a little about the land.</span>
+                  <span>You tell us a little about the property.</span>
                 </li>
                 <li className="grid grid-cols-[2.5rem_1fr] gap-3">
                   <span className="font-display text-[1.3rem] text-gold-deep">2</span>
@@ -71,13 +72,14 @@ export default function Landowners() {
                 What we do not do.
               </h2>
               <p className="mt-5 max-w-3xl text-[1.02rem] leading-[1.8] text-ink/75">
-                We do not pressure you, share your details, or ask for exclusivity before you are ready.
+                We do not pressure you, and we do not ask for exclusivity before you are ready.
               </p>
             </section>
 
             <div className="border-l border-gold/60 pl-5">
               <p className="text-[0.92rem] leading-relaxed text-ink/65">
-                Every conversation begins privately, and nothing is shared without your agreement.
+                We treat what you share as confidential. It is shared only with the professional advisors and service providers who help us respond, or where the law requires, as described in our{" "}
+                <Link href="/privacy/" className="link-quiet text-patina">Privacy Policy</Link>.
               </p>
             </div>
 
@@ -85,7 +87,7 @@ export default function Landowners() {
               <InquiryForm
                 formType="landowner"
                 messageLabel="Anything you would like us to know"
-                messagePlaceholder="Share anything else that may help us understand the land."
+                messagePlaceholder="Share anything else that may help us understand the property."
                 submitLabel="Begin a conversation"
                 testId="form-landowner"
               />

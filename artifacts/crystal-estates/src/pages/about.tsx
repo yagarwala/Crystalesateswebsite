@@ -21,7 +21,7 @@ export default function About() {
         title="A more considered way of living."
         intro={
           <p>
-            Crystal Estates is a design-led real estate development company. We develop thoughtfully designed residences and communities, beginning in Southern California and, where the right opportunity arises, the San Francisco Bay Area: places shaped first by how they feel to live in, and only then by how they look.
+            Crystal Estates is a design-led California real estate development company. We create thoughtfully designed homes and residential communities, from new single-family homes built in place of existing houses to apartments, condominiums and gated weekend-home communities: places shaped first by how they feel to live in, and only then by how they look.
           </p>
         }
       />
@@ -91,7 +91,7 @@ export default function About() {
                 We design homes to put the people inside them at ease, not to impress from the road: private when they want to be, part of something when they choose to be.
               </p>
               <p>
-                That means modest scale, generous quality, and neighborhoods small enough for people to know one another.
+                That means generous quality at a human scale, and neighborhoods where people know one another.
               </p>
             </div>
           </div>

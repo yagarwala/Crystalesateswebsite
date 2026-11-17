@@ -9,6 +9,12 @@ export const ORGANIZATION_ID = `${SITE_ORIGIN}/#organization`;
 export const WEBSITE_ID = `${SITE_ORIGIN}/#website`;
 export const SOCIAL_IMAGE = `${SITE_ORIGIN}/og-image.jpg`;
 export const SOCIAL_IMAGE_ALT = "Crystal Estates · Exceptional Places. Effortless Living.";
+export const STANDARD_DESCRIPTION =
+  "Crystal Estates (Crystal Estates Development LLC) is a design-led California real estate development company founded in 2026 by Yuvraj Agarwala and Oliver Spina. It creates thoughtfully designed homes and residential communities, from new single-family homes built in place of existing houses to apartments, condominiums and gated weekend-home communities, bringing together architecture, nature and effortless ownership. It is not affiliated with other companies named Crystal Estates, including the San Jose brokerage at crystalestates.net.";
+const FAQ_STANDARD_DESCRIPTION = STANDARD_DESCRIPTION.slice(
+  0,
+  STANDARD_DESCRIPTION.indexOf(" It is not affiliated"),
+);
 
 export type FaqItem = {
   question: string;
@@ -20,13 +26,12 @@ export type FaqItem = {
 export const FAQ_ITEMS = [
   {
     question: "What is Crystal Estates?",
-    answer:
-      "Crystal Estates (Crystal Estates Development LLC) is a design-led real estate development company founded in California in 2026 by Yuvraj Agarwala and Oliver Spina. It develops thoughtfully designed residences and communities that bring together architecture, nature and effortless ownership, beginning in Southern California and, where the right opportunity arises, the San Francisco Bay Area.",
+    answer: FAQ_STANDARD_DESCRIPTION,
   },
   {
     question: "What does Crystal Estates develop?",
     answer:
-      "Thoughtfully designed residences and communities, planned as a whole with their landscape. Some may be second homes within an easy drive of the city; others may be places to live every day.",
+      "Thoughtfully designed homes in three forms: new single-family homes built in place of existing houses; apartments and condominiums; and gated weekend-home communities in settings of natural beauty. Each is planned as a whole with its landscape.",
   },
   {
     question: "Is Crystal Estates connected to other companies with the same name?",
@@ -36,7 +41,7 @@ export const FAQ_ITEMS = [
   {
     question: "Where does Crystal Estates develop?",
     answer:
-      "In Southern California, around Los Angeles and San Diego, and in the San Francisco Bay Area where the right opportunity arises. We share specific places once a site is secured.",
+      "In California. We choose each site on its own merits: its setting, its neighborhood and what it can become. Specific places are shared once a site is secured.",
   },
   {
     question: "What does \"invite-only\" mean?",
@@ -46,21 +51,21 @@ export const FAQ_ITEMS = [
     linkHref: "/private-access/",
   },
   {
-    question: "How do you work with landowners?",
+    question: "How do you work with landowners and homeowners?",
     answer:
-      "There is no single structure. Depending on the land and the owner's goals, it may be a joint venture, where the land is contributed to a shared project and the owner takes part in its outcome; an outright acquisition; or another structure we agree together. Each arrangement is specific to the site, agreed in writing, and reviewed by the landowner's own advisors.",
+      "There is no single structure. Depending on the property and the owner's goals, it may be an outright acquisition; a joint venture, where the property is contributed to a shared project and the owner takes part in its outcome; or another structure we agree together. Each arrangement is specific to the site, agreed in writing, and reviewed by the owner's own advisors.",
     linkText: "joint venture",
     linkHref: "/landowners/",
   },
   {
-    question: "What kind of land do you look for?",
+    question: "What kind of property do you look for?",
     answer:
-      "Land with natural character, such as mature trees, views, gentle topography, vineyards or orchards, in Southern California or, where the right opportunity arises, the San Francisco Bay Area. If a site is not right for what we develop, we say so.",
+      "Existing single-family homes on good lots, including older houses ready for a new chapter; sites suited to apartments or condominiums; and land with natural character, such as mature trees, views, vineyards or orchards, for weekend-home communities. If a property is not right for what we develop, we say so.",
   },
   {
     question: "Do you work with brokers?",
     answer:
-      "Yes. We welcome introductions to land, opportunities and future homeowners. See our page for brokers.",
+      "Yes. We welcome introductions to rebuild and infill opportunities, development sites and future homeowners. See our page for brokers.",
     linkText: "page for brokers",
     linkHref: "/partners/brokers/",
   },
@@ -111,15 +116,15 @@ type SeoPage = {
 export const SEO_PAGES: Record<SeoPageKey, SeoPage> = {
   home: {
     path: "/",
-    title: "Crystal Estates · Design-Led Real Estate Development",
+    title: "Crystal Estates · Real Estate Development in California",
     description:
-      "Design-led real estate development in California: thoughtfully designed residences and communities. Exceptional Places. Effortless Living.",
+      "Crystal Estates is a design-led California real estate development company creating thoughtfully designed homes and residential communities.",
   },
   about: {
     path: "/about/",
     title: "About Crystal Estates · A More Considered Way of Living",
     description:
-      "Crystal Estates develops residences and communities around light, landscape, material and privacy, beginning in Southern California.",
+      "Crystal Estates creates homes and residential communities in California around light, landscape, material and privacy.",
     breadcrumb: "About",
   },
   approach: {
@@ -155,7 +160,7 @@ export const SEO_PAGES: Record<SeoPageKey, SeoPage> = {
     path: "/partners/brokers/",
     title: "For Brokers · Introductions & Referrals · Crystal Estates",
     description:
-      "For luxury brokers: introduce land, opportunities or future homeowners to Crystal Estates. Every introduction is handled privately.",
+      "For brokers: introduce single-family rebuild and infill opportunities, development sites or future homeowners to Crystal Estates, handled privately.",
     breadcrumb: getPartnerGroup("/partners/brokers/").name,
     breadcrumbParent: { name: PARTNER_OVERVIEW.name, path: PARTNER_OVERVIEW.href },
   },
@@ -183,9 +188,9 @@ export const SEO_PAGES: Record<SeoPageKey, SeoPage> = {
   },
   landowners: {
     path: "/landowners/",
-    title: "Working With Landowners in California · Crystal Estates",
+    title: "Landowners & Homeowners in California · Crystal Estates",
     description:
-      "For California landowners: a joint venture, an acquisition or another structure suited to your land. Begin a private conversation with Crystal Estates.",
+      "For California homeowners and landowners: a sale, a joint venture or another structure suited to your property. Begin a private conversation.",
     breadcrumb: getPartnerGroup("/landowners/").name,
     breadcrumbParent: { name: PARTNER_OVERVIEW.name, path: PARTNER_OVERVIEW.href },
   },
@@ -193,7 +198,7 @@ export const SEO_PAGES: Record<SeoPageKey, SeoPage> = {
     path: "/faq/",
     title: "Questions About Crystal Estates · FAQ",
     description:
-      "Plain answers about Crystal Estates: who we are, what and where we develop, how we work with landowners, and how residences are shared.",
+      "Plain answers about Crystal Estates: who we are, what and where we develop, how we work with property owners, and how residences are shared.",
     breadcrumb: "FAQ",
   },
   privacy: {
@@ -264,22 +269,26 @@ export function structuredData(page: SeoPageKey) {
     },
     image: SOCIAL_IMAGE,
     slogan: "Exceptional Places. Effortless Living.",
-    description:
-      "Crystal Estates (Crystal Estates Development LLC) is a design-led real estate development company founded in California in 2026 by Yuvraj Agarwala and Oliver Spina. It develops thoughtfully designed residences and communities that bring together architecture, nature and effortless ownership, beginning in Southern California and, where the right opportunity arises, the San Francisco Bay Area. It is not affiliated with other companies named Crystal Estates, including the San Jose brokerage at crystalestates.net.",
-    foundingDate: "2026",
+    alternateName: "Crystal Estates Development",
+    description: STANDARD_DESCRIPTION,
+    foundingDate: "2026-11-03",
     foundingLocation: {
       "@type": "Place",
       name: "California, United States",
     },
-    areaServed: [
-      { "@type": "AdministrativeArea", name: "Southern California" },
-      { "@type": "AdministrativeArea", name: "San Francisco Bay Area" },
-    ],
+    areaServed: [{ "@type": "State", name: "California" }],
+    address: {
+      "@type": "PostalAddress",
+      addressRegion: "CA",
+      addressCountry: "US",
+    },
+    sameAs: "https://www.crunchbase.com/organization/crystal-estates",
     knowsAbout: [
+      "single-family home rebuilding",
+      "apartment and condominium development",
+      "gated weekend-home communities",
       "design-led residential development",
       "landowner joint ventures",
-      "residential communities",
-      "design-led residences",
     ],
     email: "admin@crystalestates.us",
     contactPoint: {

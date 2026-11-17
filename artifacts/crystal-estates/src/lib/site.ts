@@ -49,7 +49,7 @@ export const FOUNDERS = [
     summary:
       "Born and raised in Los Angeles, Oliver brings experience in real estate acquisitions and residential property across the United States and United Kingdom. He has studied Real Estate Development at the University of Southern California, combining his academic background with hands-on experience in identifying and pursuing real estate opportunities.",
     bio: "Born and raised in Los Angeles, Oliver brings experience in real estate acquisitions and residential property across the United States and United Kingdom. He has studied Real Estate Development at the University of Southern California, combining his academic background with hands-on experience in identifying and pursuing real estate opportunities.",
-    more: "At Crystal Estates, Oliver focuses on acquisitions, understanding markets and disciplined execution: finding land with genuine character and making sure every step toward it is handled with care.",
+    more: "At Crystal Estates, Oliver focuses on acquisitions, understanding markets and disciplined execution: finding properties with genuine character and making sure every step toward them is handled with care.",
   },
 ] as const;
 

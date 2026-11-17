@@ -441,7 +441,7 @@
 }
 
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { overflow-x: hidden; background: #F4EFE6; color: #1C1B1A; font-feature-settings: "ss01", "kern"; }
+body { background: #F4EFE6; color: #1C1B1A; font-feature-settings: "ss01", "kern"; }
 .font-display { font-family: var(--app-font-serif); font-optical-sizing: auto; letter-spacing: -0.015em; }
 .eyebrow { font-family: var(--app-font-sans); font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500; }
 .measure { max-width: 34rem; }

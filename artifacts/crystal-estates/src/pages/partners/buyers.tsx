@@ -27,9 +27,7 @@ export default function PartnerBuyers() {
               What we design for
             </h2>
             <p className="mt-5 text-[1.02rem] leading-[1.8] text-ink/75">
-              Homes shaped by architecture, nature and effortless ownership.
-              For some, that may be a beautiful second home, effortless to own.
-              For others, a place to live every day.
+              Homes shaped by architecture, nature and effortless ownership: single-family homes, apartment and condominium residences, and weekend homes in gated communities. For some, a place to live every day; for others, a beautiful second home, effortless to own.
             </p>
           </Rise>
           <Rise delay={0.1} className="lg:col-span-5 lg:col-start-8">

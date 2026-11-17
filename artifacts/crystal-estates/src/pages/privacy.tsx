@@ -59,7 +59,7 @@ export default function Privacy() {
               <DrawLine />
               <h2 className="mt-5 font-display text-[1.8rem] font-light text-patina">Sharing</h2>
               <p className="mt-3">
-                We do not sell your personal information, and we do not share it for cross-context behavioural advertising. We share it only with service providers that help us run the site, store form submissions or deliver email, with our professional advisors where necessary, or where the law requires it.
+                We do not sell your personal information, and we do not share it for cross-context behavioral advertising. We share it only with service providers that help us run the site, store form submissions or deliver email, with our professional advisors where necessary, or where the law requires it.
               </p>
             </section>
 

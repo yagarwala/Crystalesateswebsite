@@ -21,10 +21,10 @@ export const PARTNER_GROUPS = [
   {
     name: "Brokers",
     href: "/partners/brokers/",
-    oneLiner: "Introductions to land, opportunities and future homeowners, handled privately.",
+    oneLiner: "Introductions to homes, development sites and future homeowners, handled privately.",
     purposeSlug: "broker",
     contactContext:
-      "Brokers often know a place long before it is listed. We welcome introductions to land and opportunities suited to thoughtfully designed residential development.",
+      "Brokers often know a property long before it is listed. We welcome introductions to single-family rebuild and infill opportunities, apartment and condominium sites, and land for weekend-home communities.",
     contactPrompts: [
       "Your brokerage and market",
       "The type of opportunities you see",
@@ -35,13 +35,13 @@ export const PARTNER_GROUPS = [
     name: "Landowners",
     href: "/landowners/",
     oneLiner:
-      "If you care for land with real character, we welcome an unhurried conversation about its future.",
+      "If you own an existing home, a lot or land with real character, we welcome an unhurried conversation about its future.",
     purposeSlug: "land",
     contactContext:
-      "If you care for land with real character, we welcome an unhurried conversation about its setting, history and future.",
+      "If you own an existing home, a lot or land with real character, we welcome an unhurried conversation about its setting, history and future.",
     contactPrompts: [
       "General location and approximate size",
-      "How you are connected to the land",
+      "How you are connected to the property",
       "What you would like to see happen there",
     ],
   },

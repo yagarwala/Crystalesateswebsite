@@ -24,7 +24,7 @@ const THEMES = [
     key: "experience",
     label: "Experience",
     title: "The life that gathers around a home.",
-    body: "A community is more than its walls. We plan thoughtfully shared places, a sense of belonging among neighbors, and ownership that feels easy, with the everyday details considered so time there can be spent well.",
+    body: "A home is part of a street, a neighborhood or a community. We plan for how people will live there: places to gather, a sense of belonging among neighbors, and ownership that feels easy, with the everyday details considered.",
     image: "dappled-courtyard-chairs.webp",
     alt: "Two teak chairs sit in a stone courtyard beneath the dappled shade of a tree",
   },
@@ -48,11 +48,11 @@ export function ThemeSelector() {
   const t = THEMES[active];
 
   return (
-    <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
-      <div className="lg:col-span-5 lg:pr-6">
+    <div className="grid min-w-0 grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
+      <div className="min-w-0 lg:col-span-5 lg:pr-6">
         <p className="eyebrow text-gold-deep">Three considerations</p>
         <h2 id="themes-heading" className="mt-6 text-balance font-display text-[clamp(2rem,4vw,3.2rem)] font-light leading-[1.08] text-patina">
-          What we look for in a place worth returning to.
+          What we consider in every place we create.
         </h2>
         <div className="relative mt-12">
           {/* the connecting spine between the three considerations */}
@@ -66,7 +66,7 @@ export function ThemeSelector() {
               transition={{ duration: reduce ? 0 : 0.65, ease: EASE }}
             />
           </div>
-          <div role="tablist" aria-label="Considerations" aria-orientation="vertical" className="relative flex flex-col">
+          <div role="tablist" aria-label="Considerations" aria-orientation="vertical" className="relative flex min-w-0 flex-col">
             {THEMES.map((th, i) => {
               const on = active === i;
               return (
@@ -83,14 +83,14 @@ export function ThemeSelector() {
                   onClick={() => setActive(i)}
                   onKeyDown={(e) => onKey(e, i)}
                   data-testid={`tab-theme-${th.key}`}
-                  className={`group relative flex min-h-[4.5rem] items-center gap-6 py-4 text-left transition-colors duration-500 ${on ? "text-patina" : "text-ink/40 hover:text-ink/75"}`}
+                  className={`group relative flex min-h-[4.5rem] w-full min-w-0 items-center gap-2 py-4 text-left transition-colors duration-500 sm:gap-3 md:gap-4 lg:gap-4 ${on ? "text-patina" : "text-ink/40 hover:text-ink/75"}`}
                 >
-                  <span className="relative flex h-6 w-6 shrink-0 items-center justify-center">
+                  <span className="relative flex h-5 w-5 shrink-0 items-center justify-center sm:h-6 sm:w-6">
                     <span className={`block h-[7px] w-[7px] rotate-45 border transition-colors duration-500 ${on ? "border-gold-deep bg-gold-deep" : "border-ink/30 bg-sand"}`} />
                   </span>
-                  <span className="w-6 text-[0.72rem] tracking-[0.18em] text-gold-deep">0{i + 1}</span>
-                  <span className="font-display text-[clamp(1.9rem,3.6vw,2.8rem)] font-light leading-none">{th.label}</span>
-                  <span className="relative ml-auto h-px w-14 self-center">
+                  <span className="w-5 shrink-0 text-[0.65rem] tracking-[0.12em] text-gold-deep sm:w-6 sm:text-[0.72rem] sm:tracking-[0.18em]">0{i + 1}</span>
+                  <span className="min-w-0 font-display text-[clamp(1.2rem,5.2vw,1.7rem)] font-light leading-none sm:text-[clamp(1.7rem,3.6vw,2.8rem)] lg:text-[clamp(1.7rem,2.6vw,2.4rem)]">{th.label}</span>
+                  <span className="relative ml-auto h-px w-6 shrink-0 self-center min-[400px]:w-9 lg:w-14 max-[399px]:hidden">
                     {on && (
                       <motion.span
                         layoutId={reduce ? undefined : "theme-line"}
@@ -106,10 +106,10 @@ export function ThemeSelector() {
         </div>
       </div>
 
-      <div className="lg:col-span-7">
+      <div className="min-w-0 lg:col-span-7">
         <div role="tabpanel" id="consideration-panel" aria-labelledby={`tab-${t.key}`} tabIndex={0} className="outline-offset-4">
           <figure>
-            <div className="relative aspect-[4/3] overflow-hidden bg-patina">
+            <div className="relative aspect-[4/3] min-w-0 overflow-hidden bg-patina">
               <AnimatePresence initial={false} mode="sync">
                 <motion.img
                   key={t.key}
