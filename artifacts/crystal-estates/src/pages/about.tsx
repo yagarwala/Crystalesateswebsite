@@ -21,7 +21,7 @@ export default function About() {
         title="A more considered way of living."
         intro={
           <p>
-            Crystal Estates is a design-led real estate development company. Our long-term ambition is to create intimate residential retreats in Southern California: places shaped first by how they feel to live in, and only then by how they look.
+            Crystal Estates is a design-led real estate development company. We develop thoughtfully designed residences and communities, beginning in Southern California and, where the right opportunity arises, the San Francisco Bay Area: places shaped first by how they feel to live in, and only then by how they look.
           </p>
         }
       />
@@ -73,7 +73,7 @@ export default function About() {
             Nature is not the view. It is part of the home.
           </h2>
           <p className="text-[1.05rem] leading-[1.8] text-ivory/80 lg:col-span-5 lg:col-start-8">
-            We want landscape to be integral rather than decorative: existing trees kept where they stand, gardens that belong to the region, outdoor rooms used as often as indoor ones. A retreat should make it easy to spend the day outside and natural to come back in.
+            We want landscape to be integral rather than decorative: existing trees kept where they stand, gardens that belong to the region, outdoor rooms used as often as indoor ones. A home should make it easy to spend the day outside and natural to come back in.
           </p>
         </div>
       </section>

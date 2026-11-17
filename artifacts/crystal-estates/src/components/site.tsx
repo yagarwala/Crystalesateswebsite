@@ -292,7 +292,7 @@ function Footer() {
           <div className="lg:col-span-5 lg:col-start-8">
             <p className="font-display text-[1.7rem] font-light leading-snug text-ivory/90 sm:text-[2rem]">Exceptional Places. Effortless Living.</p>
             <p className="mt-4 max-w-sm text-[0.92rem] leading-relaxed text-ivory/60">
-              A new design-led residential developer, shaping its first retreats in Southern California.
+              A new design-led real estate development company, beginning in Southern California.
             </p>
             <a href={`mailto:${CONTACT_EMAIL}`} className="link-quiet email-wrap mt-8 inline-block pb-1 text-[1.05rem] text-gold" data-testid="link-footer-email">
               {CONTACT_EMAIL}
@@ -313,7 +313,7 @@ function Footer() {
               <Link href="/faq/" className="link-quiet pb-0.5 text-[0.75rem] text-ivory/60 hover:text-ivory" data-testid="link-footer-faq">FAQ</Link>
               <Link href="/privacy/" className="link-quiet pb-0.5 text-[0.75rem] text-ivory/60 hover:text-ivory" data-testid="link-footer-privacy">Privacy</Link>
             </nav>
-            <p className="text-[0.75rem] tracking-[0.04em] text-ivory/50">© 2026 Crystal Estates Development LLC · Design-led development · Southern California</p>
+            <p className="text-[0.75rem] tracking-[0.04em] text-ivory/50">© 2026 Crystal Estates Development LLC · Design-led real estate development · California</p>
           </div>
         </div>
       </div>

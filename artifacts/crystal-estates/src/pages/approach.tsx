@@ -10,7 +10,7 @@ const STAGES = [
     summary: "Every decision starts with the land: its light, landscape, access and the community around it.",
     detail: [
       "We intend to begin with careful site research: topography, soils, water, sun paths, prevailing winds, views and existing trees, alongside planning context and the character of nearby towns.",
-      "The aim is to understand what a place wants to be before deciding what to build on it, and to walk away from land that does not suit an intimate retreat.",
+      "The aim is to understand what a place wants to be before deciding what to build on it, and to walk away from land that does not suit what we develop.",
     ],
   },
   {
@@ -26,7 +26,7 @@ const STAGES = [
     summary: "Homes, shared places and landscape planned together as one coherent setting.",
     detail: [
       "Amenities should be few, well chosen and genuinely used: places to gather, walk, swim or simply sit outside. Arrival, parking, services and storage deserve the same thought as the living room.",
-      "The goal is a retreat where everyday life works quietly in the background.",
+      "The goal is a home where everyday life works quietly in the background.",
     ],
   },
   {
@@ -42,7 +42,7 @@ const STAGES = [
     summary: "Thinking beyond completion, to how a place will be cared for in ten and twenty years.",
     detail: [
       "Materials and systems chosen for durability and simple maintenance. Shared areas with clear stewardship. Managed services that make ownership feel easy rather than demanding.",
-      "A retreat should become more loved over time, not more complicated.",
+      "A home should become more loved over time, not more complicated.",
     ],
   },
 ];
