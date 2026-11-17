@@ -48,7 +48,7 @@ function Hero() {
             </motion.em>
           </h1>
           <motion.p className="hero-purpose mt-7 max-w-md text-[1.02rem] leading-relaxed text-ivory/80 sm:text-[1.1rem]" {...enter(0.32, 10)}>
-            Thoughtfully designed homes and residential communities in California, shaped by architecture, nature and effortless ownership.
+            Thoughtfully designed homes and residential communities, shaped by architecture, nature and effortless ownership.
           </motion.p>
           <motion.div className="hero-actions mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap" {...enter(0.42, 8)}>
             <ArrowLink href="/about/" variant="gold" testId="link-hero-philosophy">
