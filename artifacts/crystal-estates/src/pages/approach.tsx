@@ -17,8 +17,8 @@ const STAGES = [
     title: "Design for human experience",
     summary: "Architecture measured by how people feel inside it, not by how it photographs.",
     detail: [
-      "We work with architects who respond to context: proportion, natural light, cross-ventilation, privacy between neighbours and materials suited to the climate.",
-      "Digital modelling tests these qualities early, so that sunlight, sightlines and space are understood before construction begins, not discovered after.",
+      "We work with architects who respond to context: proportion, natural light, cross-ventilation, privacy between neighbors and materials suited to the climate.",
+      "Digital modeling tests these qualities early, so that sunlight, sightlines and space are understood before construction begins, not discovered after.",
     ],
   },
   {
@@ -34,7 +34,7 @@ const STAGES = [
     summary: "Good design and financial discipline are not in conflict; each protects the other.",
     detail: [
       "We approach every opportunity with clear budgets, realistic assumptions and honest conversations about risk. Collaboration with partners is transparent, with decisions and trade-offs shared openly.",
-      "Modelling and technology are tools for making better decisions earlier, not substitutes for judgement.",
+      "Modeling and technology are tools for making better decisions earlier, not substitutes for judgment.",
     ],
   },
   {

@@ -18,7 +18,7 @@ export default function Privacy() {
         title="Privacy Policy"
         banner={
           <div className="flex flex-col gap-2 border border-gold/30 px-5 py-4 text-[0.84rem] leading-relaxed text-ivory/80 sm:flex-row sm:items-center sm:justify-between">
-            <p>Draft for legal review. This policy has not yet been finalised and may change.</p>
+            <p>Draft for legal review. This policy has not yet been finalized and may change.</p>
             <p className="shrink-0 text-ivory/60">Last updated: November 2026 (draft)</p>
           </div>
         }

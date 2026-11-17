@@ -91,7 +91,7 @@ export default function About() {
                 We design homes to put the people inside them at ease, not to impress from the road: private when they want to be, part of something when they choose to be.
               </p>
               <p>
-                That means modest scale, generous quality, and neighbourhoods small enough for people to know one another.
+                That means modest scale, generous quality, and neighborhoods small enough for people to know one another.
               </p>
             </div>
           </div>

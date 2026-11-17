@@ -30,11 +30,11 @@ export const FOUNDERS = [
     w: 562,
     h: 750,
     alt: "Portrait of Yuvraj Agarwala, co-founder of Crystal Estates, in a dark suit by a city window",
-    focus: "Strategy · Modelling · Technology",
+    focus: "Strategy · Modeling · Technology",
     summary:
       "Yuvraj brings experience across real estate, construction technology and development strategy. His work spans Clancy Global, real estate investment platform ALT DRX, and his family’s real estate business in India, where he has contributed to structuring acquisitions and development joint ventures.",
-    bio: "Yuvraj’s experience spans construction technology, real estate investment and development strategy. At Clancy Global, a construction technology firm, he worked directly with the founder across business strategy, financial modelling, valuations and investor research. At ALT DRX, a fractional real estate investment platform, he contributed to growth initiatives and explored financing partnerships with financial institutions. Through his family’s real estate business in India, he has worked on structuring property acquisitions and development joint ventures. He brings this perspective to Crystal Estates with a focus on thoughtful development, disciplined commercial decisions and lasting partnerships.",
-    more: "Yuvraj approaches problems from first principles and across disciplines. At Crystal Estates, he focuses on strategy, modelling and the use of technology to support thoughtful development decisions.",
+    bio: "Yuvraj’s experience spans construction technology, real estate investment and development strategy. At Clancy Global, a construction technology firm, he worked directly with the founder across business strategy, financial modeling, valuations and investor research. At ALT DRX, a fractional real estate investment platform, he contributed to growth initiatives and explored financing partnerships with financial institutions. Through his family’s real estate business in India, he has worked on structuring property acquisitions and development joint ventures. He brings this perspective to Crystal Estates with a focus on thoughtful development, disciplined commercial decisions and lasting partnerships.",
+    more: "Yuvraj approaches problems from first principles and across disciplines. At Crystal Estates, he focuses on strategy, modeling and the use of technology to support thoughtful development decisions.",
   },
   {
     id: "oliver",
@@ -64,9 +64,7 @@ export const NAV = [
 ] as const;
 
 /**
- * Inquiry purposes. The slug is the public URL query value (/contact?purpose=land).
- * To add a delivery integration later (e.g. a form endpoint or CRM), reuse
- * `buildInquiry` below as the single source of subject/body content.
+ * Inquiry purposes. The slug is the public URL query value (/contact/?purpose=land).
  */
 export const PURPOSES = CONTACT_PURPOSES;
 export const findPurpose = findContactPurpose;
