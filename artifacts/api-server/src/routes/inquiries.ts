@@ -34,8 +34,25 @@ const InquirySubmissionSchema = CreateInquiryBody.superRefine((input, context) =
   if (input.formType === "private_access" && !input.city?.trim()) {
     context.addIssue({ code: "custom", path: ["city"], message: "City is required." });
   }
+  if ((input.formType === "broker" || input.formType === "partner") && !input.message?.trim()) {
+    context.addIssue({ code: "custom", path: ["message"], message: "Message is required." });
+  }
+  if (input.formType === "partner") {
+    if (!input.company?.trim()) {
+      context.addIssue({ code: "custom", path: ["company"], message: "Firm or company is required." });
+    }
+    if (!input.discipline) {
+      context.addIssue({ code: "custom", path: ["discipline"], message: "Discipline is required." });
+    }
+  }
   if (input.formType !== "contact" && input.purpose != null) {
     context.addIssue({ code: "custom", path: ["purpose"], message: "Purpose is only valid for contact inquiries." });
+  }
+  if (input.formType !== "partner" && input.discipline != null) {
+    context.addIssue({ code: "custom", path: ["discipline"], message: "Discipline is only valid for development partner inquiries." });
+  }
+  if (input.formType !== "partner" && input.website != null) {
+    context.addIssue({ code: "custom", path: ["website"], message: "Website is only valid for development partner inquiries." });
   }
 });
 
@@ -73,6 +90,9 @@ function trimTextFields(body: unknown): unknown {
     "city",
     "landLocation",
     "approximateLandSize",
+    "company",
+    "discipline",
+    "website",
     "message",
     "honeypot",
   ]) {
@@ -88,18 +108,26 @@ function cleanOptional(value: string | null | undefined): string | null {
 
 function getSourcePagePath(
   referer: string | undefined,
-  formType: "contact" | "landowner" | "private_access",
+  formType: "contact" | "landowner" | "private_access" | "broker" | "partner",
 ): string {
   const fallback = {
     contact: "/contact/",
     landowner: "/landowners/",
     private_access: "/private-access/",
+    broker: "/partners/brokers/",
+    partner: "/partners/development/",
   }[formType];
   if (!referer) return fallback;
 
   try {
     const pathname = new URL(referer).pathname.replace(/\/+$/, "") || "/";
-    const allowed = new Set(["/contact", "/landowners", "/private-access"]);
+    const allowed = new Set([
+      "/contact",
+      "/landowners",
+      "/private-access",
+      "/partners/brokers",
+      "/partners/development",
+    ]);
     return allowed.has(pathname) ? `${pathname}/` : fallback;
   } catch {
     return fallback;
@@ -155,6 +183,9 @@ router.post("/inquiries", async (req, res): Promise<void> => {
         city,
         landLocation,
         approximateLandSize,
+        company: cleanOptional(input.company),
+        discipline: cleanOptional(input.discipline),
+        website: cleanOptional(input.website),
         message,
         sourcePagePath: getSourcePagePath(req.get("referer"), input.formType),
         userAgent: cleanOptional(req.get("user-agent")?.slice(0, 1000)),

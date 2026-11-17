@@ -77,7 +77,9 @@ components:
       description: >
         Contact submissions require a purpose and message. Landowner submissions
         require a land location and approximate size. Private-access submissions
-        require a city. The API derives source page path and user agent.
+        require a city. Broker submissions require a message, and development
+        partner submissions require a company, discipline, and message. The API
+        derives source page path and user agent.
       required:
         - formType
         - name
@@ -86,7 +88,7 @@ components:
       properties:
         formType:
           type: string
-          enum: [contact, landowner, private_access]
+          enum: [contact, landowner, private_access, broker, partner]
         purpose:
           type: ["string", "null"]
           enum: [land, investment, architecture, construction, broker, residences, other, null]
@@ -110,6 +112,24 @@ components:
         approximateLandSize:
           type: ["string", "null"]
           maxLength: 100
+        company:
+          type: ["string", "null"]
+          maxLength: 180
+        discipline:
+          type: ["string", "null"]
+          enum:
+            - Architecture
+            - General contracting
+            - Engineering
+            - Compliance & permitting
+            - Landscape design
+            - Interior design
+            - Other
+            - null
+        website:
+          type: ["string", "null"]
+          format: uri
+          maxLength: 1000
         message:
           type: ["string", "null"]
           maxLength: 4000

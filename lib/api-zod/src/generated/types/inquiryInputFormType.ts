@@ -13,4 +13,6 @@ export const InquiryInputFormType = {
   contact: 'contact',
   landowner: 'landowner',
   private_access: 'private_access',
+  broker: 'broker',
+  partner: 'partner',
 } as const;

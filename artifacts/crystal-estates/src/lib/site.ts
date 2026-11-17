@@ -49,9 +49,17 @@ export type Founder = (typeof FOUNDERS)[number];
 export const NAV = [
   { href: "/about/", label: "About" },
   { href: "/approach/", label: "Approach" },
-  { href: "/landowners/", label: "Landowners" },
+  { href: "/partners/", label: "Ecosystem Partners" },
   { href: "/founders/", label: "Founders" },
   { href: "/private-access/", label: "Private Access" },
+] as const;
+
+export const PARTNER_NAV = [
+  { href: "/partners/", label: "Overview" },
+  { href: "/partners/buyers/", label: "Buyers" },
+  { href: "/partners/brokers/", label: "Brokers" },
+  { href: "/landowners/", label: "Landowners" },
+  { href: "/partners/development/", label: "Development Partners" },
 ] as const;
 
 /**

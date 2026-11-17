@@ -6,6 +6,10 @@ import About from "@/pages/about";
 import Approach from "@/pages/approach";
 import Founders from "@/pages/founders";
 import Landowners from "@/pages/landowners";
+import Partners from "@/pages/partners";
+import PartnerBuyers from "@/pages/partners/buyers";
+import PartnerBrokers from "@/pages/partners/brokers";
+import PartnerDevelopment from "@/pages/partners/development";
 import Faq from "@/pages/faq";
 import Privacy from "@/pages/privacy";
 import PrivateAccess from "@/pages/private-access";
@@ -22,6 +26,10 @@ function Router() {
           <Route path="/" component={Home} />
           <Route path="/about" component={About} />
           <Route path="/approach" component={Approach} />
+          <Route path="/partners" component={Partners} />
+          <Route path="/partners/buyers" component={PartnerBuyers} />
+          <Route path="/partners/brokers" component={PartnerBrokers} />
+          <Route path="/partners/development" component={PartnerDevelopment} />
           <Route path="/landowners" component={Landowners} />
           <Route path="/founders" component={Founders} />
           <Route path="/faq" component={Faq} />

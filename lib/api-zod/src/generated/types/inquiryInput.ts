@@ -5,11 +5,12 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { InquiryInputDiscipline } from './inquiryInputDiscipline';
 import type { InquiryInputFormType } from './inquiryInputFormType';
 import type { InquiryInputPurpose } from './inquiryInputPurpose';
 
 /**
- * Contact submissions require a purpose and message. Landowner submissions require a land location and approximate size. Private-access submissions require a city. The API derives source page path and user agent.
+ * Contact submissions require a purpose and message. Landowner submissions require a land location and approximate size. Private-access submissions require a city. Broker submissions require a message, and development partner submissions require a company, discipline, and message. The API derives source page path and user agent.
  */
 export interface InquiryInput {
   formType: InquiryInputFormType;
@@ -42,6 +43,18 @@ export interface InquiryInput {
      * @nullable
      */
   approximateLandSize?: string | null;
+  /**
+     * @maxLength 180
+     * @nullable
+     */
+  company?: string | null;
+  /** @nullable */
+  discipline?: InquiryInputDiscipline;
+  /**
+     * @maxLength 1000
+     * @nullable
+     */
+  website?: string | null;
   /**
      * @maxLength 4000
      * @nullable

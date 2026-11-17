@@ -51,6 +51,38 @@ to = "/faq/index.html"
 from = "/privacy"
 to = "/privacy/index.html"
 
+[[services.production.rewrites]]
+from = "/partners"
+to = "/partners/index.html"
+
+[[services.production.rewrites]]
+from = "/partners/"
+to = "/partners/index.html"
+
+[[services.production.rewrites]]
+from = "/partners/buyers"
+to = "/partners/buyers/index.html"
+
+[[services.production.rewrites]]
+from = "/partners/buyers/"
+to = "/partners/buyers/index.html"
+
+[[services.production.rewrites]]
+from = "/partners/brokers"
+to = "/partners/brokers/index.html"
+
+[[services.production.rewrites]]
+from = "/partners/brokers/"
+to = "/partners/brokers/index.html"
+
+[[services.production.rewrites]]
+from = "/partners/development"
+to = "/partners/development/index.html"
+
+[[services.production.rewrites]]
+from = "/partners/development/"
+to = "/partners/development/index.html"
+
 [services.env]
 PORT = "25299"
 BASE_PATH = "/"

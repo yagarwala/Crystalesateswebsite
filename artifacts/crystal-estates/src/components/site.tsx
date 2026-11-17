@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, X } from "lucide-react";
-import { CONTACT_EMAIL, NAV, brand } from "@/lib/site";
+import { ArrowRight, ChevronDown, X } from "lucide-react";
+import { CONTACT_EMAIL, NAV, PARTNER_NAV, brand } from "@/lib/site";
 import { DrawLine, EASE, Frame } from "@/components/motion";
 
 /** Original lockup (trimmed losslessly, 1441x420). Ivory lettering, so only used on patina. */
@@ -79,13 +79,17 @@ export function StudyFigure({
 
 function Header() {
   const [location] = useLocation();
-  const currentPath = location.replace(/\/+$/, "") || "/";
+  const currentPath = location.split("?")[0].replace(/\/+$/, "") || "/";
   const reduce = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [menuPresent, setMenuPresent] = useState(false);
+  const [partnersOpen, setPartnersOpen] = useState(false);
+  const [mobilePartnersOpen, setMobilePartnersOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const partnersRef = useRef<HTMLDivElement>(null);
+  const partnersTriggerRef = useRef<HTMLButtonElement>(null);
   const navigated = useRef(false);
   const lastLoc = useRef(location);
 
@@ -107,12 +111,38 @@ function Header() {
   }, [location, open]);
 
   useEffect(() => {
+    setPartnersOpen(false);
+  }, [location]);
+
+  useEffect(() => {
+    if (!partnersOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setPartnersOpen(false);
+        partnersTriggerRef.current?.focus({ preventScroll: true });
+      }
+    };
+    const onPointer = (event: PointerEvent) => {
+      if (!partnersRef.current?.contains(event.target as Node)) setPartnersOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [partnersOpen]);
+
+  useEffect(() => {
     if (!menuPresent) return;
     const root = document.documentElement;
     const prev = root.style.overflow;
     root.style.overflow = "hidden";
     const panel = panelRef.current;
-    const focusables = () => Array.from(panel?.querySelectorAll<HTMLElement>("a[href],button") ?? []);
+    const focusables = () =>
+      Array.from(panel?.querySelectorAll<HTMLElement>("a[href],button") ?? []).filter(
+        (element) => element.tabIndex >= 0 && element.getClientRects().length > 0,
+      );
     const t = window.setTimeout(() => focusables()[0]?.focus({ preventScroll: true }), 60);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -153,6 +183,7 @@ function Header() {
 
   const items = [...NAV, { href: "/contact/", label: "Begin a Conversation" }];
   const isHome = location === "/";
+  const partnerActive = currentPath.startsWith("/partners") || currentPath === "/landowners";
 
   return (
     <header
@@ -170,14 +201,68 @@ function Header() {
           </span>
         </Link>
         <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex xl:gap-9">
-          {NAV.map((n) => (
+          {NAV.map((n) => n.href === "/partners/" ? (
+            <div
+              key={n.href}
+              ref={partnersRef}
+              className="relative"
+              onMouseEnter={() => setPartnersOpen(true)}
+              onMouseLeave={() => {
+                if (!partnersRef.current?.contains(document.activeElement)) setPartnersOpen(false);
+              }}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPartnersOpen(false);
+              }}
+            >
+              <button
+                ref={partnersTriggerRef}
+                type="button"
+                data-testid="button-nav-ecosystem-partners"
+                aria-expanded={partnersOpen}
+                aria-controls="desktop-partners-menu"
+                onClick={() => setPartnersOpen(true)}
+                onKeyDown={(event) => {
+                  if (event.key === "ArrowDown") {
+                    event.preventDefault();
+                    setPartnersOpen(true);
+                    requestAnimationFrame(() => partnersRef.current?.querySelector<HTMLAnchorElement>("#desktop-partners-menu a")?.focus());
+                  }
+                }}
+                className={`link-quiet inline-flex items-center gap-1.5 whitespace-nowrap pb-0.5 text-[0.84rem] tracking-[0.03em] hover:text-ivory ${
+                  partnerActive ? "!bg-[length:100%_1px] text-ivory" : "text-ivory/80"
+                }`}
+              >
+                {n.label}
+                <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-300 ${partnersOpen ? "rotate-180" : ""}`} strokeWidth={1.5} aria-hidden />
+              </button>
+              <div
+                id="desktop-partners-menu"
+                role="group"
+                aria-label="Ecosystem partner pages"
+                hidden={!partnersOpen}
+                className="absolute left-0 top-full z-50 mt-3 min-w-64 border-t border-gold/45 bg-patina py-2 shadow-[0_14px_32px_rgba(0,0,0,0.18)]"
+              >
+                {PARTNER_NAV.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    data-testid={`link-nav-${item.href.slice(1).replace(/\/$/, "").replaceAll("/", "-")}`}
+                    aria-current={currentPath === item.href.replace(/\/+$/, "") ? "page" : undefined}
+                    className="link-quiet block whitespace-nowrap px-5 py-3 text-[0.82rem] tracking-[0.02em] text-ivory/80 hover:bg-ivory/5 hover:text-ivory"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ) : (
             <Link
               key={n.href}
               href={n.href}
               data-testid={`link-nav-${n.href.slice(1).replace(/\/$/, "")}`}
               aria-current={currentPath === n.href.replace(/\/+$/, "") ? "page" : undefined}
               className={`link-quiet whitespace-nowrap pb-0.5 text-[0.84rem] tracking-[0.03em] hover:text-ivory ${
-                location === n.href ? "!bg-[length:100%_1px] text-ivory" : "text-ivory/80"
+                currentPath === n.href.replace(/\/+$/, "") ? "!bg-[length:100%_1px] text-ivory" : "text-ivory/80"
               }`}
             >
               {n.label}
@@ -199,6 +284,7 @@ function Header() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => {
+            setMobilePartnersOpen(false);
             setMenuPresent(true);
             setOpen(true);
           }}
@@ -240,7 +326,53 @@ function Header() {
               </button>
             </div>
             <nav aria-label="Mobile" className="mt-12 flex flex-col">
-              {items.map((n, i) => (
+              {items.map((n, i) => n.href === "/partners/" ? (
+                <motion.div
+                  key={n.href}
+                  initial={reduce ? false : { opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.18 + i * 0.05, ease: EASE } }}
+                  exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8, transition: { duration: 0.2, delay: (items.length - i) * 0.025 } }}
+                  className="relative"
+                >
+                  <button
+                    type="button"
+                    aria-expanded={mobilePartnersOpen}
+                    aria-controls="mobile-partners-submenu"
+                    aria-current={partnerActive ? "location" : undefined}
+                    data-testid="button-menu-ecosystem-partners"
+                    onClick={() => setMobilePartnersOpen((value) => !value)}
+                    className="flex w-full items-baseline justify-between gap-5 py-5 text-left text-ivory"
+                  >
+                    <span className="flex items-baseline gap-5">
+                      <span className="w-6 text-[0.7rem] tracking-[0.2em] text-gold">0{i + 1}</span>
+                      <span className={`font-display text-[clamp(1.8rem,7vw,2.4rem)] font-light leading-none ${partnerActive ? "text-sand" : ""}`}>{n.label}</span>
+                    </span>
+                    <ChevronDown className={`mr-2 h-5 w-5 shrink-0 transition-transform duration-300 ${mobilePartnersOpen ? "rotate-180" : ""}`} strokeWidth={1.5} aria-hidden />
+                  </button>
+                  <motion.div
+                    id="mobile-partners-submenu"
+                    aria-hidden={!mobilePartnersOpen}
+                    initial={false}
+                    animate={mobilePartnersOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
+                    transition={{ duration: reduce ? 0 : 0.32, ease: EASE }}
+                    className="overflow-hidden pl-11"
+                  >
+                    {PARTNER_NAV.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        tabIndex={mobilePartnersOpen ? undefined : -1}
+                        aria-current={currentPath === item.href.replace(/\/+$/, "") ? "page" : undefined}
+                        data-testid={`link-menu-${item.href.slice(1).replace(/\/$/, "").replaceAll("/", "-")}`}
+                        className="block py-3 font-display text-[1.2rem] font-light text-ivory/80 hover:text-ivory"
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </motion.div>
+                  <DrawLine tone="light" delay={0.25 + i * 0.05} />
+                </motion.div>
+              ) : (
                 <motion.div
                   key={n.href}
                   initial={reduce ? false : { opacity: 0, y: 18 }}
@@ -302,7 +434,7 @@ function Footer() {
         <DrawLine tone="light" className="mt-20" />
         <div className="flex flex-col gap-8 pt-8 md:flex-row md:items-center md:justify-between">
           <nav aria-label="Footer" className="flex flex-wrap gap-x-8 gap-y-3">
-            {[...NAV, { href: "/contact/", label: "Contact" }].map((n) => (
+            {[...NAV, { href: "/landowners/", label: "Landowners" }, { href: "/contact/", label: "Contact" }].map((n) => (
               <Link key={n.href} href={n.href} className="link-quiet pb-0.5 text-[0.82rem] text-ivory/75 hover:text-ivory" data-testid={`link-footer-${n.href.slice(1).replace(/\/$/, "")}`}>
                 {n.label}
               </Link>

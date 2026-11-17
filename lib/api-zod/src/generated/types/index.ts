@@ -9,6 +9,7 @@
 export * from './healthStatus';
 export * from './inquiryError';
 export * from './inquiryInput';
+export * from './inquiryInputDiscipline';
 export * from './inquiryInputFormType';
 export * from './inquiryInputPurpose';
 export * from './inquiryResult';

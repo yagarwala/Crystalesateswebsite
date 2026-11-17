@@ -248,3 +248,4 @@ export const useCreateInquiry = <TError = ErrorType<InquiryError>,
       > => {
       return useMutation(getCreateInquiryMutationOptions(options), queryClient);
     }
+

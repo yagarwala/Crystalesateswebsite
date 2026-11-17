@@ -16,6 +16,8 @@ export const InquiryInputFormType = {
   contact: 'contact',
   landowner: 'landowner',
   private_access: 'private_access',
+  broker: 'broker',
+  partner: 'partner',
 } as const;
 
 /**
@@ -35,7 +37,23 @@ export const InquiryInputPurpose = {
 } as const;
 
 /**
- * Contact submissions require a purpose and message. Landowner submissions require a land location and approximate size. Private-access submissions require a city. The API derives source page path and user agent.
+ * @nullable
+ */
+export type InquiryInputDiscipline = typeof InquiryInputDiscipline[keyof typeof InquiryInputDiscipline] | null;
+
+
+export const InquiryInputDiscipline = {
+  Architecture: 'Architecture',
+  General_contracting: 'General contracting',
+  Engineering: 'Engineering',
+  'Compliance_&_permitting': 'Compliance & permitting',
+  Landscape_design: 'Landscape design',
+  Interior_design: 'Interior design',
+  Other: 'Other',
+} as const;
+
+/**
+ * Contact submissions require a purpose and message. Landowner submissions require a land location and approximate size. Private-access submissions require a city. Broker submissions require a message, and development partner submissions require a company, discipline, and message. The API derives source page path and user agent.
  */
 export interface InquiryInput {
   formType: InquiryInputFormType;
@@ -69,6 +87,18 @@ export interface InquiryInput {
      */
   approximateLandSize?: string | null;
   /**
+     * @maxLength 180
+     * @nullable
+     */
+  company?: string | null;
+  /** @nullable */
+  discipline?: InquiryInputDiscipline;
+  /**
+     * @maxLength 1000
+     * @nullable
+     */
+  website?: string | null;
+  /**
      * @maxLength 4000
      * @nullable
      */
@@ -87,3 +117,4 @@ export type InquiryResult = typeof InquiryResultValue;
 export interface InquiryError {
   error: string;
 }
+

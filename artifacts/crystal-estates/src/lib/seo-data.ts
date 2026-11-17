@@ -59,7 +59,9 @@ export const FAQ_ITEMS = [
   {
     question: "Do you work with brokers?",
     answer:
-      "Yes. If you know of land suited to a thoughtfully designed residential development, we would be glad to hear from you.",
+      "Yes. If you know of land suited to a thoughtfully designed residential development, we would be glad to hear from you. See our page for brokers.",
+    linkText: "page for brokers",
+    linkHref: "/partners/brokers/",
   },
   {
     question: "Are the images on the website real projects?",
@@ -85,6 +87,10 @@ export type SeoPageKey =
   | "about"
   | "approach"
   | "founders"
+  | "partners"
+  | "partner-buyers"
+  | "partner-brokers"
+  | "partner-development"
   | "private-access"
   | "contact"
   | "landowners"
@@ -97,6 +103,7 @@ type SeoPage = {
   title: string;
   description: string;
   breadcrumb?: string;
+  breadcrumbParent?: { name: string; path: string };
   robots?: "index, follow" | "noindex, follow";
 };
 
@@ -128,6 +135,37 @@ export const SEO_PAGES: Record<SeoPageKey, SeoPage> = {
       "Crystal Estates was founded in California in 2026 by Yuvraj Agarwala and Oliver Spina. Meet the founders and how each contributes to the company.",
     breadcrumb: "Founders",
   },
+  partners: {
+    path: "/partners/",
+    title: "Ecosystem Partners · Crystal Estates",
+    description:
+      "Crystal Estates builds productive, transparent relationships with landowners, investors, architects, contractors, brokers and homeowners.",
+    breadcrumb: "Ecosystem Partners",
+  },
+  "partner-buyers": {
+    path: "/partners/buyers/",
+    title: "For Future Homeowners · Crystal Estates",
+    description:
+      "For future homeowners: how Crystal Estates residences will be shared, by personal introduction. Register your interest through Private Access.",
+    breadcrumb: "Buyers",
+    breadcrumbParent: { name: "Ecosystem Partners", path: "/partners/" },
+  },
+  "partner-brokers": {
+    path: "/partners/brokers/",
+    title: "For Brokers · Introductions & Referrals · Crystal Estates",
+    description:
+      "For luxury brokers: introduce land, opportunities or future homeowners to Crystal Estates. Every introduction is handled privately.",
+    breadcrumb: "Brokers",
+    breadcrumbParent: { name: "Ecosystem Partners", path: "/partners/" },
+  },
+  "partner-development": {
+    path: "/partners/development/",
+    title: "Development Partners · Crystal Estates",
+    description:
+      "For architects, contractors, engineers, permitting consultants, and landscape and interior designers who would like to work with Crystal Estates.",
+    breadcrumb: "Development Partners",
+    breadcrumbParent: { name: "Ecosystem Partners", path: "/partners/" },
+  },
   "private-access": {
     path: "/private-access/",
     title: "Private Access to Future Residences · Crystal Estates",
@@ -147,7 +185,8 @@ export const SEO_PAGES: Record<SeoPageKey, SeoPage> = {
     title: "Working With Landowners in California · Crystal Estates",
     description:
       "For California landowners: a joint venture, an acquisition or another structure suited to your land. Begin a private conversation with Crystal Estates.",
-    breadcrumb: "For landowners",
+    breadcrumb: "Landowners",
+    breadcrumbParent: { name: "Ecosystem Partners", path: "/partners/" },
   },
   faq: {
     path: "/faq/",
@@ -178,6 +217,10 @@ const ROUTE_TO_PAGE: Record<string, SeoPageKey> = {
   "/about": "about",
   "/approach": "approach",
   "/founders": "founders",
+  "/partners": "partners",
+  "/partners/buyers": "partner-buyers",
+  "/partners/brokers": "partner-brokers",
+  "/partners/development": "partner-development",
   "/private-access": "private-access",
   "/contact": "contact",
   "/landowners": "landowners",
@@ -288,22 +331,21 @@ export function structuredData(page: SeoPageKey) {
   const pageData = SEO_PAGES[page];
   const pageUrl = canonicalUrl(page);
   if (page !== "home" && page !== "not-found" && pageData.breadcrumb && pageUrl) {
+    const breadcrumbItems = [
+      { name: "Home", path: "/" },
+      ...(pageData.breadcrumbParent
+        ? [pageData.breadcrumbParent]
+        : []),
+      { name: pageData.breadcrumb, path: pageData.path! },
+    ];
     graph.push({
       "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: `${SITE_ORIGIN}/`,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: pageData.breadcrumb,
-          item: pageUrl,
-        },
-      ],
+      itemListElement: breadcrumbItems.map((crumb, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: crumb.name,
+        item: `${SITE_ORIGIN}${crumb.path}`,
+      })),
     });
   }
 

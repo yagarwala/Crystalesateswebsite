@@ -12,6 +12,9 @@ type FieldName =
   | "city"
   | "landLocation"
   | "approximateLandSize"
+  | "company"
+  | "discipline"
+  | "website"
   | "message"
   | "purpose";
 
@@ -40,6 +43,9 @@ const INITIAL_VALUES: FormValues = {
   city: "",
   landLocation: "",
   approximateLandSize: "",
+  company: "",
+  discipline: "",
+  website: "",
   message: "",
   honeypot: "",
 };
@@ -88,6 +94,9 @@ export function InquiryForm({
     if (formType === "contact" && !values.message.trim()) {
       nextErrors.message = "Please add a message.";
     }
+    if ((formType === "broker" || formType === "partner") && !values.message.trim()) {
+      nextErrors.message = "Please add a message.";
+    }
     if (formType === "landowner" && !values.landLocation.trim()) {
       nextErrors.landLocation = "Please add the city or county.";
     }
@@ -96,6 +105,22 @@ export function InquiryForm({
     }
     if (formType === "private_access" && !values.city.trim()) {
       nextErrors.city = "Please enter your city.";
+    }
+    if (formType === "partner" && !values.company.trim()) {
+      nextErrors.company = "Please enter your firm or company.";
+    }
+    if (formType === "partner" && !values.discipline) {
+      nextErrors.discipline = "Please choose a discipline.";
+    }
+    if (formType === "partner" && values.website.trim()) {
+      try {
+        const website = new URL(values.website.trim());
+        if (website.protocol !== "http:" && website.protocol !== "https:") {
+          nextErrors.website = "Please enter a website link beginning with https://.";
+        }
+      } catch {
+        nextErrors.website = "Please enter a valid website link.";
+      }
     }
 
     setErrors(nextErrors);
@@ -110,6 +135,9 @@ export function InquiryForm({
       city: values.city.trim() || null,
       landLocation: values.landLocation.trim() || null,
       approximateLandSize: values.approximateLandSize.trim() || null,
+      company: values.company.trim() || null,
+      discipline: values.discipline ? (values.discipline as InquiryInput["discipline"]) : null,
+      website: values.website.trim() || null,
       message: values.message.trim() || null,
       honeypot: values.honeypot,
       renderedAt: renderedAt ?? Date.now(),
@@ -225,6 +253,67 @@ export function InquiryForm({
         </div>
       )}
 
+      {(formType === "broker" || formType === "partner") && (
+        <div>
+          <label htmlFor={`${testId}-company`} className={LABEL_CLASS}>
+            {formType === "broker" ? "Brokerage / company (optional)" : "Firm / company"}
+          </label>
+          <input
+            {...inputProps("company")}
+            type="text"
+            autoComplete="organization"
+            maxLength={180}
+            required={formType === "partner"}
+            className={FIELD_CLASS}
+          />
+          {fieldError("company")}
+        </div>
+      )}
+
+      {formType === "partner" && (
+        <>
+          <div>
+            <label htmlFor={`${testId}-discipline`} className={LABEL_CLASS}>Discipline</label>
+            <select
+              id={`${testId}-discipline`}
+              name="discipline"
+              value={values.discipline}
+              onChange={(event) => update("discipline", event.target.value)}
+              aria-invalid={Boolean(errors.discipline)}
+              aria-describedby={errors.discipline ? errorId("discipline") : undefined}
+              required
+              className={`${FIELD_CLASS} cursor-pointer`}
+            >
+              <option value="" disabled>Choose a discipline</option>
+              {[
+                "Architecture",
+                "General contracting",
+                "Engineering",
+                "Compliance & permitting",
+                "Landscape design",
+                "Interior design",
+                "Other",
+              ].map((discipline) => (
+                <option key={discipline} value={discipline}>{discipline}</option>
+              ))}
+            </select>
+            {fieldError("discipline")}
+          </div>
+          <div>
+            <label htmlFor={`${testId}-website`} className={LABEL_CLASS}>Website / portfolio link (optional)</label>
+            <input
+              {...inputProps("website")}
+              type="url"
+              autoComplete="url"
+              maxLength={1000}
+              placeholder="https://"
+              className={FIELD_CLASS}
+            />
+            {fieldError("website")}
+          </div>
+        </>
+      )}
+
       <div>
         <label htmlFor={`${testId}-message`} className={LABEL_CLASS}>{messageLabel}</label>
         <textarea
@@ -244,9 +333,9 @@ export function InquiryForm({
       </div>
 
       <div className="sr-only" aria-hidden="true">
-        <label htmlFor={`${testId}-website`}>Leave this field blank</label>
+        <label htmlFor={`${testId}-honeypot`}>Leave this field blank</label>
         <input
-          id={`${testId}-website`}
+          id={`${testId}-honeypot`}
           name="honeypot"
           type="text"
           tabIndex={-1}

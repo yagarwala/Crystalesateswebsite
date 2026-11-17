@@ -33,6 +33,10 @@ export const createInquiryBodyLandLocationMax = 250;
 
 export const createInquiryBodyApproximateLandSizeMax = 100;
 
+export const createInquiryBodyCompanyMax = 180;
+
+export const createInquiryBodyWebsiteMax = 1000;
+
 export const createInquiryBodyMessageMax = 4000;
 
 export const createInquiryBodyHoneypotMax = 200;
@@ -42,7 +46,7 @@ export const createInquiryBodyRenderedAtMin = 0;
 
 
 export const CreateInquiryBody = zod.object({
-  "formType": zod.enum(['contact', 'landowner', 'private_access']),
+  "formType": zod.enum(['contact', 'landowner', 'private_access', 'broker', 'partner']),
   "purpose": zod.union([zod.literal('land'),zod.literal('investment'),zod.literal('architecture'),zod.literal('construction'),zod.literal('broker'),zod.literal('residences'),zod.literal('other'),zod.literal(null)]).nullish(),
   "name": zod.string().min(1).max(createInquiryBodyNameMax),
   "email": zod.string().email().max(createInquiryBodyEmailMax),
@@ -50,11 +54,16 @@ export const CreateInquiryBody = zod.object({
   "city": zod.string().max(createInquiryBodyCityMax).nullish(),
   "landLocation": zod.string().max(createInquiryBodyLandLocationMax).nullish(),
   "approximateLandSize": zod.string().max(createInquiryBodyApproximateLandSizeMax).nullish(),
+  "company": zod.string().max(createInquiryBodyCompanyMax).nullish(),
+  "discipline": zod.union([zod.literal('Architecture'),zod.literal('General contracting'),zod.literal('Engineering'),zod.literal('Compliance & permitting'),zod.literal('Landscape design'),zod.literal('Interior design'),zod.literal('Other'),zod.literal(null)]).nullish(),
+  "website": zod.string().url().max(createInquiryBodyWebsiteMax).nullish(),
   "message": zod.string().max(createInquiryBodyMessageMax).nullish(),
   "honeypot": zod.string().max(createInquiryBodyHoneypotMax).optional(),
   "renderedAt": zod.number().int().min(createInquiryBodyRenderedAtMin)
-}).describe('Contact submissions require a purpose and message. Landowner submissions require a land location and approximate size. Private-access submissions require a city. The API derives source page path and user agent.\n')
+}).describe('Contact submissions require a purpose and message. Landowner submissions require a land location and approximate size. Private-access submissions require a city. Broker submissions require a message, and development partner submissions require a company, discipline, and message. The API derives source page path and user agent.\n')
 
 export const CreateInquiryResponse = zod.object({
   "ok": zod.literal(true)
 })
+
+
