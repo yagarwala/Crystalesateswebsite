@@ -90,8 +90,15 @@ function Header() {
   const panelRef = useRef<HTMLDivElement>(null);
   const partnersRef = useRef<HTMLDivElement>(null);
   const partnersTriggerRef = useRef<HTMLButtonElement>(null);
+  const partnersHoverTimerRef = useRef<number | null>(null);
   const navigated = useRef(false);
   const lastLoc = useRef(location);
+  const clearPartnersHoverTimer = () => {
+    if (partnersHoverTimerRef.current !== null) {
+      window.clearTimeout(partnersHoverTimerRef.current);
+      partnersHoverTimerRef.current = null;
+    }
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -111,6 +118,7 @@ function Header() {
   }, [location, open]);
 
   useEffect(() => {
+    clearPartnersHoverTimer();
     setPartnersOpen(false);
   }, [location]);
 
@@ -118,6 +126,7 @@ function Header() {
     if (!partnersOpen) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        clearPartnersHoverTimer();
         setPartnersOpen(false);
         partnersTriggerRef.current?.focus({ preventScroll: true });
       }
@@ -206,12 +215,23 @@ function Header() {
               key={n.href}
               ref={partnersRef}
               className="relative"
-              onMouseEnter={() => setPartnersOpen(true)}
+              onMouseEnter={() => {
+                clearPartnersHoverTimer();
+                partnersHoverTimerRef.current = window.setTimeout(() => {
+                  setPartnersOpen(true);
+                  partnersHoverTimerRef.current = null;
+                }, 180);
+              }}
+              onPointerDown={clearPartnersHoverTimer}
               onMouseLeave={() => {
+                clearPartnersHoverTimer();
                 if (!partnersRef.current?.contains(document.activeElement)) setPartnersOpen(false);
               }}
               onBlur={(event) => {
-                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPartnersOpen(false);
+                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                  clearPartnersHoverTimer();
+                  setPartnersOpen(false);
+                }
               }}
             >
               <button
@@ -220,7 +240,7 @@ function Header() {
                 data-testid="button-nav-ecosystem-partners"
                 aria-expanded={partnersOpen}
                 aria-controls="desktop-partners-menu"
-                onClick={() => setPartnersOpen(true)}
+                onClick={() => setPartnersOpen((value) => !value)}
                 onKeyDown={(event) => {
                   if (event.key === "ArrowDown") {
                     event.preventDefault();
@@ -424,7 +444,7 @@ function Footer() {
           <div className="lg:col-span-5 lg:col-start-8">
             <p className="font-display text-[1.7rem] font-light leading-snug text-ivory/90 sm:text-[2rem]">Exceptional Places. Effortless Living.</p>
             <p className="mt-4 max-w-sm text-[0.92rem] leading-relaxed text-ivory/60">
-              A new design-led real estate development company, beginning in Southern California.
+              Design-led real estate development, based in California.
             </p>
             <a href={`mailto:${CONTACT_EMAIL}`} className="link-quiet email-wrap mt-8 inline-block pb-1 text-[1.05rem] text-gold" data-testid="link-footer-email">
               {CONTACT_EMAIL}
