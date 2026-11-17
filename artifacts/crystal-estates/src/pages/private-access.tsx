@@ -4,9 +4,9 @@ import { DrawLine } from "@/components/motion";
 import { InquiryForm } from "@/components/inquiry-form";
 
 const JOURNEY = [
-  ["Discover", "You come to know Crystal Estates, our thinking and the places we hope to create."],
-  ["Request Access", "You write to us to express interest in future introductions."],
-  ["Personal Introduction", "When there is something meaningful to share, we intend to reach out personally."],
+  ["Discover", "You come to know Crystal Estates, our thinking and the principles that guide each place."],
+  ["Request Access", "You write to us to express interest in a personal introduction."],
+  ["Personal Introduction", "We write to you personally when there is something meaningful to share."],
   ["Private Preview", "For future eligible developments, a considered preview of the place, its architecture and its setting."],
   ["Reservation & Ownership", "For future eligible developments, a clear and transparent path toward ownership."],
 ];
@@ -20,7 +20,7 @@ export default function PrivateAccess() {
         title="Some places are meant to be discovered."
         intro={
           <p>
-            In time, we intend to share future residences through personal introductions and carefully managed releases, so that each place can find people who will genuinely love it.
+            We introduce residences through personal introductions and carefully managed releases, so that each place can find people who will genuinely love it.
           </p>
         }
       />
@@ -29,7 +29,7 @@ export default function PrivateAccess() {
         <div className={`${wrap} grid gap-14 py-24 lg:grid-cols-12 lg:py-36`}>
           <div className="lg:col-span-5">
             <p className="font-display text-[clamp(1.8rem,3.4vw,2.7rem)] font-light leading-[1.15] text-patina">
-              Our first developments are still being shaped. Register your interest in future introductions.
+              Register your interest, and we will write to you personally.
             </p>
             <div className="mt-10">
               <InquiryForm
@@ -55,10 +55,10 @@ export default function PrivateAccess() {
         <div className={`${wrap} py-24 lg:py-36`}>
           <div className="grid gap-8 lg:grid-cols-12">
             <h2 id="journey-heading" className="font-display text-[clamp(2rem,4vw,3.2rem)] font-light leading-[1.08] text-patina lg:col-span-5">
-              The journey we intend to offer.
+              The introduction journey.
             </h2>
             <p className="text-[1rem] leading-[1.8] text-ink/70 lg:col-span-5 lg:col-start-8">
-              This describes how we hope introductions will work in future. It is not a live process, and the later stages apply only to future eligible developments.
+              Registering interest begins a personal conversation. Preview and ownership apply only when a residence is available.
             </p>
           </div>
           <ol className="mt-16 grid gap-0 md:grid-cols-5">

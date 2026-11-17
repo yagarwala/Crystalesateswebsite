@@ -74,7 +74,7 @@ export default function Landowners() {
 
             <div className="border-l border-gold/60 pl-5">
               <p className="text-[0.92rem] leading-relaxed text-ink/65">
-                Our first project is still being shaped, and we would rather tell you that plainly than overstate it.
+                Every conversation begins privately, and nothing is shared without your agreement.
               </p>
             </div>
 

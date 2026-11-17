@@ -10,8 +10,8 @@ import { FounderEmail, Portrait } from "@/components/founder";
 import { FOUNDERS, brand, useSeo } from "@/lib/site";
 
 const PARTNERS = [
-  { name: "Landowners", slug: "land", line: "If you care for land with real character, we would welcome an early and unhurried conversation about its future." },
-  { name: "Design & Delivery Partners", slug: "architecture", line: "Architects, landscape designers and builders whose work is quiet, material and precise are the people we hope to build alongside." },
+  { name: "Landowners", slug: "land", line: "If you care for land with real character, we would welcome a quiet, unhurried conversation about its future." },
+  { name: "Design & Delivery Partners", slug: "architecture", line: "We welcome architects, landscape designers and builders whose work is quiet, material and precise." },
   { name: "Investment Partners", slug: "investment", line: "We are forming relationships with partners who value patience, discipline and a long view of what lasting places require." },
   { name: "Brokers", slug: "broker", line: "If you know of land suited to a thoughtfully designed residential development, we would be glad to hear about it." },
 ];
@@ -95,7 +95,7 @@ export default function Home() {
             </div>
             <Rise delay={0.1}>
               <p className="text-[1.08rem] leading-[1.75] text-ink/80">
-                Crystal Estates is being built around a simple ambition: to create places people genuinely want to return to. We bring together thoughtful architecture, natural surroundings and a long view of what makes a home feel exceptional.
+                We believe thoughtful architecture, natural surroundings and a long view of what makes a home feel exceptional belong together.
               </p>
               <Link href="/about/" className="link-quiet mt-8 inline-flex items-center gap-2 pb-1 text-[0.9rem] text-patina" data-testid="link-intro-about">
                 Read about our philosophy <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden />
@@ -148,7 +148,7 @@ export default function Home() {
               Private homes, considered shared amenities and natural landscape, held together by managed convenience, so that arriving feels effortless and staying feels unhurried.
             </p>
             <p className="font-display text-[1.45rem] font-light italic leading-snug text-sand">
-              We are shaping our first chapter and building the relationships that will bring it to life.
+              We build relationships with people who share a belief in thoughtful places.
             </p>
           </Rise>
         </div>
@@ -239,7 +239,7 @@ export default function Home() {
               Privately introduced. Thoughtfully released.
             </h2>
             <p className="mt-8 max-w-lg text-[1.05rem] leading-[1.8] text-ink/75">
-              In time, we intend to share future residences through personal introductions and carefully managed releases, rather than broad public marketing. Our first developments are still being shaped.
+              We introduce residences personally and release them with care, rather than through broad public marketing.
             </p>
             <div className="mt-10">
               <ArrowLink href="/private-access/" testId="link-home-private-access">

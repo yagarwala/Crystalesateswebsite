@@ -11,8 +11,8 @@ export default function PartnerBuyers() {
         title="For future homeowners."
         intro={
           <p>
-            Our first residences are still being shaped. When they are ready,
-            we intend to share them by personal introduction.
+            Crystal Estates residences are shared by personal introduction, not
+            public listing.
           </p>
         }
       />

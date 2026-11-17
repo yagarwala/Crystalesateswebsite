@@ -72,7 +72,7 @@ export const PURPOSES = [
     slug: "land",
     label: "Land / Development Opportunity",
     context:
-      "If you hold land or know of a site with real character, we would value an early, unhurried conversation about its setting, history and what you hope for it.",
+      "If you hold land or know of a site with real character, we would value a quiet, unhurried conversation about its setting, history and what you hope for it.",
     prompts: ["General location and approximate size", "How you are connected to the land", "What you would hope to see happen there"],
   },
   {
@@ -107,7 +107,7 @@ export const PURPOSES = [
     slug: "residences",
     label: "Future Residences",
     context:
-      "Our first developments are still being shaped. You are welcome to introduce yourself and be considered for future personal introductions.",
+      "You are welcome to introduce yourself and be considered for personal introductions.",
     prompts: ["A little about you", "What draws you to a Crystal Estates residence", "How you would like us to reach you"],
   },
   {

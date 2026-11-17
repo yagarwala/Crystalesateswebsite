@@ -22,7 +22,7 @@ const PARTNER_PATHS = [
   },
   {
     name: "Development Partners",
-    description: "Architects, builders and specialists we hope to work with.",
+    description: "For architects, builders and specialists who share our care for place.",
     href: "/partners/development/",
   },
   {

@@ -40,7 +40,7 @@ export default function About() {
               Daily life is shaped by small, physical things.
             </h2>
             <p className="mt-8 text-[1.05rem] leading-[1.8] text-ink/75">
-              The way light reaches the kitchen in the morning. The breeze through a corridor in late summer. The weight of a door, the coolness of a stone floor. We believe these details decide whether a home feels exceptional, and we intend to give them the attention usually reserved for the facade.
+              The way light reaches the kitchen in the morning. The breeze through a corridor in late summer. The weight of a door, the coolness of a stone floor. We believe these details decide whether a home feels exceptional, and we give them the attention usually reserved for the facade.
             </p>
             <dl className="mt-12">
               {ELEMENTS.map(([t, d]) => (

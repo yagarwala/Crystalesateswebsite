@@ -4,16 +4,16 @@
 
 ## Key pages
 
-- [Home](https://crystalestates.us/) — Who we are and what we intend to build.
+- [Home](https://crystalestates.us/) — Who we are and how we work.
 - [About](https://crystalestates.us/about/) — Our philosophy of light, landscape, material and privacy.
-- [Approach](https://crystalestates.us/approach/) — Five stages that guide how we intend to work.
+- [Approach](https://crystalestates.us/approach/) — Five stages that guide how we work.
 - [Founders](https://crystalestates.us/founders/) — Yuvraj Agarwala and Oliver Spina.
 - [Ecosystem Partners](https://crystalestates.us/partners/) — Ways to work with Crystal Estates.
-- [For future homeowners](https://crystalestates.us/partners/buyers/) — How future residences will be shared.
+- [For future homeowners](https://crystalestates.us/partners/buyers/) — How residences are shared, by personal introduction.
 - [For brokers](https://crystalestates.us/partners/brokers/) — Introductions to land, opportunities and future homeowners.
 - [For landowners](https://crystalestates.us/landowners/) — Ways to work together on your land: a joint venture, an acquisition or another structure.
-- [Development Partners](https://crystalestates.us/partners/development/) — Introductions from architects, builders and specialists.
-- [Private Access](https://crystalestates.us/private-access/) — How future residences will be introduced, by personal introduction.
+- [Development Partners](https://crystalestates.us/partners/development/) — For architects, builders and specialists who share our care for place.
+- [Private Access](https://crystalestates.us/private-access/) — Personal introductions and carefully managed releases.
 - [FAQ](https://crystalestates.us/faq/) — Plain answers to common questions.
 - [Contact](https://crystalestates.us/contact/) — Land, partnerships, design and delivery, brokers, future residences.
 
@@ -23,6 +23,5 @@
 - Legal name: Crystal Estates Development LLC.
 - Founders: Yuvraj Agarwala (co-founder), Oliver Spina (co-founder).
 - Focus: Design-led residences and communities, beginning in Southern California and, where the right opportunity arises, the San Francisco Bay Area.
-- Stage: First site not yet announced.
-- Imagery: Images on the website illustrate design direction and do not depict a current development.
+- Imagery: Images are illustrative.
 - Contact: admin@crystalestates.us.

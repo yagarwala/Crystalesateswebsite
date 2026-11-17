@@ -9,12 +9,12 @@ export default function PartnerDevelopment() {
     <>
       <PageHead
         eyebrow="Development Partners"
-        title="The people we hope to build with."
+        title="The people we build alongside."
         intro={
           <p>
-            We are assembling a small circle of collaborators: architects,
-            general contractors, engineers, compliance and permitting
-            consultants, and landscape and interior designers.
+            We welcome collaboration with architects, general contractors,
+            engineers, compliance and permitting consultants, and landscape
+            and interior designers.
           </p>
         }
       />

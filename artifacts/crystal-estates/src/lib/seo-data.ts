@@ -20,7 +20,7 @@ export const FAQ_ITEMS = [
   {
     question: "What does Crystal Estates develop?",
     answer:
-      "Thoughtfully designed residences and communities, planned as a whole with their landscape. Some may be second homes within an easy drive of the city; others may be places to live every day. Our first developments are still being shaped.",
+      "Thoughtfully designed residences and communities, planned as a whole with their landscape. Some may be second homes within an easy drive of the city; others may be places to live every day.",
   },
   {
     question: "Is Crystal Estates connected to other companies with the same name?",
@@ -30,19 +30,19 @@ export const FAQ_ITEMS = [
   {
     question: "Where will Crystal Estates build?",
     answer:
-      "We are beginning in Southern California, around Los Angeles and San Diego, and will consider the San Francisco Bay Area where the right opportunity arises. We will share specific places only when a site is secured.",
+      "We are beginning in Southern California, around Los Angeles and San Diego, and will consider the San Francisco Bay Area where the right opportunity arises. We share specific places once a site is secured.",
   },
   {
-    question: "Are any homes available now?",
+    question: "How are residences made available?",
     answer:
-      "Not yet. Our first developments are still being shaped. You can register your interest on the Private Access page, and we will write to you personally when there is something meaningful to share.",
+      "By personal introduction rather than public listing. You can register your interest on the Private Access page, and we will write to you personally.",
     linkText: "Private Access page",
     linkHref: "/private-access/",
   },
   {
     question: "What does \"invite-only\" mean?",
     answer:
-      "We intend to share future residences through personal introductions and carefully managed releases, rather than broad public marketing. Registering interest is free and does not commit you to anything.",
+      "Residences are shared through personal introductions and carefully managed releases, rather than broad public marketing. Registering interest is free and does not commit you to anything.",
   },
   {
     question: "How does working with a landowner work?",
@@ -125,7 +125,7 @@ export const SEO_PAGES: Record<SeoPageKey, SeoPage> = {
     path: "/approach/",
     title: "Our Approach to Design-Led Development · Crystal Estates",
     description:
-      "Five stages that guide how Crystal Estates intends to work: understand the place, design for people, plan the whole setting, build with discipline.",
+      "Five stages guide how Crystal Estates works: understand the place, design for people, plan the whole setting, build with discipline.",
     breadcrumb: "Approach",
   },
   founders: {
@@ -146,7 +146,7 @@ export const SEO_PAGES: Record<SeoPageKey, SeoPage> = {
     path: "/partners/buyers/",
     title: "For Future Homeowners · Crystal Estates",
     description:
-      "For future homeowners: how Crystal Estates residences will be shared, by personal introduction. Register your interest through Private Access.",
+      "For future homeowners: Crystal Estates residences are shared by personal introduction, not public listing. Register your interest through Private Access.",
     breadcrumb: "Buyers",
     breadcrumbParent: { name: "Ecosystem Partners", path: "/partners/" },
   },
@@ -170,7 +170,7 @@ export const SEO_PAGES: Record<SeoPageKey, SeoPage> = {
     path: "/private-access/",
     title: "Private Access to Future Residences · Crystal Estates",
     description:
-      "Future Crystal Estates residences will be shared by personal introduction. Register your interest in a private introduction.",
+      "Crystal Estates residences are shared by personal introduction and carefully managed releases. Register your interest in a private introduction.",
     breadcrumb: "Private Access",
   },
   contact: {

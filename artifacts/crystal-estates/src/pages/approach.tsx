@@ -9,7 +9,7 @@ const STAGES = [
     title: "Understand the place",
     summary: "Every decision starts with the land: its light, landscape, access and the community around it.",
     detail: [
-      "We intend to begin with careful site research: topography, soils, water, sun paths, prevailing winds, views and existing trees, alongside planning context and the character of nearby towns.",
+      "We begin with careful site research: topography, soils, water, sun paths, prevailing winds, views and existing trees, alongside planning context and the character of nearby towns.",
       "The aim is to understand what a place wants to be before deciding what to build on it, and to walk away from land that does not suit what we develop.",
     ],
   },
@@ -33,7 +33,7 @@ const STAGES = [
     title: "Develop with discipline",
     summary: "Good design and financial discipline are not in conflict; each protects the other.",
     detail: [
-      "We intend to approach every opportunity with clear budgets, realistic assumptions and honest conversations about risk. Collaboration with partners should be transparent, with decisions and trade-offs shared openly.",
+      "We approach every opportunity with clear budgets, realistic assumptions and honest conversations about risk. Collaboration with partners is transparent, with decisions and trade-offs shared openly.",
       "Modelling and technology are tools for making better decisions earlier, not substitutes for judgement.",
     ],
   },
@@ -57,7 +57,7 @@ export default function Approach() {
         title="Thoughtfulness before construction."
         intro={
           <p>
-            What follows is the approach we intend to bring to our work: a guiding way of thinking rather than a record of completed projects. Each stage is written down so that partners can see how we expect to make decisions.
+            These five stages guide how we understand a place, design for people, plan the whole setting, develop with discipline and support lasting ownership.
           </p>
         }
       />
