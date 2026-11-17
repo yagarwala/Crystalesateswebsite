@@ -2,17 +2,20 @@ import { DrawLine, Rise } from "@/components/motion";
 import { InquiryForm } from "@/components/inquiry-form";
 import { PageHead, wrap } from "@/components/site";
 import { useSeo } from "@/lib/site";
+import { getPartnerGroup } from "@/lib/site-data";
+
+const partnerGroup = getPartnerGroup("/partners/development/");
 
 export default function PartnerDevelopment() {
   useSeo("partner-development");
   return (
     <>
       <PageHead
-        eyebrow="Development Partners"
-        title="The people we build alongside."
+        eyebrow={partnerGroup.name}
+        title="The people we build with."
         intro={
           <p>
-            We welcome collaboration with architects, general contractors,
+            We work with a considered group of architects, general contractors,
             engineers, compliance and permitting consultants, and landscape
             and interior designers.
           </p>
@@ -37,9 +40,9 @@ export default function PartnerDevelopment() {
                 How it begins
               </h2>
               <p className="mt-5 text-[1.02rem] leading-[1.8] text-ink/75">
-                Tell us about your practice and the work you would like us to
-                see. We read every note ourselves and will be in touch when
-                there is a fit with a site.
+                Tell us about your practice and share work that reflects it.
+                We read every note ourselves and respond when there is a fit
+                with a site.
               </p>
             </Rise>
           </div>
@@ -51,7 +54,7 @@ export default function PartnerDevelopment() {
               <InquiryForm
                 formType="partner"
                 messageLabel="About your practice and work"
-                messagePlaceholder="Tell us about your practice and the work you would like us to see."
+                messagePlaceholder="Tell us about your practice and share work that reflects it."
                 messageRequired
                 submitLabel="Send an introduction"
                 testId="form-development-partner"

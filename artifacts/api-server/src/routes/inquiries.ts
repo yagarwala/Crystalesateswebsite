@@ -106,6 +106,12 @@ function cleanOptional(value: string | null | undefined): string | null {
   return cleaned ? cleaned : null;
 }
 
+function normalizePurpose(purpose: string | null | undefined): string | null {
+  if (!purpose) return null;
+  if (purpose === "architecture" || purpose === "construction") return "development";
+  return purpose;
+}
+
 function getSourcePagePath(
   referer: string | undefined,
   formType: "contact" | "landowner" | "private_access" | "broker" | "partner",
@@ -176,7 +182,7 @@ router.post("/inquiries", async (req, res): Promise<void> => {
       .insert(inquiriesTable)
       .values({
         formType: input.formType,
-        purpose: input.formType === "contact" ? input.purpose ?? null : null,
+        purpose: input.formType === "contact" ? normalizePurpose(input.purpose) : null,
         name,
         email,
         phone: cleanOptional(input.phone),

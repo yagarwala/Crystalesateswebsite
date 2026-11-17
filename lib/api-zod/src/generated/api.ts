@@ -47,7 +47,7 @@ export const createInquiryBodyRenderedAtMin = 0;
 
 export const CreateInquiryBody = zod.object({
   "formType": zod.enum(['contact', 'landowner', 'private_access', 'broker', 'partner']),
-  "purpose": zod.union([zod.literal('land'),zod.literal('investment'),zod.literal('architecture'),zod.literal('construction'),zod.literal('broker'),zod.literal('residences'),zod.literal('other'),zod.literal(null)]).nullish(),
+  "purpose": zod.union([zod.literal('residences'),zod.literal('broker'),zod.literal('land'),zod.literal('development'),zod.literal('investment'),zod.literal('other'),zod.literal('architecture'),zod.literal('construction'),zod.literal(null)]).nullish(),
   "name": zod.string().min(1).max(createInquiryBodyNameMax),
   "email": zod.string().email().max(createInquiryBodyEmailMax),
   "phone": zod.string().max(createInquiryBodyPhoneMax).nullish(),

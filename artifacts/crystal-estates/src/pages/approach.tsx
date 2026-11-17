@@ -120,7 +120,7 @@ export default function Approach() {
       <section className="bg-patina text-ivory">
         <div className={`${wrap} grid gap-12 py-24 lg:grid-cols-12 lg:py-32`}>
           <h2 className="font-display text-[clamp(2rem,4.2vw,3.4rem)] font-light leading-[1.08] lg:col-span-6">
-            If this way of working resonates, we would like to hear from you.
+            If this way of working resonates, we welcome an introduction.
           </h2>
           <div className="lg:col-span-5 lg:col-start-8">
             <p className="text-[1.05rem] leading-[1.8] text-ivory/80">

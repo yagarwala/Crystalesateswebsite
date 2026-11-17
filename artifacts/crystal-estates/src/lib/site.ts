@@ -6,6 +6,15 @@ import {
   serializeStructuredData,
   type SeoPageKey,
 } from "./seo-data";
+import {
+  CONTACT_PURPOSES,
+  findContactPurpose,
+  PARTNER_OVERVIEW,
+  type PurposeSlug,
+} from "./site-data";
+
+export { CONTACT_PURPOSES, PARTNER_GROUPS, PARTNER_OVERVIEW } from "./site-data";
+export type { PurposeSlug } from "./site-data";
 
 export const CONTACT_EMAIL = "admin@crystalestates.us";
 export const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -49,17 +58,9 @@ export type Founder = (typeof FOUNDERS)[number];
 export const NAV = [
   { href: "/about/", label: "About" },
   { href: "/approach/", label: "Approach" },
-  { href: "/partners/", label: "Ecosystem Partners" },
+  { href: PARTNER_OVERVIEW.href, label: PARTNER_OVERVIEW.name },
   { href: "/founders/", label: "Founders" },
   { href: "/private-access/", label: "Private Access" },
-] as const;
-
-export const PARTNER_NAV = [
-  { href: "/partners/", label: "Overview" },
-  { href: "/partners/buyers/", label: "Buyers" },
-  { href: "/partners/brokers/", label: "Brokers" },
-  { href: "/landowners/", label: "Landowners" },
-  { href: "/partners/development/", label: "Development Partners" },
 ] as const;
 
 /**
@@ -67,62 +68,8 @@ export const PARTNER_NAV = [
  * To add a delivery integration later (e.g. a form endpoint or CRM), reuse
  * `buildInquiry` below as the single source of subject/body content.
  */
-export const PURPOSES = [
-  {
-    slug: "land",
-    label: "Land / Development Opportunity",
-    context:
-      "If you hold land or know of a site with real character, we would value a quiet, unhurried conversation about its setting, history and what you hope for it.",
-    prompts: ["General location and approximate size", "How you are connected to the land", "What you would hope to see happen there"],
-  },
-  {
-    slug: "investment",
-    label: "Investment or Partnership",
-    context:
-      "We are forming relationships with partners who share a long view. An introduction is a starting point for mutual understanding, not an offering.",
-    prompts: ["Who you are and the perspective you bring", "The kinds of partnerships you pursue", "Anything you would like to understand about us"],
-  },
-  {
-    slug: "architecture",
-    label: "Architecture / Design",
-    context:
-      "Architecture is at the centre of how we think. We would like to meet architects, landscape designers and interior studios whose work is quiet, material and humane.",
-    prompts: ["Your studio and a link to your work", "Projects or ideas that matter to you", "How you like to collaborate"],
-  },
-  {
-    slug: "construction",
-    label: "Construction / Delivery",
-    context:
-      "Good design depends on careful delivery. We welcome builders, consultants and technology partners who value precision and transparent collaboration.",
-    prompts: ["Your firm and its focus", "The scale and type of work you deliver", "Regions where you operate"],
-  },
-  {
-    slug: "broker",
-    label: "Broker Introduction",
-    context:
-      "Brokers often know a place long before it is listed. We welcome introductions to land and opportunities suited to thoughtfully designed residential development.",
-    prompts: ["Your brokerage and market", "The type of opportunities you see", "How you prefer to work with developers"],
-  },
-  {
-    slug: "residences",
-    label: "Future Residences",
-    context:
-      "You are welcome to introduce yourself and be considered for personal introductions.",
-    prompts: ["A little about you", "What draws you to a Crystal Estates residence", "How you would like us to reach you"],
-  },
-  {
-    slug: "other",
-    label: "Other",
-    context: "If your reason for writing does not fit neatly anywhere else, we would still like to hear from you.",
-    prompts: ["Who you are", "What you would like to discuss"],
-  },
-] as const;
-
-export type PurposeSlug = (typeof PURPOSES)[number]["slug"];
-
-export function findPurpose(slug: string | null | undefined) {
-  return PURPOSES.find((p) => p.slug === slug || p.label === slug);
-}
+export const PURPOSES = CONTACT_PURPOSES;
+export const findPurpose = findContactPurpose;
 
 export function buildInquiry(slug: PurposeSlug) {
   const p = findPurpose(slug) ?? PURPOSES[PURPOSES.length - 1];

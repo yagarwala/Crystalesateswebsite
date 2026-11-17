@@ -1,3 +1,9 @@
+import {
+  getPartnerGroup,
+  PARTNER_GROUPS,
+  PARTNER_OVERVIEW,
+} from "./site-data";
+
 export const SITE_ORIGIN = "https://crystalestates.us";
 export const ORGANIZATION_ID = `${SITE_ORIGIN}/#organization`;
 export const WEBSITE_ID = `${SITE_ORIGIN}/#website`;
@@ -59,7 +65,7 @@ export const FAQ_ITEMS = [
   {
     question: "Do you work with brokers?",
     answer:
-      "Yes. If you know of land suited to a thoughtfully designed residential development, we would be glad to hear from you. See our page for brokers.",
+      "Yes. If you know of land suited to a thoughtfully designed residential development, we welcome an introduction. See our page for brokers.",
     linkText: "page for brokers",
     linkHref: "/partners/brokers/",
   },
@@ -140,31 +146,31 @@ export const SEO_PAGES: Record<SeoPageKey, SeoPage> = {
     title: "Ecosystem Partners · Crystal Estates",
     description:
       "Crystal Estates builds productive, transparent relationships with landowners, investors, architects, contractors, brokers and homeowners.",
-    breadcrumb: "Ecosystem Partners",
+    breadcrumb: PARTNER_OVERVIEW.name,
   },
   "partner-buyers": {
     path: "/partners/buyers/",
     title: "For Future Homeowners · Crystal Estates",
     description:
       "For future homeowners: Crystal Estates residences are shared by personal introduction, not public listing. Register your interest through Private Access.",
-    breadcrumb: "Buyers",
-    breadcrumbParent: { name: "Ecosystem Partners", path: "/partners/" },
+    breadcrumb: getPartnerGroup("/partners/buyers/").name,
+    breadcrumbParent: { name: PARTNER_OVERVIEW.name, path: PARTNER_OVERVIEW.href },
   },
   "partner-brokers": {
     path: "/partners/brokers/",
     title: "For Brokers · Introductions & Referrals · Crystal Estates",
     description:
       "For luxury brokers: introduce land, opportunities or future homeowners to Crystal Estates. Every introduction is handled privately.",
-    breadcrumb: "Brokers",
-    breadcrumbParent: { name: "Ecosystem Partners", path: "/partners/" },
+    breadcrumb: getPartnerGroup("/partners/brokers/").name,
+    breadcrumbParent: { name: PARTNER_OVERVIEW.name, path: PARTNER_OVERVIEW.href },
   },
   "partner-development": {
     path: "/partners/development/",
     title: "Development Partners · Crystal Estates",
     description:
-      "For architects, contractors, engineers, permitting consultants, and landscape and interior designers who would like to work with Crystal Estates.",
-    breadcrumb: "Development Partners",
-    breadcrumbParent: { name: "Ecosystem Partners", path: "/partners/" },
+      "For architects, general contractors, engineers, compliance and permitting consultants, and landscape and interior designers.",
+    breadcrumb: getPartnerGroup("/partners/development/").name,
+    breadcrumbParent: { name: PARTNER_OVERVIEW.name, path: PARTNER_OVERVIEW.href },
   },
   "private-access": {
     path: "/private-access/",
@@ -175,9 +181,9 @@ export const SEO_PAGES: Record<SeoPageKey, SeoPage> = {
   },
   contact: {
     path: "/contact/",
-    title: "Contact Crystal Estates · Land, Partnerships & Residences",
+    title: "Contact Crystal Estates · Partners & Residences",
     description:
-      "Write to Crystal Estates about land, design and delivery partnerships, investment, broker introductions or future residences.",
+      "Write to Crystal Estates as a buyer, broker, landowner, development partner or investor. Every note is read by the founders.",
     breadcrumb: "Contact",
   },
   landowners: {
@@ -185,8 +191,8 @@ export const SEO_PAGES: Record<SeoPageKey, SeoPage> = {
     title: "Working With Landowners in California · Crystal Estates",
     description:
       "For California landowners: a joint venture, an acquisition or another structure suited to your land. Begin a private conversation with Crystal Estates.",
-    breadcrumb: "Landowners",
-    breadcrumbParent: { name: "Ecosystem Partners", path: "/partners/" },
+    breadcrumb: getPartnerGroup("/landowners/").name,
+    breadcrumbParent: { name: PARTNER_OVERVIEW.name, path: PARTNER_OVERVIEW.href },
   },
   faq: {
     path: "/faq/",
@@ -359,6 +365,20 @@ export function structuredData(page: SeoPageKey) {
           "@type": "Answer",
           text: answer,
         },
+      })),
+    });
+  }
+
+  if (page === "partners") {
+    graph.push({
+      "@type": "ItemList",
+      name: PARTNER_OVERVIEW.name,
+      numberOfItems: PARTNER_GROUPS.length,
+      itemListElement: PARTNER_GROUPS.map((group, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: group.name,
+        item: `${SITE_ORIGIN}${group.href}`,
       })),
     });
   }

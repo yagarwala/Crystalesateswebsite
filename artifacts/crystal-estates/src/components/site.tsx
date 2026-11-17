@@ -2,8 +2,13 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ChevronDown, X } from "lucide-react";
-import { CONTACT_EMAIL, NAV, PARTNER_NAV, brand } from "@/lib/site";
+import { CONTACT_EMAIL, NAV, PARTNER_GROUPS, PARTNER_OVERVIEW, brand } from "@/lib/site";
 import { DrawLine, EASE, Frame } from "@/components/motion";
+
+const partnerMenuItems = [
+  { href: PARTNER_OVERVIEW.href, label: PARTNER_OVERVIEW.navLabel },
+  ...PARTNER_GROUPS.map(({ href, name }) => ({ href, label: name })),
+];
 
 /** Original lockup (trimmed losslessly, 1441x420). Ivory lettering, so only used on patina. */
 export function Lockup({ className = "h-9" }: { className?: string }) {
@@ -192,7 +197,14 @@ function Header() {
 
   const items = [...NAV, { href: "/contact/", label: "Begin a Conversation" }];
   const isHome = location === "/";
-  const partnerActive = currentPath.startsWith("/partners") || currentPath === "/landowners";
+  const normalizedPath = currentPath.replace(/\/+$/, "") || "/";
+  const partnerActive =
+    normalizedPath === PARTNER_OVERVIEW.href.replace(/\/+$/, "") ||
+    PARTNER_GROUPS.some(
+      (group) =>
+        !group.href.includes("?") &&
+        normalizedPath === group.href.replace(/\/+$/, ""),
+    );
 
   return (
     <header
@@ -262,7 +274,7 @@ function Header() {
                 hidden={!partnersOpen}
                 className="absolute left-0 top-full z-50 mt-3 min-w-64 border-t border-gold/45 bg-patina py-2 shadow-[0_14px_32px_rgba(0,0,0,0.18)]"
               >
-                {PARTNER_NAV.map((item) => (
+                {partnerMenuItems.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
@@ -346,7 +358,7 @@ function Header() {
               </button>
             </div>
             <nav aria-label="Mobile" className="mt-12 flex flex-col">
-              {items.map((n, i) => n.href === "/partners/" ? (
+              {items.map((n, i) => n.href === PARTNER_OVERVIEW.href ? (
                 <motion.div
                   key={n.href}
                   initial={reduce ? false : { opacity: 0, y: 18 }}
@@ -377,7 +389,7 @@ function Header() {
                     transition={{ duration: reduce ? 0 : 0.32, ease: EASE }}
                     className="overflow-hidden pl-11"
                   >
-                    {PARTNER_NAV.map((item) => (
+                    {partnerMenuItems.map((item) => (
                       <Link
                         key={item.href}
                         href={item.href}
@@ -454,8 +466,12 @@ function Footer() {
         <DrawLine tone="light" className="mt-20" />
         <div className="flex flex-col gap-8 pt-8 md:flex-row md:items-center md:justify-between">
           <nav aria-label="Footer" className="flex flex-wrap gap-x-8 gap-y-3">
-            {[...NAV, { href: "/landowners/", label: "Landowners" }, { href: "/contact/", label: "Contact" }].map((n) => (
-              <Link key={n.href} href={n.href} className="link-quiet pb-0.5 text-[0.82rem] text-ivory/75 hover:text-ivory" data-testid={`link-footer-${n.href.slice(1).replace(/\/$/, "")}`}>
+            {[
+              ...NAV,
+              ...PARTNER_GROUPS.map(({ href, name }) => ({ href, label: name })),
+              { href: "/contact/", label: "Contact" },
+            ].map((n) => (
+              <Link key={n.href} href={n.href} className="link-quiet pb-0.5 text-[0.82rem] text-ivory/75 hover:text-ivory" data-testid={`link-footer-${n.href.slice(1).replace(/\/$/, "").replaceAll("/", "-")}`}>
                 {n.label}
               </Link>
             ))}

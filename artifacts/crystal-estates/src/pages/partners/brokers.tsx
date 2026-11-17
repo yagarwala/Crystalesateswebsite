@@ -2,13 +2,16 @@ import { DrawLine, Rise } from "@/components/motion";
 import { InquiryForm } from "@/components/inquiry-form";
 import { PageHead, wrap } from "@/components/site";
 import { useSeo } from "@/lib/site";
+import { getPartnerGroup } from "@/lib/site-data";
+
+const partnerGroup = getPartnerGroup("/partners/brokers/");
 
 export default function PartnerBrokers() {
   useSeo("partner-brokers");
   return (
     <>
       <PageHead
-        eyebrow="Brokers"
+        eyebrow={partnerGroup.name}
         title="Introductions, handled with care."
         intro={
           <p>

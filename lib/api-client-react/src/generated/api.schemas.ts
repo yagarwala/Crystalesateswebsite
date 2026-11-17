@@ -27,13 +27,14 @@ export type InquiryInputPurpose = typeof InquiryInputPurpose[keyof typeof Inquir
 
 
 export const InquiryInputPurpose = {
+  residences: 'residences',
+  broker: 'broker',
   land: 'land',
+  development: 'development',
   investment: 'investment',
+  other: 'other',
   architecture: 'architecture',
   construction: 'construction',
-  broker: 'broker',
-  residences: 'residences',
-  other: 'other',
 } as const;
 
 /**

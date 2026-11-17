@@ -2,6 +2,9 @@ import { PageHead, wrap } from "@/components/site";
 import { DrawLine } from "@/components/motion";
 import { CONTACT_EMAIL, useSeo } from "@/lib/site";
 import { InquiryForm } from "@/components/inquiry-form";
+import { getPartnerGroup } from "@/lib/site-data";
+
+const partnerGroup = getPartnerGroup("/landowners/");
 
 export default function Landowners() {
   useSeo("landowners");
@@ -9,11 +12,11 @@ export default function Landowners() {
   return (
     <>
       <PageHead
-        eyebrow="Landowners"
+        eyebrow={partnerGroup.name}
         title="For landowners"
         intro={
           <p>
-            If you own land with real character in Southern California or the San Francisco Bay Area, we would welcome a quiet, unhurried conversation about its future.
+            If you own land with real character in Southern California or the San Francisco Bay Area, we welcome a quiet, unhurried conversation about its future.
           </p>
         }
       />
@@ -53,7 +56,7 @@ export default function Landowners() {
                 </li>
                 <li className="grid grid-cols-[2.5rem_1fr] gap-3">
                   <span className="font-display text-[1.3rem] text-gold-deep">2</span>
-                  <span>We look at it privately and honestly. If it is not right for what we develop, we will say so.</span>
+                  <span>We look at it privately and honestly. If it is not right for what we develop, we say so.</span>
                 </li>
                 <li className="grid grid-cols-[2.5rem_1fr] gap-3">
                   <span className="font-display text-[1.3rem] text-gold-deep">3</span>
@@ -65,10 +68,10 @@ export default function Landowners() {
             <section>
               <DrawLine />
               <h2 className="mt-6 font-display text-[clamp(1.8rem,3.5vw,2.8rem)] font-light leading-tight text-patina">
-                What we will not do.
+                What we do not do.
               </h2>
               <p className="mt-5 max-w-3xl text-[1.02rem] leading-[1.8] text-ink/75">
-                We will not pressure you, share your details, or ask for exclusivity before you are ready.
+                We do not pressure you, share your details, or ask for exclusivity before you are ready.
               </p>
             </section>
 

@@ -7,14 +7,7 @@ import { ThemeSelector } from "@/components/themes";
 import { WallSign } from "@/components/wall-sign";
 import { ElevationDrawing } from "@/components/drawing";
 import { FounderEmail, Portrait } from "@/components/founder";
-import { FOUNDERS, brand, useSeo } from "@/lib/site";
-
-const PARTNERS = [
-  { name: "Landowners", slug: "land", line: "If you care for land with real character, we would welcome a quiet, unhurried conversation about its future." },
-  { name: "Design & Delivery Partners", slug: "architecture", line: "We welcome architects, landscape designers and builders whose work is quiet, material and precise." },
-  { name: "Investment Partners", slug: "investment", line: "We are forming relationships with partners who value patience, discipline and a long view of what lasting places require." },
-  { name: "Brokers", slug: "broker", line: "If you know of land suited to a thoughtfully designed residential development, we would be glad to hear about it." },
-];
+import { FOUNDERS, PARTNER_GROUPS, PARTNER_OVERVIEW, brand, useSeo } from "@/lib/site";
 
 function Hero() {
   const reduce = useReducedMotion();
@@ -191,23 +184,23 @@ export default function Home() {
       <section className="on-ivory bg-sand" aria-labelledby="partners-heading">
         <div className={`${wrap} grid gap-14 py-24 lg:grid-cols-12 lg:py-36`}>
           <Rise className="lg:col-span-4">
-            <p className="eyebrow text-gold-deep">Partnerships</p>
+            <p className="eyebrow text-gold-deep">{PARTNER_OVERVIEW.name}</p>
             <h2 id="partners-heading" className="mt-6 font-display text-[clamp(2.2rem,4.4vw,3.6rem)] font-light leading-[1.05] text-patina">
               Good places begin with good conversations.
             </h2>
           </Rise>
           <ul className="lg:col-span-7 lg:col-start-6">
-            {PARTNERS.map((p, i) => (
-              <li key={p.slug}>
+            {PARTNER_GROUPS.map((partner, i) => (
+              <li key={partner.href}>
                 <DrawLine delay={i * 0.12} />
                 <Link
-                  href={p.slug === "land" ? "/landowners/" : `/contact/?purpose=${p.slug}`}
-                  data-testid={`link-partner-${p.slug}`}
+                  href={partner.href}
+                  data-testid={`link-partner-${partner.name.toLowerCase().replaceAll(" ", "-")}`}
                   className="group grid gap-3 py-8 transition-colors duration-500 hover:bg-ivory/50 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-8 sm:px-4"
                 >
                   <span>
-                    <span className="block font-display text-[1.6rem] leading-tight text-patina sm:text-[1.9rem]">{p.name}</span>
-                    <span className="mt-2 block max-w-xl leading-relaxed text-ink/70">{p.line}</span>
+                    <span className="block font-display text-[1.6rem] leading-tight text-patina sm:text-[1.9rem]">{partner.name}</span>
+                    <span className="mt-2 block max-w-xl leading-relaxed text-ink/70">{partner.oneLiner}</span>
                   </span>
                   <span className="inline-flex items-center gap-2 text-[0.8rem] tracking-[0.06em] text-patina">
                     Introduce yourself
@@ -217,9 +210,17 @@ export default function Home() {
               </li>
             ))}
             <li aria-hidden>
-              <DrawLine delay={0.5} />
+              <DrawLine delay={0.6} />
             </li>
           </ul>
+          <Link
+            href="/partners/"
+            className="link-quiet mt-2 inline-flex items-center gap-2 pb-1 text-[0.82rem] tracking-[0.06em] text-patina lg:col-span-7 lg:col-start-6"
+            data-testid="link-home-all-partners"
+          >
+            All ecosystem partners
+            <ArrowRight className="h-4 w-4 transition-transform duration-500 hover:translate-x-1" strokeWidth={1.5} aria-hidden />
+          </Link>
         </div>
       </section>
 

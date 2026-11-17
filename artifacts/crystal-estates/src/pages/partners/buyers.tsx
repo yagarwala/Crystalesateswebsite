@@ -1,13 +1,16 @@
 import { ArrowLink, PageHead, wrap } from "@/components/site";
 import { DrawLine, Rise } from "@/components/motion";
 import { useSeo } from "@/lib/site";
+import { getPartnerGroup } from "@/lib/site-data";
+
+const partnerGroup = getPartnerGroup("/partners/buyers/");
 
 export default function PartnerBuyers() {
   useSeo("partner-buyers");
   return (
     <>
       <PageHead
-        eyebrow="Buyers"
+        eyebrow={partnerGroup.name}
         title="For future homeowners."
         intro={
           <p>
