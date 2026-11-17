@@ -71,22 +71,6 @@ export const NAV = [
 export const PURPOSES = CONTACT_PURPOSES;
 export const findPurpose = findContactPurpose;
 
-export function buildInquiry(slug: PurposeSlug) {
-  const p = findPurpose(slug) ?? PURPOSES[PURPOSES.length - 1];
-  const subject = `Crystal Estates · ${p.label}`;
-  const body = [
-    "Hello Oliver and Yuvraj,",
-    "",
-    `I am writing regarding: ${p.label}.`,
-    "",
-    ...p.prompts.map((q) => `${q}:\n`),
-    "",
-    "Kind regards,",
-    "",
-  ].join("\n");
-  return { subject, body };
-}
-
 export function mailto(subject: string, body?: string) {
   const params = [`subject=${encodeURIComponent(subject)}`];
   if (body) params.push(`body=${encodeURIComponent(body)}`);

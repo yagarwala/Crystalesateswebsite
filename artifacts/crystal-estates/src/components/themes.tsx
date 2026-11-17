@@ -8,7 +8,7 @@ const THEMES = [
     key: "place",
     label: "Place",
     title: "It begins with the character of the land.",
-    body: "Before anything is drawn, we want to understand a site: how the light moves across it, where the landscape opens and closes, what it feels like to arrive. Good homes belong to their setting and keep a quiet connection to it in every room.",
+    body: "Before anything is drawn, we study the site: how the light moves across it, where the landscape opens and closes, what it feels like to arrive. Good homes belong to their setting and keep a quiet connection to it in every room.",
     image: "live-oak-path.webp",
     alt: "A footpath winds between mature live oaks on a rolling California hillside",
   },
