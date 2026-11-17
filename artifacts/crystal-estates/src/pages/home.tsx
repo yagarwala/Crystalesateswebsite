@@ -13,7 +13,7 @@ const PARTNERS = [
   { name: "Landowners", slug: "land", line: "If you care for land with real character, we would welcome an early and unhurried conversation about its future." },
   { name: "Design & Delivery Partners", slug: "architecture", line: "Architects, landscape designers and builders whose work is quiet, material and precise are the people we hope to build alongside." },
   { name: "Investment Partners", slug: "investment", line: "We are forming relationships with partners who value patience, discipline and a long view of what lasting places require." },
-  { name: "Brokers", slug: "broker", line: "If you know of land suited to an intimate, design-led retreat, we would be glad to hear about it." },
+  { name: "Brokers", slug: "broker", line: "If you know of land suited to a thoughtfully designed residential development, we would be glad to hear about it." },
 ];
 
 function Hero() {
@@ -43,7 +43,7 @@ function Hero() {
         <div className="max-w-[54rem]">
           <motion.div {...enter(0, 6)}>
             <p className="hero-eyebrow eyebrow normal-case tracking-[0.08em] text-ivory/90" data-testid="text-hero-eyebrow">
-              Design - Led Real Estate Developers based in California
+              Design-led real estate development, based in California.
             </p>
           </motion.div>
           <h1 id="hero-heading" className="mt-7 font-display text-[clamp(2.5rem,5.4vw,5.8rem)] font-light leading-[1.02]">
@@ -55,7 +55,7 @@ function Hero() {
             </motion.em>
           </h1>
           <motion.p className="hero-purpose mt-7 max-w-md text-[1.02rem] leading-relaxed text-ivory/80 sm:text-[1.1rem]" {...enter(0.32, 10)}>
-            Thoughtfully designed residential retreats shaped by architecture, nature, and a more considered way of living.
+            Thoughtfully designed residences and communities, shaped by architecture, nature and effortless ownership.
           </motion.p>
           <motion.div className="hero-actions mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap" {...enter(0.42, 8)}>
             <ArrowLink href="/about/" variant="gold" testId="link-hero-philosophy">
@@ -142,10 +142,10 @@ export default function Home() {
           </Rise>
           <Rise delay={0.1} className="space-y-6 text-[1.05rem] leading-[1.8] text-ivory/80 lg:col-span-6 lg:col-start-7 lg:pt-3">
             <p>
-              We intend to create intimate retreats within reach of Southern California's metropolitan markets: close enough to be part of ordinary life, far enough to feel like somewhere else entirely.
+              We are beginning in Southern California and, where the right opportunity arises, the San Francisco Bay Area: places close enough to be part of ordinary life, and calm enough to feel like somewhere else entirely.
             </p>
             <p>
-              Private homes, a small number of shared amenities, and natural landscape held together by managed convenience, so that arriving feels effortless and staying feels unhurried.
+              Private homes, considered shared amenities and natural landscape, held together by managed convenience, so that arriving feels effortless and staying feels unhurried.
             </p>
             <p className="font-display text-[1.45rem] font-light italic leading-snug text-sand">
               We are shaping our first chapter and building the relationships that will bring it to life.

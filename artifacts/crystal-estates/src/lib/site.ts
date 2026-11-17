@@ -92,7 +92,7 @@ export const PURPOSES = [
     slug: "broker",
     label: "Broker Introduction",
     context:
-      "Brokers often know a place long before it is listed. We welcome introductions to land and opportunities that fit an intimate, design-led retreat.",
+      "Brokers often know a place long before it is listed. We welcome introductions to land and opportunities suited to thoughtfully designed residential development.",
     prompts: ["Your brokerage and market", "The type of opportunities you see", "How you prefer to work with developers"],
   },
   {
@@ -100,7 +100,7 @@ export const PURPOSES = [
     label: "Future Residences",
     context:
       "Our first developments are still being shaped. You are welcome to introduce yourself and be considered for future personal introductions.",
-    prompts: ["A little about you", "What draws you to a retreat in Southern California", "How you would like us to reach you"],
+    prompts: ["A little about you", "What draws you to a Crystal Estates residence", "How you would like us to reach you"],
   },
   {
     slug: "other",

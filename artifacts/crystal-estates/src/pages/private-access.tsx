@@ -34,7 +34,7 @@ export default function PrivateAccess() {
             <div className="mt-10">
               <InquiryForm
                 formType="private_access"
-                messageLabel="What draws you to a retreat in Southern California?"
+                messageLabel="What draws you to a Crystal Estates residence?"
                 messagePlaceholder="A few words are enough."
                 submitLabel="Request a private introduction"
                 testId="form-private-access"

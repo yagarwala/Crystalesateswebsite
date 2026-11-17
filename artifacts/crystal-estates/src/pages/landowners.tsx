@@ -13,7 +13,7 @@ export default function Landowners() {
         title="For landowners"
         intro={
           <p>
-            If you own land with real character within reach of Los Angeles or San Diego, we would welcome a quiet, unhurried conversation about its future.
+            If you own land with real character in Southern California or the San Francisco Bay Area, we would welcome a quiet, unhurried conversation about its future.
           </p>
         }
       />
@@ -24,10 +24,10 @@ export default function Landowners() {
             <section>
               <DrawLine />
               <h2 className="mt-6 font-display text-[clamp(1.8rem,3.5vw,2.8rem)] font-light leading-tight text-patina">
-                A partnership, not a purchase.
+                A structure that suits your land.
               </h2>
               <p className="mt-5 max-w-3xl text-[1.02rem] leading-[1.8] text-ink/75">
-                We are building Crystal Estates around joint ventures with landowners. Instead of selling your land outright, you would contribute it to a shared project and take part in its outcome. Every arrangement is specific to the site, agreed in writing, and reviewed by your own advisors.
+                There is no single way to work with us. For some owners a joint venture is right: you contribute the land to a shared project and take part in its outcome. For others an outright acquisition, or another structure we shape together, is a better fit. Every arrangement is specific to the site, agreed in writing, and reviewed by your own advisors.
               </p>
             </section>
 
@@ -37,7 +37,7 @@ export default function Landowners() {
                 The land we look for.
               </h2>
               <p className="mt-5 max-w-3xl text-[1.02rem] leading-[1.8] text-ink/75">
-                Land with natural character: mature trees, views, gentle topography, vineyards or orchards, within an easy drive of Los Angeles or San Diego.
+                Land with natural character: mature trees, views, gentle topography, vineyards or orchards, in Southern California or, where the right opportunity arises, the San Francisco Bay Area.
               </p>
             </section>
 
@@ -53,7 +53,7 @@ export default function Landowners() {
                 </li>
                 <li className="grid grid-cols-[2.5rem_1fr] gap-3">
                   <span className="font-display text-[1.3rem] text-gold-deep">2</span>
-                  <span>We look at it privately and honestly. If it is not right for an intimate retreat, we will say so.</span>
+                  <span>We look at it privately and honestly. If it is not right for what we develop, we will say so.</span>
                 </li>
                 <li className="grid grid-cols-[2.5rem_1fr] gap-3">
                   <span className="font-display text-[1.3rem] text-gold-deep">3</span>

@@ -15,7 +15,12 @@ export const FAQ_ITEMS = [
   {
     question: "What is Crystal Estates?",
     answer:
-      "Crystal Estates is a design-led residential developer founded in California in 2026 by Yuvraj Agarwala and Oliver Spina. We intend to create a small number of private weekend retreats within reach of Los Angeles and San Diego.",
+      "Crystal Estates (Crystal Estates Development LLC) is a design-led real estate development company founded in California in 2026 by Yuvraj Agarwala and Oliver Spina. It develops thoughtfully designed residences and communities that bring together architecture, nature and effortless ownership, beginning in Southern California and, where the right opportunity arises, the San Francisco Bay Area.",
+  },
+  {
+    question: "What does Crystal Estates develop?",
+    answer:
+      "Thoughtfully designed residences and communities, planned as a whole with their landscape. Some may be second homes within an easy drive of the city; others may be places to live every day. Our first developments are still being shaped.",
   },
   {
     question: "Is Crystal Estates connected to other companies with the same name?",
@@ -25,7 +30,7 @@ export const FAQ_ITEMS = [
   {
     question: "Where will Crystal Estates build?",
     answer:
-      "In Southern California, within an easy drive of Los Angeles and San Diego. We are studying a number of areas and will share specific places only when a site is secured.",
+      "We are beginning in Southern California, around Los Angeles and San Diego, and will consider the San Francisco Bay Area where the right opportunity arises. We will share specific places only when a site is secured.",
   },
   {
     question: "Are any homes available now?",
@@ -42,19 +47,19 @@ export const FAQ_ITEMS = [
   {
     question: "How does working with a landowner work?",
     answer:
-      "We are building Crystal Estates around joint ventures. Rather than selling land outright, a landowner contributes it to a shared project and takes part in its outcome. Each arrangement is specific to the site, agreed in writing, and reviewed by the landowner's own advisors.",
-    linkText: "joint ventures",
+      "There is no single structure. Depending on the land and the owner's goals, it may be a joint venture, where the land is contributed to a shared project and the owner takes part in its outcome; an outright acquisition; or another structure we agree together. Each arrangement is specific to the site, agreed in writing, and reviewed by the landowner's own advisors.",
+    linkText: "joint venture",
     linkHref: "/landowners/",
   },
   {
     question: "What kind of land are you looking for?",
     answer:
-      "Land with natural character, such as mature trees, views, gentle topography, vineyards or orchards, within reach of Los Angeles or San Diego. If a site is not right for an intimate retreat, we will say so.",
+      "Land with natural character, such as mature trees, views, gentle topography, vineyards or orchards, in Southern California or, where the right opportunity arises, the San Francisco Bay Area. If a site is not right for what we develop, we will say so.",
   },
   {
     question: "Do you work with brokers?",
     answer:
-      "Yes. If you know of land suited to a small, design-led retreat, we would be glad to hear from you.",
+      "Yes. If you know of land suited to a thoughtfully designed residential development, we would be glad to hear from you.",
   },
   {
     question: "Are the images on the website real projects?",
@@ -98,15 +103,15 @@ type SeoPage = {
 export const SEO_PAGES: Record<SeoPageKey, SeoPage> = {
   home: {
     path: "/",
-    title: "Crystal Estates · Design-Led Retreats in Southern California",
+    title: "Crystal Estates · Design-Led Real Estate Development",
     description:
-      "A design-led developer shaping a small number of private weekend retreats within reach of Los Angeles and San Diego. Exceptional Places. Effortless Living.",
+      "Design-led real estate development in California: thoughtfully designed residences and communities. Exceptional Places. Effortless Living.",
   },
   about: {
     path: "/about/",
     title: "About Crystal Estates · A More Considered Way of Living",
     description:
-      "Crystal Estates designs intimate residential retreats in Southern California around light, landscape, material and privacy, rather than status.",
+      "Crystal Estates develops residences and communities around light, landscape, material and privacy, beginning in Southern California.",
     breadcrumb: "About",
   },
   approach: {
@@ -139,16 +144,16 @@ export const SEO_PAGES: Record<SeoPageKey, SeoPage> = {
   },
   landowners: {
     path: "/landowners/",
-    title: "Land Joint Ventures in Southern California · Crystal Estates",
+    title: "Working With Landowners in California · Crystal Estates",
     description:
-      "For Southern California landowners: a joint venture with Crystal Estates to shape a small, design-led retreat on your land. Begin a private conversation.",
+      "For California landowners: a joint venture, an acquisition or another structure suited to your land. Begin a private conversation with Crystal Estates.",
     breadcrumb: "For landowners",
   },
   faq: {
     path: "/faq/",
     title: "Questions About Crystal Estates · FAQ",
     description:
-      "Plain answers about Crystal Estates: who we are, where we work, how landowner joint ventures work, and how future residences will be introduced.",
+      "Plain answers about Crystal Estates: who we are, what and where we develop, how we work with landowners, and how future residences will be shared.",
     breadcrumb: "FAQ",
   },
   privacy: {
@@ -216,7 +221,7 @@ export function structuredData(page: SeoPageKey) {
     image: SOCIAL_IMAGE,
     slogan: "Exceptional Places. Effortless Living.",
     description:
-      "Crystal Estates is a design-led residential developer founded in California in 2026. It intends to shape a small number of private weekend retreats within reach of Los Angeles and San Diego, and selectively around the San Francisco Bay Area, through joint ventures with landowners. Its first developments are still being planned.",
+      "Crystal Estates (Crystal Estates Development LLC) is a design-led real estate development company founded in California in 2026 by Yuvraj Agarwala and Oliver Spina. It develops thoughtfully designed residences and communities that bring together architecture, nature and effortless ownership, beginning in Southern California and, where the right opportunity arises, the San Francisco Bay Area. It is not affiliated with other companies named Crystal Estates, including the San Jose brokerage at crystalestates.net.",
     foundingDate: "2026",
     foundingLocation: {
       "@type": "Place",
@@ -224,15 +229,13 @@ export function structuredData(page: SeoPageKey) {
     },
     areaServed: [
       { "@type": "AdministrativeArea", name: "Southern California" },
-      { "@type": "City", name: "Los Angeles" },
-      { "@type": "City", name: "San Diego" },
       { "@type": "AdministrativeArea", name: "San Francisco Bay Area" },
     ],
     knowsAbout: [
       "design-led residential development",
       "landowner joint ventures",
-      "weekend homes",
-      "residential retreats",
+      "residential communities",
+      "design-led residences",
     ],
     email: "admin@crystalestates.us",
     contactPoint: {
