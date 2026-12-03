@@ -28,12 +28,6 @@ const rimA = rim(AX, AY);
 const rimB = rim(BX, BY);
 const rimC = rim(CX, CY);
 
-const POINTS = [
-  ["Clashes resolved early", "Conflicts between structure, plumbing and electrical are caught in the model, not on site."],
-  ["Accurate quantities", "Materials and costs are taken directly from the model."],
-  ["Clarity for owners", "A home can be walked through before it is built."],
-] as const;
-
 export function TechnologyTriangle() {
   const sectionRef = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
@@ -93,14 +87,6 @@ export function TechnologyTriangle() {
               Read about Clancy Global
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden />
             </Link>
-            <ul className="mt-5 border-t border-ivory/15">
-              {POINTS.map(([title, detail]) => (
-                <li key={title} className="border-b border-ivory/15 py-2.5">
-                  <h3 className="name text-ivory">{title}</h3>
-                  <p className="mt-1 text-[0.9375rem] leading-snug text-ivory/70">{detail}</p>
-                </li>
-              ))}
-            </ul>
         </div>
         <div>
             <svg viewBox="0 48 600 500" role="img" aria-label="Triangle of time, cost and quality with technology at the center, optimizing all three" className="tech-triangle w-full">

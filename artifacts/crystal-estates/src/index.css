@@ -471,7 +471,10 @@ body { background: #F4EFE6; color: #1C1B1A; font-feature-settings: "ss01", "kern
 .hero-cut { animation: hero-cut 1.35s cubic-bezier(.77,0,.18,1) .2s both; }
 @keyframes hero-cut { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes hero-rise { from { transform: translateY(115%); } to { transform: none; } }
-.tech-triangle { width: 100%; }
+.tech-triangle { width: 100%; height: auto; }
+@media (min-width: 1024px) {
+  .tech-triangle { width: min(100%, 30rem); margin-left: auto; }
+}
 .tech-edge, .tech-spoke { stroke-dasharray: 1; stroke-dashoffset: 0; }
 .tech-travel { stroke-dasharray: 0.14 0.86; stroke-dashoffset: 0; opacity: 0.85; }
 .tech-grid { transform-box: fill-box; }
