@@ -51,10 +51,10 @@ export function ThemeSelector() {
     <div className="grid min-w-0 grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-7">
       <div className="min-w-0 lg:col-span-5 lg:pr-6">
         <p className="eyebrow text-gold-deep">Three considerations</p>
-        <h2 id="themes-heading" className="mt-6 text-balance font-display text-[clamp(2rem,4vw,3.2rem)] font-light leading-[1.08] text-patina">
+        <h2 id="themes-heading" className="section-title mt-3 text-balance text-patina">
           What we consider in every place we create.
         </h2>
-        <div className="relative mt-12">
+        <div className="relative mt-6">
           {/* the connecting spine between the three considerations */}
           <div aria-hidden data-testid="chapter-spine" className="absolute bottom-[16.6667%] left-[11.5px] top-[16.6667%]">
             <DrawLine direction="v" tone="dark" />
@@ -127,19 +127,18 @@ export function ThemeSelector() {
               </AnimatePresence>
             </div>
           </figure>
-          <div className="mt-10 grid min-h-[22rem] sm:min-h-[19rem] md:ml-[28%]">
-              <motion.div
-                key={t.key}
-                className="col-start-1 row-start-1"
-                initial={reduce ? false : { opacity: 0.85, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: reduce ? 0 : 0.55, ease: EASE }}
-              >
-                <h3 className="font-display text-[1.75rem] leading-snug text-patina" data-testid="text-theme-title">
-                  {t.title}
-                </h3>
-                <p className="mt-4 text-pretty leading-relaxed text-ink/75">{t.body}</p>
-              </motion.div>
+          <div className="mt-6 grid md:ml-[28%]">
+            {THEMES.map((theme) => {
+              const on = theme.key === t.key;
+              return (
+                <div key={theme.key} className={`col-start-1 row-start-1 ${on ? "" : "invisible"}`} aria-hidden={!on}>
+                  <h3 className="font-display text-[1.55rem] leading-snug text-patina" data-testid={on ? "text-theme-title" : undefined}>
+                    {theme.title}
+                  </h3>
+                  <p className="mt-3 text-pretty leading-relaxed text-ink/75">{theme.body}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

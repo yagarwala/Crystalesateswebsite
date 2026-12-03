@@ -17,7 +17,7 @@ export function WallSign({ className = "" }: { className?: string }) {
       <motion.div
         ref={ref}
         className="relative aspect-[2/1] overflow-hidden bg-sand"
-        initial={reduce ? false : { clipPath: "inset(1% 2% 1% 2%)", y: 10 }}
+        initial={reduce ? false : { clipPath: "inset(12% 0% 0% 0%)", y: 16 }}
         whileInView={{ clipPath: "inset(0% 0% 0% 0%)", y: 0 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: reduce ? 0 : 1.2, ease: EASE }}

@@ -12,7 +12,7 @@ export function Rise({
   delay = 0,
   className,
   as = "div",
-  y = 14,
+  y = 22,
 }: {
   children: ReactNode;
   delay?: number;
@@ -29,10 +29,10 @@ export function Rise({
   return (
     <M
       className={className}
-      initial={{ opacity: 0.85, y }}
+      initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.9, delay, ease: EASE }}
+      transition={{ duration: 0.85, delay, ease: EASE }}
     >
       {children}
     </M>
@@ -118,7 +118,7 @@ export function Frame({
       ref={ref}
       className={`relative overflow-hidden bg-patina ${aspect} ${className}`}
       style={style}
-      initial={reduce ? false : { clipPath: "inset(2% 2% 2% 2%)" }}
+      initial={reduce ? false : { clipPath: "inset(14% 0% 0% 0%)" }}
       whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: reduce ? 0 : 1.1, ease: EASE }}

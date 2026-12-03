@@ -1,8 +1,9 @@
+import { useRef } from "react";
 import { Link } from "wouter";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { ArrowLink, StudyFigure, wrap } from "@/components/site";
-import { DrawLine, EASE, Rise } from "@/components/motion";
+import { DrawLine, Rise } from "@/components/motion";
 import { ThemeSelector } from "@/components/themes";
 import { WallSign } from "@/components/wall-sign";
 import { ElevationDrawing } from "@/components/drawing";
@@ -13,51 +14,57 @@ import { FOOTNOTE_SHORT } from "@/lib/experience-data";
 import { FOUNDERS, PARTNER_GROUPS, PARTNER_OVERVIEW, brand, useSeo } from "@/lib/site";
 
 function Hero() {
+  const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
-  const enter = (delay: number, y = 14) =>
-    reduce
-      ? {}
-      : {
-          initial: { opacity: 0.85, y },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.85, delay, ease: EASE },
-        };
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "16%"]);
   return (
-    <section className="home-hero relative isolate overflow-hidden bg-patina text-ivory" aria-labelledby="hero-heading">
-      <img
-        src={brand("california-fullbleed-hero.webp")}
-        alt="A shaded oak garden beside a contemporary limestone residence and reflecting pool"
-        width={1672}
-        height={941}
-        fetchPriority="high"
-        decoding="async"
-        className="hero-image absolute inset-0 h-full w-full object-cover"
-        data-testid="img-home-hero"
-      />
+    <section ref={ref} className="home-hero relative isolate overflow-hidden bg-patina text-ivory" aria-labelledby="hero-heading">
+      <div className="hero-ken absolute inset-0" aria-hidden={false}>
+        <motion.img
+          src={brand("california-fullbleed-hero.webp")}
+          alt="A shaded oak garden beside a contemporary limestone residence and reflecting pool"
+          width={1672}
+          height={941}
+          fetchPriority="high"
+          decoding="async"
+          className="hero-image absolute inset-x-0 top-[-8%] h-[118%] w-full object-cover"
+          style={reduce ? undefined : { y }}
+          data-testid="img-home-hero"
+        />
+      </div>
       <div className="hero-shade pointer-events-none absolute inset-0" aria-hidden />
       <div className={`${wrap} hero-layout relative z-10 flex w-full items-center pt-24 pb-10 sm:pt-28 lg:pt-32 lg:pb-12`}>
         <div className="max-w-[54rem]">
-          <motion.div {...enter(0, 6)}>
-            <p className="hero-eyebrow eyebrow normal-case tracking-[0.08em] text-ivory/90" data-testid="text-hero-eyebrow">
+          <p className="hero-mask">
+            <span className="hero-mask-line hero-eyebrow eyebrow normal-case tracking-[0.08em] text-ivory/90" style={{ animationDelay: "0.08s" }} data-testid="text-hero-eyebrow">
               Design-led real estate development, based in California.
-            </p>
-          </motion.div>
+            </span>
+          </p>
           <h1 id="hero-heading" className="mt-7 font-display text-[clamp(2.5rem,5.4vw,5.8rem)] font-light leading-[1.02]">
-            <motion.span className="block" {...enter(0.08)}>
-              Exceptional Places.
-            </motion.span>
-            <motion.em className="block font-light text-sand" {...enter(0.2)}>
-              Effortless Living.
-            </motion.em>
+            <span className="hero-mask block">
+              <span className="hero-mask-line block" style={{ animationDelay: "0.2s" }}>
+                Exceptional Places.
+              </span>
+            </span>
+            <em className="hero-mask block font-light text-sand">
+              <span className="hero-mask-line block" style={{ animationDelay: "0.36s" }}>
+                Effortless Living.
+              </span>
+            </em>
           </h1>
-          <motion.p className="hero-purpose mt-7 max-w-md text-[1.02rem] leading-relaxed text-ivory/80 sm:text-[1.1rem]" {...enter(0.32, 10)}>
-            Thoughtfully designed homes and residential communities, shaped by architecture, nature and effortless ownership.
-          </motion.p>
-          <motion.div className="hero-actions mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap" {...enter(0.42, 8)}>
-            <ArrowLink href="/about/" variant="gold" testId="link-hero-philosophy">
-              Discover Our Philosophy
-            </ArrowLink>
-          </motion.div>
+          <p className="hero-mask mt-7 max-w-md">
+            <span className="hero-mask-line hero-purpose block text-[1.02rem] leading-relaxed text-ivory/80 sm:text-[1.1rem]" style={{ animationDelay: "0.5s" }}>
+              Thoughtfully designed homes and residential communities, shaped by architecture, nature and effortless ownership.
+            </span>
+          </p>
+          <div className="hero-mask mt-9">
+            <span className="hero-mask-line inline-flex" style={{ animationDelay: "0.64s" }}>
+              <ArrowLink href="/about/" variant="gold" testId="link-hero-philosophy">
+                Discover Our Philosophy
+              </ArrowLink>
+            </span>
+          </div>
         </div>
       </div>
     </section>
@@ -72,9 +79,9 @@ export default function Home() {
 
       {/* INTRO */}
       <section className="on-ivory bg-ivory">
-        <div className={`${wrap} grid gap-8 py-10 lg:grid-cols-12 lg:py-10`}>
+        <div className={`${wrap} grid gap-8 py-8 lg:grid-cols-12 lg:py-10`}>
           <Rise className="lg:col-span-7">
-            <h2 className="text-balance font-display text-[clamp(2.2rem,5vw,4.4rem)] font-light leading-[1.05] text-patina">
+            <h2 className="section-title text-balance text-patina">
               The spaces we inhabit shape the lives we live.
             </h2>
           </Rise>
@@ -95,7 +102,7 @@ export default function Home() {
       </section>
 
       <section className="on-ivory overflow-hidden bg-ivory" aria-labelledby="experience-heading">
-        <div className={`${wrap} border-t border-patina/10 pt-10 lg:pt-10`}>
+        <div className={`${wrap} border-t border-patina/10 pt-8 lg:pt-10`}>
           <p className="eyebrow text-gold-deep">Affiliated Experience</p>
           <h2 id="experience-heading" className="mt-3 font-display text-[clamp(1.7rem,2.35vw,2.35rem)] font-light leading-[1.1] text-patina lg:whitespace-nowrap">
             Experience behind every place we create.
@@ -107,7 +114,7 @@ export default function Home() {
         <div className="mt-5 lg:mt-6">
           <ExperienceCarousel />
         </div>
-        <div className={`${wrap} pb-14 pt-8 lg:pb-11`}>
+        <div className={`${wrap} pb-8 pt-6 lg:pb-10`}>
           <Link href="/experience/" className="link-quiet inline-flex items-center gap-2 pb-1 text-[0.95rem] text-patina">
             View affiliated experience <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden />
           </Link>
@@ -117,11 +124,11 @@ export default function Home() {
 
       {/* BRAND MOMENT */}
       <section className="on-ivory bg-sand" aria-labelledby="mark-heading">
-        <div className={`${wrap} grid gap-7 py-10 lg:grid-cols-12 lg:items-end lg:gap-8 lg:py-8`}>
+        <div className={`${wrap} grid gap-6 py-8 lg:grid-cols-12 lg:items-end lg:gap-8 lg:py-10`}>
           <WallSign className="lg:col-span-8" />
-          <div className="lg:col-span-4 lg:pb-10">
+          <div className="lg:col-span-4">
             <Rise>
-              <h2 id="mark-heading" className="font-display text-[clamp(1.9rem,3vw,2.6rem)] font-light leading-[1.1] text-patina">
+              <h2 id="mark-heading" className="section-title text-patina">
                 A mark cut like stone.
               </h2>
               <p className="mt-4 text-[1rem] leading-[1.8] text-ink/75">
@@ -133,20 +140,20 @@ export default function Home() {
       </section>
 
       <section className="on-ivory bg-ivory" aria-labelledby="themes-heading">
-        <div className={`${wrap} py-10 lg:py-8`}>
+        <div className={`${wrap} py-8 lg:py-10`}>
           <ThemeSelector />
         </div>
       </section>
 
       {/* VISION */}
       <section className="bg-patina text-ivory" aria-labelledby="vision-heading">
-        <div className={`${wrap} pt-24 lg:pt-14`}>
+        <div className={`${wrap} pt-8 lg:pt-10`}>
           <ElevationDrawing className="w-full max-w-5xl" />
         </div>
-        <div className={`${wrap} grid gap-8 pb-8 pt-11 lg:grid-cols-12 lg:pb-10 lg:pt-14`}>
+        <div className={`${wrap} grid gap-8 pb-8 pt-6 lg:grid-cols-12 lg:pb-10 lg:pt-8`}>
           <Rise className="lg:col-span-5">
             <p className="eyebrow text-gold">What we develop</p>
-            <h2 id="vision-heading" className="mt-4 font-display text-[clamp(2.6rem,6vw,5rem)] font-light leading-none">
+            <h2 id="vision-heading" className="section-title mt-3">
               From a single home to a community.
             </h2>
           </Rise>
@@ -182,11 +189,11 @@ export default function Home() {
 
       {/* FOUNDERS */}
       <section className="on-ivory bg-ivory" aria-labelledby="founders-heading">
-        <div className={`${wrap} py-10 lg:py-8`}>
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className={`${wrap} py-8 lg:py-10`}>
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <Rise>
               <p className="eyebrow text-gold-deep">Founders</p>
-              <h2 id="founders-heading" className="mt-4 font-display text-[clamp(2.2rem,4.6vw,3.8rem)] font-light leading-[1.05] text-patina">
+              <h2 id="founders-heading" className="section-title mt-3 text-patina">
                 The founders.
               </h2>
             </Rise>
@@ -214,36 +221,30 @@ export default function Home() {
 
       {/* PARTNERS */}
       <section className="on-ivory bg-sand" aria-labelledby="partners-heading">
-        <div className={`${wrap} grid gap-8 py-10 lg:grid-cols-12 lg:py-8`}>
+        <div className={`${wrap} grid gap-6 py-8 lg:grid-cols-12 lg:py-10`}>
           <Rise className="lg:col-span-4">
             <p className="eyebrow text-gold-deep">{PARTNER_OVERVIEW.name}</p>
-            <h2 id="partners-heading" className="mt-4 font-display text-[clamp(2.2rem,4.4vw,3.6rem)] font-light leading-[1.05] text-patina">
+            <h2 id="partners-heading" className="section-title mt-3 text-patina">
               Good places begin with good conversations.
             </h2>
           </Rise>
-          <ul className="lg:col-span-7 lg:col-start-6">
-            {PARTNER_GROUPS.map((partner, i) => (
-              <li key={partner.href}>
-                <DrawLine delay={i * 0.12} />
-                <Link
-                  href={partner.ctaHref}
-                  data-testid={`link-partner-${partner.name.toLowerCase().replaceAll(" ", "-")}`}
-                  className="group grid gap-3 py-6 transition-colors duration-500 hover:bg-ivory/50 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-6 sm:px-4"
-                >
-                  <span>
-                    <span className="block font-display text-[1.6rem] leading-tight text-patina sm:text-[1.9rem]">{partner.name}</span>
-                    <span className="mt-2 block max-w-xl leading-relaxed text-ink/70">{partner.oneLiner}</span>
-                  </span>
-                  <span className="inline-flex items-center gap-2 text-[0.8rem] tracking-[0.06em] text-patina">
+          <ul className="border-b border-patina/15 lg:col-span-8 lg:col-start-5">
+            {PARTNER_GROUPS.map((partner) => (
+              <li key={partner.name} className="border-t border-patina/15">
+                <div className="grid gap-1 py-3 sm:grid-cols-[9.5rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-x-5 sm:py-3">
+                  <h3 className="font-display text-[1.2rem] leading-tight text-patina">{partner.name}</h3>
+                  <p className="text-[0.92rem] leading-snug text-ink/70">{partner.oneLiner}</p>
+                  <Link
+                    href={partner.ctaHref}
+                    data-testid={`link-partner-${partner.name.toLowerCase().replaceAll(" ", "-")}`}
+                    className="link-quiet group inline-flex items-center gap-2 self-start pb-0.5 text-[0.78rem] text-patina sm:self-auto"
+                  >
                     {partner.ctaLabel}
-                    <ArrowRight className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1" strokeWidth={1.5} aria-hidden />
-                  </span>
-                </Link>
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-500 group-hover:translate-x-1" strokeWidth={1.5} aria-hidden />
+                  </Link>
+                </div>
               </li>
             ))}
-            <li aria-hidden>
-              <DrawLine delay={0.6} />
-            </li>
           </ul>
           <Link
             href="/partners/"
@@ -258,7 +259,7 @@ export default function Home() {
 
       {/* PRIVATE ACCESS */}
       <section className="on-ivory bg-ivory">
-        <div className={`${wrap} grid items-center gap-8 py-10 lg:grid-cols-12 lg:py-8`}>
+        <div className={`${wrap} grid items-center gap-8 py-8 lg:grid-cols-12 lg:py-10`}>
           <StudyFigure
             src={brand("cedar-garden-gate.webp")}
             alt="A cedar garden gate opens through a limestone wall beneath mature trees"
@@ -268,7 +269,7 @@ export default function Home() {
           />
           <Rise className="lg:col-span-6 lg:col-start-7">
             <p className="eyebrow text-gold-deep">Private Access</p>
-            <h2 className="mt-4 font-display text-[clamp(2.2rem,4.6vw,3.8rem)] font-light leading-[1.05] text-patina">
+            <h2 className="section-title mt-3 text-patina">
               Privately introduced. Thoughtfully released.
             </h2>
             <p className="mt-5 max-w-lg text-[1.05rem] leading-[1.8] text-ink/75">
