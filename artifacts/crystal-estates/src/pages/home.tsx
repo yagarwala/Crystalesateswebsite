@@ -143,7 +143,7 @@ export default function Home() {
         <div className={`${wrap} pt-24 lg:pt-32`}>
           <ElevationDrawing className="w-full max-w-5xl" />
         </div>
-        <div className={`${wrap} grid gap-12 py-20 lg:grid-cols-12 lg:py-28`}>
+        <div className={`${wrap} grid gap-12 pb-8 pt-16 lg:grid-cols-12 lg:pb-10 lg:pt-20`}>
           <Rise className="lg:col-span-5">
             <p className="eyebrow text-gold">What we develop</p>
             <h2 id="vision-heading" className="mt-6 font-display text-[clamp(2.6rem,6vw,5rem)] font-light leading-none">

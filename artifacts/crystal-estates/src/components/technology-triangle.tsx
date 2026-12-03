@@ -13,6 +13,19 @@ const CX = AX + SIDE / 2;
 const CY = BY;
 const GX = (AX + BX + CX) / 3;
 const GY = (AY + BY + CY) / 3;
+const DISC = 96;
+
+function rim(vx: number, vy: number) {
+  const dx = GX - vx;
+  const dy = GY - vy;
+  const len = Math.hypot(dx, dy) || 1;
+  const reach = Math.max(0, len - DISC - 4);
+  return { x: vx + (dx / len) * reach, y: vy + (dy / len) * reach };
+}
+
+const rimA = rim(AX, AY);
+const rimB = rim(BX, BY);
+const rimC = rim(CX, CY);
 
 function ease(t: number) {
   const x = Math.min(1, Math.max(0, t));
@@ -99,7 +112,7 @@ export function TechnologyTriangle() {
 
   return (
     <section ref={sectionRef} className="technology-section text-ivory" aria-labelledby="technology-heading">
-      <div className={`${wrap} grid items-center gap-10 py-16 lg:grid-cols-12 lg:gap-8 lg:py-20`}>
+      <div className={`${wrap} grid items-center gap-10 pb-16 pt-4 lg:grid-cols-12 lg:gap-8 lg:pb-20 lg:pt-6`}>
         <div className="lg:col-span-5">
           <p className="text-[0.72rem] uppercase tracking-[0.16em] text-gold">Technology</p>
           <h2 id="technology-heading" className="mt-4 font-display text-[clamp(2.3rem,4.4vw,3.8rem)] font-light leading-[1.05] text-ivory">
@@ -130,7 +143,7 @@ export function TechnologyTriangle() {
           </Link>
         </div>
         <div className="lg:col-span-7">
-          <svg viewBox="0 0 600 540" role="img" aria-label="Triangle of time, cost and quality with technology at the center, optimizing all three" className="mx-auto w-full max-w-[640px]">
+          <svg viewBox="0 0 600 560" role="img" aria-label="Triangle of time, cost and quality with technology at the center, optimizing all three" className="mx-auto w-full max-w-[640px]">
             <g aria-hidden="true" transform={`translate(${drift} ${parallax})`}>
               <g stroke="#c8b598" strokeWidth="0.6" opacity="0.08" fill="none">
                 {Array.from({ length: 9 }, (_, i) => (
@@ -140,46 +153,33 @@ export function TechnologyTriangle() {
                   <path key={`d-${i}`} d={`M${80 + i * 62} 40 L${20 + i * 48} 500`} />
                 ))}
               </g>
-              <g transform="translate(430 150)" fill="none" stroke="#c8b598" strokeWidth="0.8" opacity="0.16">
-                <path d="M40 120 L70 40 L130 55 L150 130 L90 160 Z" />
-                <path d="M70 40 L78 8 L138 22 L130 55" />
-                <path d="M78 8 L90 160 M138 22 L150 130 M70 40 L90 160" />
-                <path d="M55 80 L110 92 M62 110 L125 122" />
-              </g>
             </g>
             <g fill="none" stroke="url(#tech-gold)" strokeLinecap="round" aria-hidden="true">
               <path d={`M${AX} ${AY} L${BX} ${BY}`} strokeWidth="1.5" pathLength="1" strokeDasharray="1" strokeDashoffset={edge(progress, 0, 0.15)} />
               <path d={`M${BX} ${BY} L${CX} ${CY}`} strokeWidth="1.5" pathLength="1" strokeDasharray="1" strokeDashoffset={edge(progress, 0.15, 0.3)} />
               <path d={`M${CX} ${CY} L${AX} ${AY}`} strokeWidth="1.5" pathLength="1" strokeDasharray="1" strokeDashoffset={edge(progress, 0.3, 0.45)} />
-              <path d={`M${AX} ${AY} L${GX} ${GY}`} strokeWidth="1" pathLength="1" strokeDasharray="1" strokeDashoffset={edge(progress, 0.45, 0.75)} />
-              <path d={`M${BX} ${BY} L${GX} ${GY}`} strokeWidth="1" pathLength="1" strokeDasharray="1" strokeDashoffset={edge(progress, 0.45, 0.75)} />
-              <path d={`M${CX} ${CY} L${GX} ${GY}`} strokeWidth="1" pathLength="1" strokeDasharray="1" strokeDashoffset={edge(progress, 0.45, 0.75)} />
+              <path d={`M${AX} ${AY} L${rimA.x} ${rimA.y}`} strokeWidth="1" pathLength="1" strokeDasharray="1" strokeDashoffset={edge(progress, 0.45, 0.75)} />
+              <path d={`M${BX} ${BY} L${rimB.x} ${rimB.y}`} strokeWidth="1" pathLength="1" strokeDasharray="1" strokeDashoffset={edge(progress, 0.45, 0.75)} />
+              <path d={`M${CX} ${CY} L${rimC.x} ${rimC.y}`} strokeWidth="1" pathLength="1" strokeDasharray="1" strokeDashoffset={edge(progress, 0.45, 0.75)} />
             </g>
-            <circle cx={GX} cy={GY} r="3" fill="#c8b598" opacity={segment(progress, 0.68, 0.78)} aria-hidden="true" />
-            <circle className={resolved ? "technology-glow" : undefined} cx={GX} cy={GY} r="90" fill="#b9a486" opacity={resolved ? undefined : glow} aria-hidden="true" />
-            <g aria-hidden="true">
-              <text x={AX} y="48" textAnchor="middle" fill="#f4efe6" fontFamily="Instrument Sans, sans-serif" fontSize="12" letterSpacing="1.9" opacity={time} transform={`translate(0 ${8 * (1 - time)})`}>
-                TIME
-              </text>
-              <text x={BX} y={BY + 28} textAnchor="middle" fill="#f4efe6" fontFamily="Instrument Sans, sans-serif" fontSize="12" letterSpacing="1.9" opacity={cost}>
-                COST
-              </text>
-              <text x={CX} y={CY + 28} textAnchor="middle" fill="#f4efe6" fontFamily="Instrument Sans, sans-serif" fontSize="12" letterSpacing="1.9" opacity={quality}>
-                QUALITY
-              </text>
-              <text
-                x={GX}
-                y={GY + 8}
-                textAnchor="middle"
-                fill="#f4efe6"
-                fontFamily="Newsreader, serif"
-                fontSize="28"
-                opacity={tech}
-                style={{ letterSpacing: `${0.2 * (1 - tech)}em`, filter: `blur(${6 * (1 - tech)}px)` }}
-              >
+            <g aria-hidden="true" opacity={tech}>
+              <circle cx={GX} cy={GY} r={DISC} fill="#143029" />
+              <circle className={resolved ? "technology-glow" : undefined} cx={GX} cy={GY} r={DISC - 8} fill="#c8b598" opacity={resolved ? undefined : Math.min(0.22, glow)} />
+              <text x={GX} y={GY + 8} textAnchor="middle" fill="#f4efe6" fontFamily="Newsreader, serif" fontSize="26" style={{ letterSpacing: `${0.2 * (1 - tech)}em`, filter: `blur(${6 * (1 - tech)}px)` }}>
                 Technology
               </text>
-              <text x={GX} y={GY + 32} textAnchor="middle" fill="#f4efe6" fontFamily="Newsreader, serif" fontSize="14" fontStyle="italic" opacity={italic}>
+            </g>
+            <g aria-hidden="true">
+              <text x={AX} y={AY - 28} textAnchor="middle" fill="#f4efe6" fontFamily="Instrument Sans, sans-serif" fontSize="12" letterSpacing="1.9" opacity={time} transform={`translate(0 ${8 * (1 - time)})`}>
+                TIME
+              </text>
+              <text x={BX - 8} y={BY + 36} textAnchor="middle" fill="#f4efe6" fontFamily="Instrument Sans, sans-serif" fontSize="12" letterSpacing="1.9" opacity={cost}>
+                COST
+              </text>
+              <text x={CX + 8} y={CY + 36} textAnchor="middle" fill="#f4efe6" fontFamily="Instrument Sans, sans-serif" fontSize="12" letterSpacing="1.9" opacity={quality}>
+                QUALITY
+              </text>
+              <text x={GX} y={BY + 72} textAnchor="middle" fill="#f4efe6" fontFamily="Newsreader, serif" fontSize="15" fontStyle="italic" opacity={italic}>
                 We see technology as an optimizer for all three.
               </text>
             </g>

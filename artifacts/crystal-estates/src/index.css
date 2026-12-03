@@ -548,8 +548,8 @@ html { scroll-padding-top: 6.75rem; }
 }
 .experience-arrows { display: none; }
 .technology-section { background: linear-gradient(165deg, #10291f 0%, #16352f 72%, #10291f 100%); }
-.technology-glow { opacity: .3; animation: tech-breathe 4s ease-in-out infinite; }
-@keyframes tech-breathe { 0%, 100% { opacity: .25; } 50% { opacity: .35; } }
+.technology-glow { opacity: .16; animation: tech-breathe 4s ease-in-out infinite; }
+@keyframes tech-breathe { 0%, 100% { opacity: .1; } 50% { opacity: .22; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
@@ -559,5 +559,5 @@ html { scroll-padding-top: 6.75rem; }
   .experience-slide { scroll-snap-align: start; }
   .experience-arrows { display: flex; }
   .experience-pause { display: none; }
-  .technology-glow { animation: none !important; opacity: .3 !important; }
+  .technology-glow { animation: none !important; opacity: .16 !important; }
 }
