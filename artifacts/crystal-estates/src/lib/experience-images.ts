@@ -30,7 +30,7 @@ export const EXPERIENCE_IMAGES = {
     "avif": "/images/experience/crystal-manor-card.avif",
     "width": 1200,
     "height": 900,
-    "bytes": 89636
+    "bytes": 80334
   },
   "crystal-manor-brochure-1": {
     "src": "/images/experience/crystal-manor-brochure-1.webp",

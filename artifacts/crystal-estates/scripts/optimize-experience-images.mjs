@@ -45,6 +45,35 @@ async function encodePair(buffer, destBase, { maxBytes }) {
   return { width: meta.width, height: meta.height, webpBytes: webp.length, avifBytes: avif.length, quality };
 }
 
+async function manorTowerCard() {
+  const file = path.join(source, "crystal-manor-sunset.jpg");
+  const { data, info } = await sharp(file).rotate().raw().toBuffer({ resolveWithObject: true });
+  const { width, height, channels } = info;
+  const buf = Buffer.from(data);
+  const at = (x, y) => (y * width + x) * channels;
+  const x0 = 1132;
+  const x1 = 2050;
+  const y0 = 520;
+  const y1 = 790;
+  const leftX = 1104;
+  const rightX = 2140;
+  for (let y = y0; y <= y1; y++) {
+    const li = at(leftX, y);
+    const ri = at(rightX, y);
+    for (let x = x0; x <= x1; x++) {
+      const t = (x - x0) / (x1 - x0);
+      const i = at(x, y);
+      buf[i] = Math.round(buf[li] + (buf[ri] - buf[li]) * t);
+      buf[i + 1] = Math.round(buf[li + 1] + (buf[ri + 1] - buf[li + 1]) * t);
+      buf[i + 2] = Math.round(buf[li + 2] + (buf[ri + 2] - buf[li + 2]) * t);
+    }
+  }
+  return sharp(buf, { raw: { width, height, channels } })
+    .resize({ width: 1200, height: 900, fit: "cover", position: "left", withoutEnlargement: true })
+    .jpeg({ quality: 95 })
+    .toBuffer();
+}
+
 async function pipelineBuffer(file, { extract, resize, modulate, flatten } = {}) {
   let img = sharp(file, { failOn: "none" }).rotate();
   if (extract) img = img.extract(extract);
@@ -108,18 +137,26 @@ async function addImage(key, file, opts) {
 async function main() {
   await ensure();
 
-  const sunset = await sharp(path.join(source, "crystal-manor-sunset.jpg")).metadata();
   await addImage("crystal-manor-hero", "crystal-manor-sunset.jpg", {
     resize: { width: 1600, height: 900, fit: "cover", position: "left" },
     maxBytes: 300 * 1024,
     srcSet: true,
     hardCap: 300 * 1024,
   });
-  await addImage("crystal-manor-card", "crystal-manor-sunset.jpg", {
-    resize: { ...cardBox(sunset.width, sunset.height), position: "left" },
-    maxBytes: 150 * 1024,
-    hardCap: 150 * 1024,
-  });
+  {
+    const buffer = await manorTowerCard();
+    const encoded = await encodePair(buffer, path.join(outDir, "crystal-manor-card"), { maxBytes: 150 * 1024 });
+    manifest["crystal-manor-card"] = {
+      src: "/images/experience/crystal-manor-card.webp",
+      avif: "/images/experience/crystal-manor-card.avif",
+      width: encoded.width,
+      height: encoded.height,
+      bytes: encoded.webpBytes,
+    };
+    console.log(
+      `crystal-manor-card ${encoded.width}x${encoded.height} webp ${kb(encoded.webpBytes)}KB avif ${kb(encoded.avifBytes)}KB q${encoded.quality} tower only`,
+    );
+  }
 
   await addImage("crystal-manor-brochure-1", "crystal-manor-night-spread.jpg", {
     resize: { width: 1200, fit: "inside" },

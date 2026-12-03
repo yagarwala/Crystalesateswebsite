@@ -96,18 +96,12 @@ export function ExperienceDetail({ project }: { project: ProjectDetail }) {
             )}
             <p className="mt-4 max-w-2xl text-[1rem] leading-[1.7] text-ink/80">{project.overview}</p>
             <dl className="mt-5 border-t border-patina/15">
-              {project.facts.map((fact) =>
-                "line" in fact ? (
-                  <div key={fact.line} className="border-b border-patina/15 py-2.5">
-                    <dd className="text-[0.92rem] leading-snug text-ink">{fact.line}</dd>
-                  </div>
-                ) : (
-                  <div key={fact.label} className="grid grid-cols-1 gap-1 border-b border-patina/15 py-2.5 sm:grid-cols-[9.5rem_1fr] sm:gap-4">
-                    <dt className="text-[0.72rem] uppercase tracking-[0.12em] text-ink/50">{fact.label}</dt>
-                    <dd className="text-[0.92rem] leading-snug text-ink">{fact.value}</dd>
-                  </div>
-                ),
-              )}
+              {project.facts.map((fact) => (
+                <div key={fact.label} className="grid grid-cols-1 gap-1 border-b border-patina/15 py-2.5 sm:grid-cols-[9.5rem_1fr] sm:gap-4">
+                  <dt className="text-[0.72rem] uppercase tracking-[0.12em] text-ink/50">{fact.label}</dt>
+                  <dd className="text-[0.92rem] leading-snug text-ink">{fact.value}</dd>
+                </div>
+              ))}
             </dl>
             <div className="mt-4">
               <Mark project={project} />

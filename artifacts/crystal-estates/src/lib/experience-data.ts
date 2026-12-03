@@ -151,7 +151,7 @@ export const EXPERIENCE_CARDS: ExperienceCard[] = [
   },
 ];
 
-export type Fact = { label: string; value: string } | { line: string };
+export type Fact = { label: string; value: string };
 export type NamedLink = { label: string; href: string; external?: boolean };
 export type CaptionImage = { image: ExperienceImage; alt: string };
 
@@ -207,7 +207,6 @@ export const PROJECTS: Record<string, ProjectDetail> = {
       { label: "Four-bedroom sizes", value: "About 2,300 to 2,800 sq ft" },
       { label: "Site", value: "1.4 acres" },
       { label: "Status", value: "Sold out" },
-      { line: "Est. project revenue $75M" },
       { label: "Estimated project revenue", value: "$75 million" },
       { label: "Registration", value: "RERAA KM 77 OF 2022-2023" },
     ],
@@ -269,7 +268,6 @@ export const PROJECTS: Record<string, ProjectDetail> = {
       { label: "Format", value: "Plotted residential community" },
       { label: "Launch", value: "April 2026" },
       { label: "Completion", value: "2031" },
-      { line: "Est. annualized revenue $110M" },
       { label: "Estimated annualized project revenue", value: "$110 million" },
       { label: "Registration", value: "PRM/KA/RERA/1250/303/PR/310326/008559" },
     ],
@@ -338,7 +336,7 @@ export const PROJECTS: Record<string, ProjectDetail> = {
       { label: "Developer", value: "Divine Steels Limited (Navdurga Group)" },
       { label: "Location", value: "Haile Selassie Road, Masaki, Dar es Salaam, Tanzania" },
       { label: "Residences", value: "136" },
-      { line: "Est. project revenue — $52 million" },
+      { label: "Est. project revenue", value: "$52 million" },
       { label: "Configurations", value: "Two- and three-bedroom residences, duplexes and penthouses" },
       { label: "Family connection", value: "Investment by Yuvraj's family" },
     ],
