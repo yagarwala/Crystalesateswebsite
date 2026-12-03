@@ -21,6 +21,8 @@ export type FaqItem = {
   answer: string;
   linkText?: string;
   linkHref?: string;
+  trailingLinkText?: string;
+  trailingLinkHref?: string;
 };
 
 export const FAQ_ITEMS = [
@@ -83,6 +85,8 @@ export const FAQ_ITEMS = [
     question: "What is the Affiliated Experience section?",
     answer:
       "It shows projects and companies our founders have worked with before Crystal Estates, including family residential developments in India and Tanzania, land transactions in the United States, construction technology and proptech. Each belongs to the company named on it; none is a development of Crystal Estates Development LLC, which develops in California.",
+    trailingLinkText: "Affiliated Experience",
+    trailingLinkHref: "/experience/",
   },
   {
     question: "How do I contact Crystal Estates?",
@@ -107,6 +111,13 @@ export type SeoPageKey =
   | "landowners"
   | "faq"
   | "privacy"
+  | "experience"
+  | "experience-crystal-manor"
+  | "experience-summers"
+  | "experience-divine"
+  | "experience-clancy"
+  | "experience-alt-drx"
+  | "experience-land"
   | "not-found";
 
 type SeoPage = {
@@ -116,6 +127,10 @@ type SeoPage = {
   breadcrumb?: string;
   breadcrumbParent?: { name: string; path: string };
   robots?: "index, follow" | "noindex, follow";
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
 };
 
 export const SEO_PAGES: Record<SeoPageKey, SeoPage> = {
@@ -148,7 +163,7 @@ export const SEO_PAGES: Record<SeoPageKey, SeoPage> = {
   },
   partners: {
     path: "/partners/",
-    title: "Ecosystem Partners · Crystal Estates",
+    title: "Partners · Crystal Estates",
     description:
       "Crystal Estates builds productive, transparent relationships with buyers, brokers, landowners, development partners and investors.",
     breadcrumb: PARTNER_OVERVIEW.name,
@@ -206,6 +221,89 @@ export const SEO_PAGES: Record<SeoPageKey, SeoPage> = {
       "Plain answers about Crystal Estates: who we are, what and where we develop, how we work with property owners, and how residences are shared.",
     breadcrumb: "FAQ",
   },
+  experience: {
+    path: "/experience/",
+    title: "Affiliated Experience · Crystal Estates",
+    description:
+      "Residential development, land transactions, construction technology and proptech experience that Crystal Estates' founders bring to every California project.",
+    breadcrumb: "Affiliated Experience",
+    ogImage: `${SITE_ORIGIN}/images/experience/crystal-manor-hero.webp`,
+    ogImageAlt: "Crystal Manor at sunset, Guwahati",
+    ogImageWidth: 1600,
+    ogImageHeight: 900,
+  },
+  "experience-crystal-manor": {
+    path: "/experience/crystal-manor/",
+    title: "Crystal Manor, Guwahati · Affiliated Experience · Crystal Estates",
+    description:
+      "Crystal Manor, a sold-out residential development by Nav Nirman Developers in Guwahati, Northeast India: 32 four-bedroom residences and 22 penthouses.",
+    breadcrumb: "Crystal Manor",
+    breadcrumbParent: { name: "Affiliated Experience", path: "/experience/" },
+    ogImage: `${SITE_ORIGIN}/images/experience/crystal-manor-hero.webp`,
+    ogImageAlt: "Crystal Manor at sunset, a cream residential tower with a copper mansard roof and rooftop trees, Guwahati",
+    ogImageWidth: 1600,
+    ogImageHeight: 900,
+  },
+  "experience-summers": {
+    path: "/experience/summers-orchid-nirvana/",
+    title: "Summers @ Orchid Nirvana, Bengaluru · Affiliated Experience · Crystal Estates",
+    description:
+      "A plotted residential community in Devanahalli, North Bengaluru, developed jointly by Goyal & Co on 14 acres of land owned by the family of Crystal Estates co-founder Yuvraj Agarwala.",
+    breadcrumb: "Summers @ Orchid Nirvana",
+    breadcrumbParent: { name: "Affiliated Experience", path: "/experience/" },
+    ogImage: `${SITE_ORIGIN}/images/experience/summers-orchid-nirvana-hero.webp`,
+    ogImageAlt: "Summers @ Orchid Nirvana, Devanahalli, North Bengaluru",
+    ogImageWidth: 1280,
+    ogImageHeight: 620,
+  },
+  "experience-divine": {
+    path: "/experience/divine-serenity/",
+    title: "Divine Serenity, Dar es Salaam · Affiliated Experience · Crystal Estates",
+    description:
+      "Divine Serenity, beachside residences in Masaki, Dar es Salaam, by Divine Steels Limited, in which the family of Crystal Estates co-founder Yuvraj Agarwala has invested.",
+    breadcrumb: "Divine Serenity",
+    breadcrumbParent: { name: "Affiliated Experience", path: "/experience/" },
+    ogImage: `${SITE_ORIGIN}/images/experience/divine-serenity-hero.webp`,
+    ogImageAlt: "Divine Serenity residences in Masaki, Dar es Salaam",
+    ogImageWidth: 1600,
+    ogImageHeight: 900,
+  },
+  "experience-clancy": {
+    path: "/experience/clancy-global/",
+    title: "Clancy Global · Construction Technology · Crystal Estates",
+    description:
+      "How Yuvraj Agarwala's work at Clancy Global, a BIM and engineering consultancy, and the 400,000 sq ft digital twin he built shape Crystal Estates' approach to development.",
+    breadcrumb: "Clancy Global",
+    breadcrumbParent: { name: "Affiliated Experience", path: "/experience/" },
+    ogImage: `${SITE_ORIGIN}/images/experience/clancy-global-hero.webp`,
+    ogImageAlt: "Clancy Global 5D BIM simulation: a building model linked to schedule and cost",
+    ogImageWidth: 1600,
+    ogImageHeight: 741,
+  },
+  "experience-alt-drx": {
+    path: "/experience/alt-drx/",
+    title: "ALT DRX · PropTech · Affiliated Experience · Crystal Estates",
+    description:
+      "Yuvraj Agarwala's experience at ALT DRX, a Bengaluru platform for fractional, tokenized real estate ownership, and what it brings to Crystal Estates.",
+    breadcrumb: "ALT DRX",
+    breadcrumbParent: { name: "Affiliated Experience", path: "/experience/" },
+    ogImage: `${SITE_ORIGIN}/images/experience/alt-drx-hero.webp`,
+    ogImageAlt: "ALT DRX platform homepage",
+    ogImageWidth: 1600,
+    ogImageHeight: 763,
+  },
+  "experience-land": {
+    path: "/experience/land-transactions/",
+    title: "Land Transactions · Oliver Spina · Crystal Estates",
+    description:
+      "Off-market land transactions in Southwest Florida, Chicago and Upstate South Carolina sourced and facilitated by Crystal Estates co-founder Oliver Spina.",
+    breadcrumb: "Land Transactions",
+    breadcrumbParent: { name: "Affiliated Experience", path: "/experience/" },
+    ogImage: `${SITE_ORIGIN}/images/experience/land-southwest-florida.webp`,
+    ogImageAlt: "Aerial view of a waterfront lot in Southwest Florida",
+    ogImageWidth: 1100,
+    ogImageHeight: 618,
+  },
   privacy: {
     path: "/privacy/",
     title: "Privacy Policy (Draft) · Crystal Estates",
@@ -237,6 +335,13 @@ const ROUTE_TO_PAGE: Record<string, SeoPageKey> = {
   "/landowners": "landowners",
   "/faq": "faq",
   "/privacy": "privacy",
+  "/experience": "experience",
+  "/experience/crystal-manor": "experience-crystal-manor",
+  "/experience/summers-orchid-nirvana": "experience-summers",
+  "/experience/divine-serenity": "experience-divine",
+  "/experience/clancy-global": "experience-clancy",
+  "/experience/alt-drx": "experience-alt-drx",
+  "/experience/land-transactions": "experience-land",
   "/404": "not-found",
 };
 
@@ -287,7 +392,10 @@ export function structuredData(page: SeoPageKey) {
       addressRegion: "CA",
       addressCountry: "US",
     },
-    sameAs: "https://www.crunchbase.com/organization/crystal-estates",
+    sameAs: [
+      "https://www.crunchbase.com/organization/crystal-estates",
+      "https://www.linkedin.com/company/crystal-estatesla/",
+    ],
     knowsAbout: [
       "single-family home rebuilding",
       "apartment and condominium development",
@@ -378,6 +486,78 @@ export function structuredData(page: SeoPageKey) {
     });
   }
 
+  if (page === "experience" && pageUrl) {
+    const detailUrls = [
+      ["/experience/crystal-manor/", "Crystal Manor"],
+      ["/experience/summers-orchid-nirvana/", "Summers @ Orchid Nirvana"],
+      ["/experience/divine-serenity/", "Divine Serenity"],
+      ["/experience/clancy-global/", "Clancy Global"],
+      ["/experience/alt-drx/", "ALT DRX"],
+      ["/experience/land-transactions/", "Land Transactions"],
+    ] as const;
+    graph.push({
+      "@type": "CollectionPage",
+      url: pageUrl,
+      name: "Affiliated Experience",
+      isPartOf: { "@id": WEBSITE_ID },
+      publisher: { "@id": ORGANIZATION_ID },
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: detailUrls.length,
+        itemListElement: detailUrls.map(([path, name], index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name,
+          item: `${SITE_ORIGIN}${path}`,
+        })),
+      },
+    });
+  }
+
+  const experienceAbout: Partial<Record<SeoPageKey, Record<string, unknown> | Record<string, unknown>[]>> = {
+    "experience-crystal-manor": {
+      "@type": "Place",
+      name: "Crystal Manor",
+      address: { "@type": "PostalAddress", addressLocality: "Guwahati", addressRegion: "Assam", addressCountry: "IN" },
+    },
+    "experience-summers": {
+      "@type": "Place",
+      name: "Summers @ Orchid Nirvana",
+      address: { "@type": "PostalAddress", addressLocality: "Devanahalli", addressRegion: "Karnataka", addressCountry: "IN" },
+    },
+    "experience-divine": {
+      "@type": "Place",
+      name: "Divine Serenity",
+      address: { "@type": "PostalAddress", addressLocality: "Dar es Salaam", addressCountry: "TZ" },
+    },
+    "experience-clancy": {
+      "@type": "Organization",
+      name: "Clancy Global",
+      url: "https://clancy-global.com/",
+    },
+    "experience-alt-drx": {
+      "@type": "Organization",
+      name: "ALT DRX",
+      url: "https://www.altdrx.com/",
+    },
+    "experience-land": [
+      { "@type": "Place", name: "Southwest Florida", address: { "@type": "PostalAddress", addressRegion: "FL", addressCountry: "US" } },
+      { "@type": "Place", name: "Chicago", address: { "@type": "PostalAddress", addressLocality: "Chicago", addressRegion: "IL", addressCountry: "US" } },
+      { "@type": "Place", name: "Upstate South Carolina", address: { "@type": "PostalAddress", addressRegion: "SC", addressCountry: "US" } },
+    ],
+  };
+
+  if (page.startsWith("experience-") && pageUrl && experienceAbout[page]) {
+    graph.push({
+      "@type": "WebPage",
+      url: pageUrl,
+      name: pageData.title,
+      isPartOf: { "@id": WEBSITE_ID },
+      publisher: { "@id": ORGANIZATION_ID },
+      about: experienceAbout[page],
+    });
+  }
+
   if (page === "partners") {
     graph.push({
       "@type": "ItemList",
@@ -405,6 +585,10 @@ function escapeHtml(value: string): string {
 
 export function renderSeoHead(page: SeoPageKey): string {
   const pageData = SEO_PAGES[page];
+  const image = pageData.ogImage ?? SOCIAL_IMAGE;
+  const imageAlt = pageData.ogImageAlt ?? SOCIAL_IMAGE_ALT;
+  const imageWidth = pageData.ogImageWidth ?? 1200;
+  const imageHeight = pageData.ogImageHeight ?? 630;
   const canonical = canonicalUrl(page);
   const canonicalTags = canonical
     ? `<link rel="canonical" href="${escapeHtml(canonical)}" />\n<meta property="og:url" content="${escapeHtml(canonical)}" />`
@@ -420,15 +604,15 @@ ${canonicalTags}
 <meta property="og:description" content="${escapeHtml(pageData.description)}" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Crystal Estates" />
-<meta property="og:image" content="${SOCIAL_IMAGE}" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="${escapeHtml(SOCIAL_IMAGE_ALT)}" />
+<meta property="og:image" content="${escapeHtml(image)}" />
+<meta property="og:image:width" content="${imageWidth}" />
+<meta property="og:image:height" content="${imageHeight}" />
+<meta property="og:image:alt" content="${escapeHtml(imageAlt)}" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="${escapeHtml(pageData.title)}" />
 <meta name="twitter:description" content="${escapeHtml(pageData.description)}" />
-<meta name="twitter:image" content="${SOCIAL_IMAGE}" />
+<meta name="twitter:image" content="${escapeHtml(image)}" />
 <script id="crystal-structured-data" type="application/ld+json">${jsonLd}</script>
 <!-- CRYSTAL_SEO_HEAD_END -->`;
 }

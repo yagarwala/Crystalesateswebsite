@@ -7,6 +7,9 @@ import { ThemeSelector } from "@/components/themes";
 import { WallSign } from "@/components/wall-sign";
 import { ElevationDrawing } from "@/components/drawing";
 import { FounderEmail, Portrait } from "@/components/founder";
+import { ExperienceCarousel } from "@/components/experience-carousel";
+import { TechnologyTriangle } from "@/components/technology-triangle";
+import { FOOTNOTE_SHORT } from "@/lib/experience-data";
 import { FOUNDERS, PARTNER_GROUPS, PARTNER_OVERVIEW, brand, useSeo } from "@/lib/site";
 
 function Hero() {
@@ -91,6 +94,27 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="on-ivory overflow-hidden bg-ivory" aria-labelledby="experience-heading">
+        <div className={`${wrap} border-t border-patina/10 pt-20 lg:pt-28`}>
+          <p className="eyebrow text-gold-deep">Affiliated Experience</p>
+          <h2 id="experience-heading" className="mt-5 max-w-3xl font-display text-[clamp(2.2rem,4.8vw,4rem)] font-light leading-[1.05] text-patina">
+            Experience behind every place we create.
+          </h2>
+          <p className="mt-6 max-w-2xl text-[1.05rem] leading-[1.75] text-ink/75">
+            Residential developments in India and Tanzania, land transactions across the United States, and the technology that shapes how buildings are planned and delivered.
+          </p>
+        </div>
+        <div className="mt-10 lg:mt-14">
+          <ExperienceCarousel />
+        </div>
+        <div className={`${wrap} pb-20 pt-8 lg:pb-28`}>
+          <Link href="/experience/" className="link-quiet inline-flex items-center gap-2 pb-1 text-[0.95rem] text-patina">
+            View affiliated experience <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden />
+          </Link>
+          <p className="mt-5 max-w-xl text-[0.78rem] leading-relaxed text-ink/50">{FOOTNOTE_SHORT}</p>
+        </div>
+      </section>
+
       {/* BRAND MOMENT */}
       <section className="on-ivory bg-sand" aria-labelledby="mark-heading">
         <div className={`${wrap} grid gap-10 py-24 lg:grid-cols-12 lg:items-end lg:gap-12 lg:py-32`}>
@@ -153,6 +177,8 @@ export default function Home() {
           </Rise>
         </div>
       </section>
+
+      <TechnologyTriangle />
 
       {/* FOUNDERS */}
       <section className="on-ivory bg-ivory" aria-labelledby="founders-heading">

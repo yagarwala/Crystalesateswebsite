@@ -83,6 +83,62 @@ to = "/partners/development/index.html"
 from = "/partners/development/"
 to = "/partners/development/index.html"
 
+[[services.production.rewrites]]
+from = "/experience"
+to = "/experience/index.html"
+
+[[services.production.rewrites]]
+from = "/experience/"
+to = "/experience/index.html"
+
+[[services.production.rewrites]]
+from = "/experience/crystal-manor"
+to = "/experience/crystal-manor/index.html"
+
+[[services.production.rewrites]]
+from = "/experience/crystal-manor/"
+to = "/experience/crystal-manor/index.html"
+
+[[services.production.rewrites]]
+from = "/experience/summers-orchid-nirvana"
+to = "/experience/summers-orchid-nirvana/index.html"
+
+[[services.production.rewrites]]
+from = "/experience/summers-orchid-nirvana/"
+to = "/experience/summers-orchid-nirvana/index.html"
+
+[[services.production.rewrites]]
+from = "/experience/divine-serenity"
+to = "/experience/divine-serenity/index.html"
+
+[[services.production.rewrites]]
+from = "/experience/divine-serenity/"
+to = "/experience/divine-serenity/index.html"
+
+[[services.production.rewrites]]
+from = "/experience/clancy-global"
+to = "/experience/clancy-global/index.html"
+
+[[services.production.rewrites]]
+from = "/experience/clancy-global/"
+to = "/experience/clancy-global/index.html"
+
+[[services.production.rewrites]]
+from = "/experience/alt-drx"
+to = "/experience/alt-drx/index.html"
+
+[[services.production.rewrites]]
+from = "/experience/alt-drx/"
+to = "/experience/alt-drx/index.html"
+
+[[services.production.rewrites]]
+from = "/experience/land-transactions"
+to = "/experience/land-transactions/index.html"
+
+[[services.production.rewrites]]
+from = "/experience/land-transactions/"
+to = "/experience/land-transactions/index.html"
+
 [services.env]
 PORT = "25299"
 BASE_PATH = "/"

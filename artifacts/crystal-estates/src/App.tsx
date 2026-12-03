@@ -14,6 +14,15 @@ import Faq from "@/pages/faq";
 import Privacy from "@/pages/privacy";
 import PrivateAccess from "@/pages/private-access";
 import Contact from "@/pages/contact";
+import ExperienceIndex from "@/pages/experience/index";
+import LandTransactions from "@/pages/experience/land";
+import {
+  AltDrxPage,
+  ClancyGlobalPage,
+  CrystalManorPage,
+  DivineSerenityPage,
+  SummersPage,
+} from "@/pages/experience/project";
 import NotFound from "@/pages/not-found";
 import { Route, Switch, Router as WouterRouter } from "wouter";
 
@@ -36,6 +45,13 @@ function Router() {
           <Route path="/privacy" component={Privacy} />
           <Route path="/private-access" component={PrivateAccess} />
           <Route path="/contact" component={Contact} />
+          <Route path="/experience" component={ExperienceIndex} />
+          <Route path="/experience/crystal-manor" component={CrystalManorPage} />
+          <Route path="/experience/summers-orchid-nirvana" component={SummersPage} />
+          <Route path="/experience/divine-serenity" component={DivineSerenityPage} />
+          <Route path="/experience/clancy-global" component={ClancyGlobalPage} />
+          <Route path="/experience/alt-drx" component={AltDrxPage} />
+          <Route path="/experience/land-transactions" component={LandTransactions} />
           <Route component={NotFound} />
           </Switch>
         </RoutedErrorBoundary>

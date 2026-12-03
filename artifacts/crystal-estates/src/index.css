@@ -500,7 +500,64 @@ body { background: #F4EFE6; color: #1C1B1A; font-feature-settings: "ss01", "kern
   .hero-purpose { margin-top: 1.25rem; font-size: 1rem; }
   .hero-actions { margin-top: 1.5rem; }
 }
+html { scroll-padding-top: 6.75rem; }
+.experience-pill {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #b9a486;
+  border-radius: 999px;
+  padding: 0.32rem 0.7rem;
+  font-family: var(--app-font-sans);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #8a744f;
+}
+.experience-card-name {
+  background-image: linear-gradient(#8a744f, #8a744f);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size .6s cubic-bezier(.2,.7,.2,1);
+  width: fit-content;
+}
+.group:hover .experience-card-name,
+.group:focus-visible .experience-card-name { background-size: 100% 1px; }
+.experience-card-image { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.group:hover .experience-card-image,
+.group:focus-visible .experience-card-image { transform: scale(1.03); }
+.experience-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 20px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 20px), transparent);
+}
+.experience-track { display: flex; width: max-content; will-change: transform; }
+.experience-set { display: flex; gap: 1.25rem; padding-left: 1.75rem; padding-right: 1.25rem; }
+.experience-slide { width: min(78vw, 22rem); flex: none; }
+.experience-pause, .experience-icon-btn {
+  display: inline-flex;
+  height: 2.5rem;
+  width: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid rgba(138, 116, 79, .55);
+  color: #16352f;
+  background: #f4efe6;
+}
+.experience-arrows { display: none; }
+.technology-section { background: linear-gradient(165deg, #10291f 0%, #16352f 72%, #10291f 100%); }
+.technology-glow { opacity: .3; animation: tech-breathe 4s ease-in-out infinite; }
+@keyframes tech-breathe { 0%, 100% { opacity: .25; } 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .experience-viewport { overflow-x: auto; scroll-snap-type: x mandatory; mask-image: none; -webkit-mask-image: none; }
+  .experience-track { transform: none !important; }
+  .experience-duplicate { display: none !important; }
+  .experience-slide { scroll-snap-align: start; }
+  .experience-arrows { display: flex; }
+  .experience-pause { display: none; }
+  .technology-glow { animation: none !important; opacity: .3 !important; }
 }

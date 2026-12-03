@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Mail, Plus } from "lucide-react";
+import { Link } from "wouter";
 import { brand, type Founder } from "@/lib/site";
 import { Collapse, EASE } from "@/components/motion";
 
@@ -80,6 +81,9 @@ export function FounderProfile({ f, index }: { f: Founder; index: number }) {
         <p className="eyebrow mt-4 text-gold-deep">Co-founder</p>
         <FounderEmail f={f} />
         <p className="mt-10 text-pretty text-[1.04rem] leading-[1.85] text-ink/80">{f.bio}</p>
+        <Link href="/experience/" className="link-quiet mt-6 inline-flex items-center gap-2 pb-1 text-[0.92rem] text-patina">
+          See affiliated experience <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden />
+        </Link>
         <Collapse open={more} id={`more-${f.id}`} className="pt-6">
           <p className="eyebrow text-gold-deep">Focus · {f.focus}</p>
           <p className="mt-4 font-display text-[1.35rem] font-light leading-snug text-patina">{f.more}</p>

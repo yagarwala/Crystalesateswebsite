@@ -41,6 +41,14 @@ export default function Faq() {
                 </summary>
                 <p className="mt-4 max-w-3xl pr-4 text-[1rem] leading-[1.8] text-ink/75 sm:pr-10">
                   <Answer item={item} />
+                  {"trailingLinkHref" in item && item.trailingLinkHref && "trailingLinkText" in item && item.trailingLinkText && (
+                    <>
+                      {" "}
+                      <Link className="link-quiet text-patina" href={item.trailingLinkHref}>
+                        {item.trailingLinkText}
+                      </Link>
+                    </>
+                  )}
                 </p>
               </details>
             ))}
