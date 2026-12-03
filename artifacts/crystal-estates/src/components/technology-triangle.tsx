@@ -156,7 +156,7 @@ export function TechnologyTriangle() {
             </g>
             <g fill="none" stroke="url(#tech-gold)" strokeLinecap="round" aria-hidden="true">
               <path d={`M${AX} ${AY} L${BX} ${BY}`} strokeWidth="1.5" pathLength="1" strokeDasharray="1" strokeDashoffset={edge(progress, 0, 0.15)} />
-              <path d={`M${BX} ${BY} L${CX} ${CY}`} strokeWidth="1.5" pathLength="1" strokeDasharray="1" strokeDashoffset={edge(progress, 0.15, 0.3)} />
+              <line x1={BX} y1={BY} x2={CX} y2={CY} strokeWidth="1.5" strokeDasharray={CX - BX} strokeDashoffset={(CX - BX) * edge(progress, 0.15, 0.3)} />
               <path d={`M${CX} ${CY} L${AX} ${AY}`} strokeWidth="1.5" pathLength="1" strokeDasharray="1" strokeDashoffset={edge(progress, 0.3, 0.45)} />
               <path d={`M${AX} ${AY} L${rimA.x} ${rimA.y}`} strokeWidth="1" pathLength="1" strokeDasharray="1" strokeDashoffset={edge(progress, 0.45, 0.75)} />
               <path d={`M${BX} ${BY} L${rimB.x} ${rimB.y}`} strokeWidth="1" pathLength="1" strokeDasharray="1" strokeDashoffset={edge(progress, 0.45, 0.75)} />
@@ -184,7 +184,7 @@ export function TechnologyTriangle() {
               </text>
             </g>
             <defs>
-              <linearGradient id="tech-gold" x1="0" y1="0" x2="1" y2="1">
+              <linearGradient id="tech-gold" gradientUnits="userSpaceOnUse" x1="80" y1="40" x2="520" y2="520">
                 <stop offset="0" stopColor="#8a744f" />
                 <stop offset="0.5" stopColor="#c8b598" />
                 <stop offset="1" stopColor="#b9a486" />
