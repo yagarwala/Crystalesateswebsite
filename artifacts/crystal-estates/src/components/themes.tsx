@@ -118,10 +118,10 @@ export function ThemeSelector() {
                   loading="eager"
                   decoding="async"
                   className="absolute inset-0 h-full w-full object-cover"
-                  initial={reduce ? false : { opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: reduce ? 0 : 0.34, ease: EASE }}
+                  initial={reduce ? false : { opacity: 0, scale: 1.08, clipPath: "inset(6% 0% 6% 12%)" }}
+                  animate={{ opacity: 1, scale: 1, clipPath: "inset(0% 0% 0% 0%)" }}
+                  exit={{ opacity: 0, scale: 1.03 }}
+                  transition={{ duration: reduce ? 0 : 0.85, ease: EASE }}
                   data-testid="img-theme"
                 />
               </AnimatePresence>

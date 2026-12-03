@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { ArrowLink, StudyFigure, wrap } from "@/components/site";
-import { DrawLine, Rise } from "@/components/motion";
+import { DrawLine, MaskReveal, Rise } from "@/components/motion";
 import { ThemeSelector } from "@/components/themes";
 import { WallSign } from "@/components/wall-sign";
 import { ElevationDrawing } from "@/components/drawing";
@@ -41,6 +41,7 @@ function Hero() {
               Design-led real estate development, based in California.
             </span>
           </p>
+          <span className="hero-rule" aria-hidden />
           <h1 id="hero-heading" className="mt-7 font-display text-[clamp(2.5rem,5.4vw,5.8rem)] font-light leading-[1.02]">
             <span className="hero-mask block">
               <span className="hero-mask-line block" style={{ animationDelay: "0.2s" }}>
@@ -81,9 +82,11 @@ export default function Home() {
       <section className="on-ivory bg-ivory">
         <div className={`${wrap} grid gap-8 py-8 lg:grid-cols-12 lg:py-10`}>
           <Rise className="lg:col-span-7">
-            <h2 className="section-title text-balance text-patina">
-              The spaces we inhabit shape the lives we live.
-            </h2>
+            <MaskReveal>
+              <h2 className="section-title text-balance text-patina">
+                The spaces we inhabit shape the lives we live.
+              </h2>
+            </MaskReveal>
           </Rise>
           <div className="relative lg:col-span-4 lg:col-start-9 lg:pl-10 lg:pt-4">
             <div className="absolute inset-y-0 left-0 hidden lg:block">
@@ -104,9 +107,11 @@ export default function Home() {
       <section className="on-ivory overflow-hidden bg-ivory" aria-labelledby="experience-heading">
         <div className={`${wrap} border-t border-patina/10 pt-8 lg:pt-10`}>
           <p className="eyebrow text-gold-deep">Affiliated Experience</p>
-          <h2 id="experience-heading" className="mt-3 font-display text-[clamp(1.7rem,2.35vw,2.35rem)] font-light leading-[1.1] text-patina lg:whitespace-nowrap">
-            Experience behind every place we create.
-          </h2>
+          <MaskReveal className="mt-3">
+            <h2 id="experience-heading" className="font-display text-[clamp(1.7rem,2.35vw,2.35rem)] font-light leading-[1.1] text-patina lg:whitespace-nowrap">
+              Experience behind every place we create.
+            </h2>
+          </MaskReveal>
           <p className="mt-3 max-w-2xl text-[1rem] leading-[1.6] text-ink/75">
             Residential developments in India and Tanzania, land transactions across the United States, and the technology that shapes how buildings are planned and delivered.
           </p>
@@ -124,10 +129,9 @@ export default function Home() {
 
       {/* BRAND MOMENT */}
       <section className="on-ivory bg-sand" aria-labelledby="mark-heading">
-        <div className={`${wrap} grid gap-6 py-8 lg:grid-cols-12 lg:items-end lg:gap-8 lg:py-10`}>
-          <WallSign className="lg:col-span-8" />
-          <div className="lg:col-span-4">
-            <Rise>
+        <div className={`${wrap} grid items-center gap-8 py-8 lg:grid-cols-2 lg:gap-14 lg:py-12`}>
+          <div className="flex justify-center">
+            <Rise className="max-w-md text-center">
               <h2 id="mark-heading" className="section-title text-patina">
                 A mark cut like stone.
               </h2>
@@ -136,6 +140,7 @@ export default function Home() {
               </p>
             </Rise>
           </div>
+          <WallSign />
         </div>
       </section>
 
@@ -157,31 +162,21 @@ export default function Home() {
               From a single home to a community.
             </h2>
           </Rise>
-          <Rise delay={0.1} className="lg:col-span-6 lg:col-start-7 lg:pt-3">
-            <ol className="space-y-7">
-              <li className="grid grid-cols-[2.8rem_minmax(0,1fr)] gap-4">
-                <span className="font-display text-[1.15rem] text-sand">01</span>
+          <ol className="space-y-7 lg:col-span-6 lg:col-start-7 lg:pt-3">
+            {[
+              ["01", "Single-family homes", "We acquire existing houses on well-located lots, or partner with their owners, and replace them with thoughtfully designed new homes."],
+              ["02", "Apartments and condominiums", "Residential buildings designed with the same care for light, proportion and privacy as a private home."],
+              ["03", "Weekend-home communities", "Small, gated communities of weekend homes in settings of natural beauty in California."],
+            ].map(([n, title, copy], index) => (
+              <Rise as="li" key={n} delay={0.08 * index} className="grid grid-cols-[2.8rem_minmax(0,1fr)] gap-4">
+                <span className="font-display text-[1.15rem] text-sand">{n}</span>
                 <div>
-                  <h3 className="font-display text-[1.5rem] leading-tight text-ivory">Single-family homes</h3>
-                  <p className="mt-2 text-[1rem] leading-[1.8] text-ivory/80">We acquire existing houses on well-located lots, or partner with their owners, and replace them with thoughtfully designed new homes.</p>
+                  <h3 className="font-display text-[1.5rem] leading-tight text-ivory">{title}</h3>
+                  <p className="mt-2 text-[1rem] leading-[1.8] text-ivory/80">{copy}</p>
                 </div>
-              </li>
-              <li className="grid grid-cols-[2.8rem_minmax(0,1fr)] gap-4">
-                <span className="font-display text-[1.15rem] text-sand">02</span>
-                <div>
-                  <h3 className="font-display text-[1.5rem] leading-tight text-ivory">Apartments and condominiums</h3>
-                  <p className="mt-2 text-[1rem] leading-[1.8] text-ivory/80">Residential buildings designed with the same care for light, proportion and privacy as a private home.</p>
-                </div>
-              </li>
-              <li className="grid grid-cols-[2.8rem_minmax(0,1fr)] gap-4">
-                <span className="font-display text-[1.15rem] text-sand">03</span>
-                <div>
-                  <h3 className="font-display text-[1.5rem] leading-tight text-ivory">Weekend-home communities</h3>
-                  <p className="mt-2 text-[1rem] leading-[1.8] text-ivory/80">Small, gated communities of weekend homes in settings of natural beauty in California.</p>
-                </div>
-              </li>
-            </ol>
-          </Rise>
+              </Rise>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -229,9 +224,9 @@ export default function Home() {
             </h2>
           </Rise>
           <ul className="border-b border-patina/15 lg:col-span-8 lg:col-start-5">
-            {PARTNER_GROUPS.map((partner) => (
+            {PARTNER_GROUPS.map((partner, index) => (
               <li key={partner.name} className="border-t border-patina/15">
-                <div className="grid gap-1 py-3 sm:grid-cols-[9.5rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-x-5 sm:py-3">
+                <Rise delay={0.05 * index} className="grid gap-1 py-3 sm:grid-cols-[9.5rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-x-5 sm:py-3">
                   <h3 className="font-display text-[1.2rem] leading-tight text-patina">{partner.name}</h3>
                   <p className="text-[0.92rem] leading-snug text-ink/70">{partner.oneLiner}</p>
                   <Link
@@ -242,7 +237,7 @@ export default function Home() {
                     {partner.ctaLabel}
                     <ArrowRight className="h-3.5 w-3.5 transition-transform duration-500 group-hover:translate-x-1" strokeWidth={1.5} aria-hidden />
                   </Link>
-                </div>
+                </Rise>
               </li>
             ))}
           </ul>

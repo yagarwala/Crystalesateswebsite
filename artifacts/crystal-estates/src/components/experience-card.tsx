@@ -44,7 +44,19 @@ export function ExperienceCardView({
         </span>
         <span className="mt-1 text-[0.78rem] text-ink/55">{card.roleLine}</span>
         <span className="mt-0.5 text-[0.82rem] text-ink/80">{card.fact}</span>
-        {card.revenue && <span className="mt-1 text-[0.78rem] leading-snug text-ink/70">{card.revenue}</span>}
+        {card.revenue && (
+          <span className="mt-1 text-[0.78rem] leading-snug text-ink/70">
+            {card.revenue.split(/(\$[\d.]+M)/).map((part, index) =>
+              part.startsWith("$") ? (
+                <strong key={index} className="font-bold text-patina">
+                  {part}
+                </strong>
+              ) : (
+                <span key={index}>{part}</span>
+              ),
+            )}
+          </span>
+        )}
         {showReadMore && (
           <span className="mt-2.5 inline-flex items-center gap-2 text-[0.78rem] tracking-[0.04em] text-patina">
             Read more

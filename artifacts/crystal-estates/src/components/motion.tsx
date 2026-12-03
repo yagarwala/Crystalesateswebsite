@@ -39,6 +39,32 @@ export function Rise({
   );
 }
 
+/** A masked rise: the line stays in flow, and the words travel up into place. */
+export function MaskReveal({
+  children,
+  className,
+  delay = 0,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+}) {
+  const reduce = useReducedMotion();
+  if (reduce) return <div className={className}>{children}</div>;
+  return (
+    <div className={`overflow-hidden ${className ?? ""}`}>
+      <motion.div
+        initial={{ y: "108%" }}
+        whileInView={{ y: "0%" }}
+        viewport={{ once: true, amount: 0.7 }}
+        transition={{ duration: 0.95, delay, ease: EASE }}
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
+}
+
 /** A fine architectural rule that draws itself once when it enters view. Decorative only. */
 export function DrawLine({
   direction = "h",

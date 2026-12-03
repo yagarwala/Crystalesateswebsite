@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
 import { wrap } from "@/components/site";
+import { MaskReveal } from "@/components/motion";
 
 const AX = 300;
 const AY = 92;
@@ -26,6 +27,13 @@ function rim(vx: number, vy: number) {
 const rimA = rim(AX, AY);
 const rimB = rim(BX, BY);
 const rimC = rim(CX, CY);
+
+function ring(radius: number, turn = 0) {
+  return Array.from({ length: 6 }, (_, i) => {
+    const angle = (Math.PI / 3) * i - Math.PI / 2 + turn;
+    return `${GX + radius * Math.cos(angle)},${GY + radius * Math.sin(angle)}`;
+  }).join(" ");
+}
 
 const POINTS = [
   ["Clashes resolved early", "Conflicts between structure, plumbing and electrical are caught in the model, not on site."],
@@ -56,18 +64,18 @@ export function TechnologyTriangle() {
 
   return (
     <section ref={sectionRef} className="technology-section technology-figure text-ivory" aria-labelledby="technology-heading">
-      <div className={`${wrap} grid items-center gap-6 py-8 lg:grid-cols-12 lg:gap-8 lg:py-10`}>
-        <div className="lg:col-span-12">
+      <div className={`${wrap} grid items-start gap-5 py-8 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-4 lg:py-9`}>
+        <div className="lg:col-span-5">
           <p className="eyebrow text-gold">Technology</p>
-          <h2 id="technology-heading" className="tech-heading mt-2 font-display font-light leading-[1.05] text-ivory">
-            Strong Technological Grounding
-          </h2>
-          <p className="tech-lead mt-4 max-w-3xl font-display font-light leading-snug text-ivory">
+          <MaskReveal className="mt-2">
+            <h2 id="technology-heading" className="tech-heading font-display font-light leading-[1.05] text-ivory">
+              Strong Technological Grounding
+            </h2>
+          </MaskReveal>
+          <p className="tech-lead mt-3 font-display font-light leading-snug text-ivory">
             Every project comes down to three parameters: time, cost and quality.
           </p>
-        </div>
-        <div className="lg:col-span-5">
-          <p className="max-w-xl text-[0.98rem] leading-[1.65] text-ivory/75">
+          <p className="mt-4 max-w-xl text-[0.98rem] leading-[1.65] text-ivory/75">
             Our team brings hands-on experience with digital twins, prefabricated construction and advanced AI tools for property research, design coordination and project planning. We plan with digital twins and prefabricated components wherever they raise quality and shorten schedules.
           </p>
           <p className="mt-3 max-w-xl text-[0.92rem] leading-relaxed text-ivory/62">
@@ -88,8 +96,8 @@ export function TechnologyTriangle() {
             <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden />
           </Link>
         </div>
-        <div className="lg:col-span-7">
-          <svg viewBox="0 0 600 560" role="img" aria-label="Triangle of time, cost and quality with technology at the center, optimizing all three" className="tech-triangle mx-auto w-full">
+        <div className="lg:col-span-7 lg:col-start-6">
+          <svg viewBox="0 48 600 500" role="img" aria-label="Triangle of time, cost and quality with technology at the center, optimizing all three" className="tech-triangle w-full lg:ml-auto">
             <g className="tech-grid" aria-hidden="true">
               <g stroke="#c8b598" strokeWidth="0.6" opacity="0.14" fill="none">
                 {Array.from({ length: 9 }, (_, i) => (
@@ -108,6 +116,12 @@ export function TechnologyTriangle() {
               <path className="tech-spoke" style={{ animationDelay: "0.7s" }} d={`M${AX} ${AY} L${rimA.x} ${rimA.y}`} strokeWidth="1.15" pathLength="1" />
               <path className="tech-spoke" style={{ animationDelay: "0.82s" }} d={`M${BX} ${BY} L${rimB.x} ${rimB.y}`} strokeWidth="1.15" pathLength="1" />
               <path className="tech-spoke" style={{ animationDelay: "0.94s" }} d={`M${CX} ${CY} L${rimC.x} ${rimC.y}`} strokeWidth="1.15" pathLength="1" />
+            </g>
+            <g className="tech-facet" aria-hidden="true">
+              <polygon points={ring(DISC + 18)} fill="none" stroke="#c8b598" strokeWidth="0.7" opacity="0.5" />
+            </g>
+            <g className="tech-facet tech-facet-b" aria-hidden="true">
+              <polygon points={ring(DISC + 30, Math.PI / 6)} fill="none" stroke="#c8b598" strokeWidth="0.45" opacity="0.28" />
             </g>
             <g className="tech-node" aria-hidden="true">
               <circle cx={GX} cy={GY} r={DISC} fill="#143029" />
