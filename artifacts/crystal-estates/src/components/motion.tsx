@@ -4,15 +4,14 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 export const EASE = [0.22, 0.7, 0.18, 1] as const;
 
 /**
- * Rise: a short, small upward settle for text blocks.
- * Content starts readable so nothing depends on the observer firing.
+ * Rise: a short settle. The words stay visible the whole time.
  */
 export function Rise({
   children,
   delay = 0,
   className,
   as = "div",
-  y = 22,
+  y = 14,
 }: {
   children: ReactNode;
   delay?: number;
@@ -29,39 +28,13 @@ export function Rise({
   return (
     <M
       className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.85, delay, ease: EASE }}
+      initial={{ y }}
+      whileInView={{ y: 0 }}
+      viewport={{ once: true, amount: 0.35 }}
+      transition={{ duration: 0.7, delay, ease: EASE }}
     >
       {children}
     </M>
-  );
-}
-
-/** A masked rise: the line stays in flow, and the words travel up into place. */
-export function MaskReveal({
-  children,
-  className,
-  delay = 0,
-}: {
-  children: ReactNode;
-  className?: string;
-  delay?: number;
-}) {
-  const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
-  return (
-    <div className={`overflow-hidden ${className ?? ""}`}>
-      <motion.div
-        initial={{ y: "108%" }}
-        whileInView={{ y: "0%" }}
-        viewport={{ once: true, amount: 0.7 }}
-        transition={{ duration: 0.95, delay, ease: EASE }}
-      >
-        {children}
-      </motion.div>
-    </div>
   );
 }
 

@@ -83,13 +83,13 @@ export function ThemeSelector() {
                   onClick={() => setActive(i)}
                   onKeyDown={(e) => onKey(e, i)}
                   data-testid={`tab-theme-${th.key}`}
-                  className={`group relative flex min-h-[4.5rem] w-full min-w-0 items-center gap-3 py-4 text-left transition-colors duration-500 sm:gap-6 lg:gap-4 xl:gap-6 ${on ? "text-patina" : "text-ink/40 hover:text-ink/75"}`}
+                  className={`group relative flex min-h-[3.25rem] w-full min-w-0 items-center gap-3 py-2.5 text-left transition-colors duration-500 sm:gap-5 ${on ? "text-patina" : "text-ink/40 hover:text-ink/75"}`}
                 >
                   <span className="relative flex h-5 w-5 shrink-0 items-center justify-center sm:h-6 sm:w-6">
                     <span className={`block h-[7px] w-[7px] rotate-45 border transition-colors duration-500 ${on ? "border-gold-deep bg-gold-deep" : "border-ink/30 bg-sand"}`} />
                   </span>
                   <span className="w-5 shrink-0 text-[0.65rem] tracking-[0.12em] text-gold-deep sm:w-6 sm:text-[0.72rem] sm:tracking-[0.18em]">0{i + 1}</span>
-                  <span className="min-w-0 font-display text-[clamp(1.6rem,7.8vw,1.9rem)] font-light leading-none sm:text-[clamp(1.9rem,3.6vw,2.8rem)]">{th.label}</span>
+                  <span className="name min-w-0 text-[1.45rem] leading-none sm:text-[1.6rem]">{th.label}</span>
                   <span className="relative ml-auto h-px w-9 shrink-0 self-center sm:w-14 max-[399px]:hidden">
                     {on && (
                       <motion.span
@@ -118,10 +118,10 @@ export function ThemeSelector() {
                   loading="eager"
                   decoding="async"
                   className="absolute inset-0 h-full w-full object-cover"
-                  initial={reduce ? false : { opacity: 0, scale: 1.08, clipPath: "inset(6% 0% 6% 12%)" }}
-                  animate={{ opacity: 1, scale: 1, clipPath: "inset(0% 0% 0% 0%)" }}
-                  exit={{ opacity: 0, scale: 1.03 }}
-                  transition={{ duration: reduce ? 0 : 0.85, ease: EASE }}
+                  initial={reduce ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: reduce ? 0 : 0.45, ease: EASE }}
                   data-testid="img-theme"
                 />
               </AnimatePresence>
@@ -132,10 +132,10 @@ export function ThemeSelector() {
               const on = theme.key === t.key;
               return (
                 <div key={theme.key} className={`col-start-1 row-start-1 ${on ? "" : "invisible"}`} aria-hidden={!on}>
-                  <h3 className="font-display text-[1.55rem] leading-snug text-patina" data-testid={on ? "text-theme-title" : undefined}>
+                  <h3 className="name text-patina" data-testid={on ? "text-theme-title" : undefined}>
                     {theme.title}
                   </h3>
-                  <p className="mt-3 text-pretty leading-relaxed text-ink/75">{theme.body}</p>
+                  <p className="copy mt-3 text-pretty text-ink/75">{theme.body}</p>
                 </div>
               );
             })}

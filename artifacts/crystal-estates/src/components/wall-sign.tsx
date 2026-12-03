@@ -17,10 +17,10 @@ export function WallSign({ className = "" }: { className?: string }) {
       <motion.div
         ref={ref}
         className="relative aspect-[2/1] overflow-hidden bg-sand"
-        initial={reduce ? false : { clipPath: "inset(0% 0% 0% 18%)" }}
+        initial={reduce ? false : { clipPath: "inset(8% 0% 0% 0%)" }}
         whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
         viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: reduce ? 0 : 1.2, ease: EASE }}
+        transition={{ duration: reduce ? 0 : 1.15, ease: EASE }}
         data-testid="wall-frame"
       >
         <img
@@ -35,22 +35,6 @@ export function WallSign({ className = "" }: { className?: string }) {
           className="absolute inset-0 h-full w-full object-contain"
           data-testid="img-wall-sign"
         />
-        <motion.svg aria-hidden viewBox="0 0 100 50" preserveAspectRatio="none" className="pointer-events-none absolute inset-[7%] h-[86%] w-[86%]">
-          <motion.rect
-            x="0.4"
-            y="0.4"
-            width="99.2"
-            height="49.2"
-            fill="none"
-            stroke="rgba(185,164,134,.72)"
-            strokeWidth="0.35"
-            vectorEffect="non-scaling-stroke"
-            initial={reduce ? false : { pathLength: 0, opacity: 0 }}
-            whileInView={{ pathLength: 1, opacity: 1 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: reduce ? 0 : 1.5, delay: 0.25, ease: EASE }}
-          />
-        </motion.svg>
         <motion.svg
           aria-hidden
           initial={false}

@@ -35,17 +35,17 @@ export function ExperienceCardView({
       </span>
       <span className={`flex flex-1 flex-col ${compact ? "px-3 pb-3 pt-2.5" : "px-3.5 pb-4 pt-3"}`}>
         <span className="experience-pill self-start">{card.tag}</span>
-        <span className={`experience-card-name font-display font-light leading-tight text-patina ${compact ? "mt-2 text-[1.05rem]" : "mt-2.5 text-[1.2rem]"}`}>
+        <span className="experience-card-name name mt-2 text-patina">
           {card.name}
         </span>
-        <span className="mt-1.5 inline-flex items-start gap-1.5 text-[0.78rem] leading-snug text-ink/70">
+        <span className="card-meta mt-1.5 inline-flex items-start gap-1.5 text-ink/70">
           <Flag country={card.country} />
           <span>{card.location}</span>
         </span>
-        <span className="mt-1 text-[0.78rem] text-ink/55">{card.roleLine}</span>
-        <span className="mt-0.5 text-[0.82rem] text-ink/80">{card.fact}</span>
+        <span className="card-meta mt-1 text-ink/55">{card.roleLine}</span>
+        <span className="card-meta mt-0.5 text-ink/80">{card.fact}</span>
         {card.revenue && (
-          <span className="mt-1 text-[0.78rem] leading-snug text-ink/70">
+          <span className="card-meta mt-1 text-ink/70">
             {card.revenue.split(/(\$[\d.]+M)/).map((part, index) =>
               part.startsWith("$") ? (
                 <strong key={index} className="font-bold text-patina">
@@ -58,7 +58,7 @@ export function ExperienceCardView({
           </span>
         )}
         {showReadMore && (
-          <span className="mt-2.5 inline-flex items-center gap-2 text-[0.78rem] tracking-[0.04em] text-patina">
+          <span className="card-meta mt-2.5 inline-flex items-center gap-2 text-patina">
             Read more
             <ArrowRight className="h-3.5 w-3.5 transition-transform duration-500 group-hover:translate-x-1" strokeWidth={1.5} aria-hidden />
           </span>
