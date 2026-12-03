@@ -21,6 +21,12 @@ const routes = [
   ["/contact/", "contact/index.html"],
   ["/faq/", "faq/index.html"],
   ["/privacy/", "privacy/index.html"],
+  ["/experience/", "experience/index.html"],
+  ["/experience/crystal-manor/", "experience/crystal-manor/index.html"],
+  ["/experience/summers-orchid-nirvana/", "experience/summers-orchid-nirvana/index.html"],
+  ["/experience/divine-serenity/", "experience/divine-serenity/index.html"],
+  ["/experience/clancy-global/", "experience/clancy-global/index.html"],
+  ["/experience/land-transactions/", "experience/land-transactions/index.html"],
   ["/__crystal_static_not_found__/", "404.html"],
 ];
 

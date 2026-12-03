@@ -4,8 +4,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 export const EASE = [0.22, 0.7, 0.18, 1] as const;
 
 /**
- * Rise: a short, small upward settle for text blocks.
- * Content starts readable so nothing depends on the observer firing.
+ * Rise: a short settle. The words stay visible the whole time.
  */
 export function Rise({
   children,
@@ -29,10 +28,10 @@ export function Rise({
   return (
     <M
       className={className}
-      initial={{ opacity: 0.85, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.9, delay, ease: EASE }}
+      initial={{ y }}
+      whileInView={{ y: 0 }}
+      viewport={{ once: true, amount: 0.35 }}
+      transition={{ duration: 0.7, delay, ease: EASE }}
     >
       {children}
     </M>
@@ -118,7 +117,7 @@ export function Frame({
       ref={ref}
       className={`relative overflow-hidden bg-patina ${aspect} ${className}`}
       style={style}
-      initial={reduce ? false : { clipPath: "inset(2% 2% 2% 2%)" }}
+      initial={reduce ? false : { clipPath: "inset(14% 0% 0% 0%)" }}
       whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: reduce ? 0 : 1.1, ease: EASE }}

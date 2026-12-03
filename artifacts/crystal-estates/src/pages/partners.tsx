@@ -19,7 +19,7 @@ export default function Partners() {
         }
       />
       <section className="on-ivory bg-ivory">
-        <div className={`${wrap} py-16 lg:py-24`}>
+        <div className={`${wrap} py-11 lg:py-10`}>
           <div className="grid gap-x-12 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
             {PARTNER_GROUPS.map((partner, index) => (
               <Rise key={partner.name} delay={index * 0.06}>

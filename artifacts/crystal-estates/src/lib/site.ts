@@ -18,6 +18,7 @@ export { CONTACT_PURPOSES, PARTNER_GROUPS, PARTNER_OVERVIEW } from "./site-data"
 export type { PurposeSlug } from "./site-data";
 
 export const CONTACT_EMAIL = "admin@crystalestates.us";
+export const COMPANY_LINKEDIN = "https://www.linkedin.com/company/crystal-estatesla/";
 export const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 export const brand = (name: string) => `${BASE}/brand/${name}`;
 
@@ -33,7 +34,7 @@ export const FOUNDERS = [
     alt: "Portrait of Yuvraj Agarwala, co-founder of Crystal Estates, in a dark suit by a city window",
     focus: "Strategy · Modeling · Technology",
     summary: "Strategy, modeling and construction technology.",
-    bio: "Yuvraj's experience spans construction technology, real estate investment and development strategy. At Clancy Global, a BIM and engineering consultancy, he worked as founder's associate across business strategy, financial modeling and the implementation of construction technology, and built a 400,000 sq ft digital twin himself. At ALT DRX, a fractional real estate platform, he contributed to growth and explored financing partnerships with financial institutions. Through his family's real estate business in India, he has worked on property acquisitions and development joint ventures. He brings this perspective to Crystal Estates with a focus on thoughtful development, disciplined commercial decisions and lasting partnerships.",
+    bio: "Yuvraj's experience spans construction technology, real estate investment and development strategy. At Clancy Global, a BIM and engineering consultancy, he worked as founder's associate across business strategy, financial modeling and the implementation of construction technology, and built a 400,000 sq ft digital twin himself. Through his family's real estate business in India, he has worked on property acquisitions and development joint ventures. He brings this perspective to Crystal Estates with a focus on thoughtful development, disciplined commercial decisions and lasting partnerships.",
     more: "Yuvraj approaches problems from first principles and across disciplines. At Crystal Estates, he focuses on strategy, modeling and the use of technology to support thoughtful development decisions.",
   },
   {
@@ -78,12 +79,14 @@ export const NAV_GROUPS = [
   },
 ] as const;
 
+export const EXPERIENCE_NAV = { href: "/experience/", label: "Affiliated Experience" } as const;
 export const NAV = [{ href: "/contact/", label: "Contact" }] as const;
 export const PRIVATE_ACCESS_LINK = { href: "/private-access/", label: "Private Access" } as const;
 export const FOOTER_NAV = [
   { href: "/about/", label: "About" },
   { href: "/approach/", label: "Our Approach" },
   { href: "/founders/", label: "Founders" },
+  { href: EXPERIENCE_NAV.href, label: EXPERIENCE_NAV.label },
   { href: PARTNER_OVERVIEW.href, label: PARTNER_OVERVIEW.name },
   { href: "/landowners/", label: "Landowners" },
   { href: "/partners/brokers/", label: "Brokers" },
@@ -127,8 +130,10 @@ export function useSeo(page: SeoPageKey) {
     setMeta("property", "og:title", metadata.title);
     setMeta("property", "og:description", metadata.description);
     setMeta("property", "og:url", pageUrl);
+    setMeta("property", "og:image", metadata.ogImage ?? "https://crystalestates.us/og-image.jpg");
     setMeta("name", "twitter:title", metadata.title);
     setMeta("name", "twitter:description", metadata.description);
+    setMeta("name", "twitter:image", metadata.ogImage ?? "https://crystalestates.us/og-image.jpg");
 
     const canonical = canonicalUrl(page);
     const existingCanonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');

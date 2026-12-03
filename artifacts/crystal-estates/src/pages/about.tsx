@@ -25,7 +25,7 @@ export default function About() {
       />
 
       <section className="on-ivory bg-ivory">
-        <div className={`${wrap} grid gap-14 py-24 lg:grid-cols-12 lg:py-36`}>
+        <div className={`${wrap} grid gap-8 py-10 lg:grid-cols-12 lg:py-8`}>
           <StudyFigure
             src={brand("dappled-courtyard-chairs.webp")}
             alt="Two teak chairs and a low table in a sun-dappled stone courtyard"
@@ -55,7 +55,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="bg-patina pt-16 text-ivory lg:pt-24">
+      <section className="bg-patina pt-11 text-ivory lg:pt-16">
         <figure>
           <div className={wrap}>
             <Frame
@@ -66,7 +66,7 @@ export default function About() {
             />
           </div>
         </figure>
-        <div className={`${wrap} grid gap-12 py-24 lg:grid-cols-12 lg:py-32`}>
+        <div className={`${wrap} grid gap-8 py-10 lg:grid-cols-12 lg:py-8`}>
           <h2 className="text-balance font-display text-[clamp(2rem,4.2vw,3.4rem)] font-light leading-[1.08] lg:col-span-6">
             Nature is not the view. It is part of the home.
           </h2>
@@ -77,8 +77,8 @@ export default function About() {
       </section>
 
       <section className="on-ivory bg-sand">
-        <div className={`${wrap} py-24 lg:py-40`}>
-          <div className="grid gap-12 lg:grid-cols-12">
+        <div className={`${wrap} py-10 lg:py-10`}>
+          <div className="grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <h2 className="font-display text-[clamp(1.9rem,3.6vw,2.9rem)] font-light leading-[1.1] text-patina">
                 Warmth, belonging and privacy, rather than status.
@@ -93,7 +93,7 @@ export default function About() {
               </p>
             </div>
           </div>
-          <Rise as="p" className="mx-auto mt-24 max-w-4xl text-center font-display text-[clamp(2rem,4.6vw,3.8rem)] font-light italic leading-[1.15] text-patina">
+          <Rise as="p" className="mx-auto mt-14 max-w-4xl text-center font-display text-[clamp(2rem,4.6vw,3.8rem)] font-light italic leading-[1.15] text-patina">
             We create places that make life feel beautiful.
           </Rise>
           <div className="mt-20 flex flex-col items-start gap-4 sm:flex-row sm:justify-center">

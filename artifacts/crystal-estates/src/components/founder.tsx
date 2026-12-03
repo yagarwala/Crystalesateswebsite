@@ -1,16 +1,17 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Mail, Plus } from "lucide-react";
+import { Link } from "wouter";
 import { brand, type Founder } from "@/lib/site";
 import { Collapse, EASE } from "@/components/motion";
 
 /** Real founder portrait, 3:4, eye-lines matched by the prepared crops. Never upscaled beyond source. */
-export function Portrait({ f, className = "" }: { f: Founder; className?: string }) {
+export function Portrait({ f, className = "", maxWidth }: { f: Founder; className?: string; maxWidth?: number }) {
   const reduce = useReducedMotion();
   return (
     <motion.div
       className={`group/p relative aspect-[3/4] w-full overflow-hidden bg-patina ${className}`}
-      style={{ maxWidth: f.w }}
+      style={{ maxWidth: maxWidth ?? f.w }}
       initial={reduce ? false : { clipPath: "inset(0% 0% 8% 0%)" }}
       whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
       viewport={{ once: true, amount: 0.2 }}
@@ -34,10 +35,10 @@ export function Portrait({ f, className = "" }: { f: Founder; className?: string
   );
 }
 
-export function FounderEmail({ f, tone = "dark" }: { f: Founder; tone?: "dark" | "light" }) {
+export function FounderEmail({ f, tone = "dark", compact = false }: { f: Founder; tone?: "dark" | "light"; compact?: boolean }) {
   const linkTone = tone === "dark" ? "text-patina" : "text-gold";
   return (
-    <div className={`mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.95rem] ${linkTone}`}>
+    <div className={`${compact ? "mt-3 gap-x-4 text-[0.88rem]" : "mt-6 gap-x-5 text-[0.95rem]"} flex flex-wrap items-center gap-y-2 ${linkTone}`}>
       <a
         href={`mailto:${f.email}`}
         className="link-quiet email-wrap inline-flex items-center gap-2.5 pb-0.5"
@@ -68,7 +69,7 @@ export function FounderProfile({ f, index }: { f: Founder; index: number }) {
   const [more, setMore] = useState(false);
   const first = f.name.split(" ")[0];
   return (
-    <article aria-labelledby={`name-${f.id}`} data-testid={`card-founder-${f.id}`} className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+    <article aria-labelledby={`name-${f.id}`} data-testid={`card-founder-${f.id}`} className="grid gap-7 lg:grid-cols-12 lg:gap-8">
       <div className={`lg:col-span-5 ${index === 1 ? "lg:order-2 lg:col-start-8" : ""}`}>
         <Portrait f={f} className="lg:max-w-[460px]" />
         <p className="mt-3 text-[0.72rem] tracking-[0.05em] text-ink/55">0{index + 1} · Co-founder</p>
@@ -80,6 +81,9 @@ export function FounderProfile({ f, index }: { f: Founder; index: number }) {
         <p className="eyebrow mt-4 text-gold-deep">Co-founder</p>
         <FounderEmail f={f} />
         <p className="mt-10 text-pretty text-[1.04rem] leading-[1.85] text-ink/80">{f.bio}</p>
+        <Link href="/experience/" className="link-quiet mt-6 inline-flex items-center gap-2 pb-1 text-[0.92rem] text-patina">
+          See affiliated experience <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden />
+        </Link>
         <Collapse open={more} id={`more-${f.id}`} className="pt-6">
           <p className="eyebrow text-gold-deep">Focus · {f.focus}</p>
           <p className="mt-4 font-display text-[1.35rem] font-light leading-snug text-patina">{f.more}</p>

@@ -26,7 +26,7 @@ export default function PrivateAccess() {
       />
 
       <section className="on-ivory bg-ivory">
-        <div className={`${wrap} grid gap-14 py-24 lg:grid-cols-12 lg:py-36`}>
+        <div className={`${wrap} grid gap-8 py-10 lg:grid-cols-12 lg:py-8`}>
           <div className="lg:col-span-5">
             <p className="font-display text-[clamp(1.8rem,3.4vw,2.7rem)] font-light leading-[1.15] text-patina">
               Register your interest, and we will write to you personally.
@@ -52,7 +52,7 @@ export default function PrivateAccess() {
       </section>
 
       <section className="on-ivory bg-sand" aria-labelledby="journey-heading">
-        <div className={`${wrap} py-24 lg:py-36`}>
+        <div className={`${wrap} py-10 lg:py-8`}>
           <div className="grid gap-8 lg:grid-cols-12">
             <h2 id="journey-heading" className="font-display text-[clamp(2rem,4vw,3.2rem)] font-light leading-[1.08] text-patina lg:col-span-5">
               The introduction journey.

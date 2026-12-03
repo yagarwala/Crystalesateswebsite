@@ -3,7 +3,9 @@ import { Link, useLocation } from "wouter";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ChevronDown, X } from "lucide-react";
 import {
+  COMPANY_LINKEDIN,
   CONTACT_EMAIL,
+  EXPERIENCE_NAV,
   FOOTER_NAV,
   NAV,
   NAV_GROUPS,
@@ -210,7 +212,9 @@ function Header() {
   };
 
   const mobileMenuItems = [
-    ...NAV_GROUPS.map((group) => ({ kind: "group" as const, group })),
+    { kind: "group" as const, group: NAV_GROUPS[0] },
+    { kind: "link" as const, link: EXPERIENCE_NAV },
+    { kind: "group" as const, group: NAV_GROUPS[1] },
     ...NAV.map((link) => ({ kind: "link" as const, link })),
     { kind: "link" as const, link: PRIVATE_ACCESS_LINK },
   ];
@@ -221,6 +225,7 @@ function Header() {
     return normalizedPath === path.replace(/\/+$/, "");
   };
   const aboutActive = ["/about", "/approach", "/founders"].includes(normalizedPath);
+  const experienceActive = normalizedPath === "/experience" || normalizedPath.startsWith("/experience/");
   const partnerActive =
     normalizedPath === PARTNER_OVERVIEW.href.replace(/\/+$/, "") ||
     normalizedPath === PRIVATE_ACCESS_LINK.href.replace(/\/+$/, "") ||
@@ -251,8 +256,8 @@ function Header() {
             const isOpen = openDropdown === group.id;
             const isActive = group.id === "about" ? aboutActive : partnerActive;
             return (
+            <div key={group.id} className="contents">
             <div
-              key={group.id}
               ref={(node) => { dropdownRef(group.id).current = node; }}
               className="relative"
               onMouseEnter={() => {
@@ -320,21 +325,21 @@ function Header() {
                 ))}
               </div>
             </div>
+              {group.id === "about" && (
+                <Link
+                  href={EXPERIENCE_NAV.href}
+                  data-testid="link-nav-experience"
+                  aria-current={experienceActive ? "page" : undefined}
+                  className={`link-quiet whitespace-nowrap pb-0.5 text-[0.78rem] tracking-[0.01em] hover:text-ivory xl:text-[0.84rem] xl:tracking-[0.02em] ${
+                    experienceActive ? "!bg-[length:100%_1px] text-ivory" : "text-ivory"
+                  }`}
+                >
+                  {EXPERIENCE_NAV.label}
+                </Link>
+              )}
+            </div>
             );
           })}
-          {NAV.map((n) => (
-            <Link
-              key={n.href}
-              href={n.href}
-              data-testid={`link-nav-${n.href.slice(1).replace(/\/$/, "")}`}
-              aria-current={currentPath === n.href.replace(/\/+$/, "") ? "page" : undefined}
-              className={`link-quiet whitespace-nowrap pb-0.5 text-[0.84rem] tracking-[0.03em] hover:text-ivory ${
-                currentPath === n.href.replace(/\/+$/, "") ? "!bg-[length:100%_1px] text-ivory" : "text-ivory/80"
-              }`}
-            >
-              {n.label}
-            </Link>
-          ))}
           <Link
             href={PRIVATE_ACCESS_LINK.href}
             data-testid="link-nav-private-access"
@@ -481,8 +486,8 @@ function Header() {
 function Footer() {
   return (
     <footer className="bg-patina text-ivory">
-      <div className="mx-auto max-w-[1440px] px-5 pb-10 pt-24 sm:px-8 lg:px-14 lg:pt-32">
-        <div className="grid gap-14 lg:grid-cols-12">
+      <div className="mx-auto max-w-[1440px] px-5 pb-10 pt-24 sm:px-8 lg:px-14 lg:pt-14">
+        <div className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <Link href="/" aria-label="Crystal Estates, home" data-testid="link-footer-logo" className="inline-block">
               <Lockup className="h-14 sm:h-16" />
@@ -493,9 +498,23 @@ function Footer() {
             <p className="mt-4 max-w-sm text-[0.92rem] leading-relaxed text-ivory/60">
               Design-led real estate development, based in California.
             </p>
-            <a href={`mailto:${CONTACT_EMAIL}`} className="link-quiet email-wrap mt-8 inline-block pb-1 text-[1.05rem] text-gold" data-testid="link-footer-email">
-              {CONTACT_EMAIL}
-            </a>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a href={`mailto:${CONTACT_EMAIL}`} className="link-quiet email-wrap pb-1 text-[1.05rem] text-gold" data-testid="link-footer-email">
+                {CONTACT_EMAIL}
+              </a>
+              <a
+                href={COMPANY_LINKEDIN}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-quiet inline-flex items-center gap-2 pb-1 text-[0.92rem] text-gold"
+                data-testid="link-footer-linkedin"
+              >
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden className="fill-current">
+                  <path d="M4.7 3.3A2.2 2.2 0 1 0 4.7 7.7 2.2 2.2 0 0 0 4.7 3.3zM3 9h3.4v12H3zM10 9h3.3v1.6h.1c.5-.9 1.6-1.8 3.3-1.8 3.5 0 4.2 2.3 4.2 5.3V21H17.5v-5.3c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21H10z" />
+                </svg>
+                LinkedIn
+              </a>
+            </div>
           </div>
         </div>
         <DrawLine tone="light" className="mt-20" />
@@ -528,10 +547,19 @@ export function SiteShell({ render }: { render: (location: string) => ReactNode 
   const path = location.split("?")[0];
 
   const onSwap = () => {
-    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+    if (!window.location.hash) window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
     if (first.current) return;
     mainRef.current?.focus({ preventScroll: true });
   };
+
+  useEffect(() => {
+    const id = window.location.hash.replace(/^#/, "");
+    if (!id) return;
+    const timer = window.setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ block: "start" });
+    }, 60);
+    return () => window.clearTimeout(timer);
+  }, [path]);
 
   useEffect(() => {
     first.current = false;
@@ -575,7 +603,7 @@ export function PageHead({ eyebrow, title, intro, testId, banner }: { eyebrow: s
         animate={{ opacity: 0.13, x: 0 }}
         transition={{ duration: 1.6, ease: EASE, delay: 0.1 }}
       />
-      <div className="relative mx-auto grid max-w-[1440px] gap-8 px-5 pb-16 pt-32 sm:px-8 lg:grid-cols-12 lg:px-14 lg:pb-24 lg:pt-44">
+      <div className="relative mx-auto grid max-w-[1440px] gap-8 px-5 pb-12 pt-24 sm:px-8 lg:grid-cols-12 lg:px-14 lg:pb-10 lg:pt-28">
         {banner && <div className="lg:col-span-12">{banner}</div>}
         <div className="flex items-center gap-3 lg:col-span-3 lg:items-start lg:pt-5">
           <Mark className="h-5 md:hidden" />

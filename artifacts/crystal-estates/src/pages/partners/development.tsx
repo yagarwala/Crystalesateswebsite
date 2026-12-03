@@ -22,8 +22,8 @@ export default function PartnerDevelopment() {
         }
       />
       <section className="on-ivory bg-ivory">
-        <div className={`${wrap} grid gap-16 py-16 lg:grid-cols-12 lg:gap-12 lg:py-24`}>
-          <div className="space-y-12 lg:col-span-5">
+        <div className={`${wrap} grid gap-7 py-11 lg:grid-cols-12 lg:gap-8 lg:py-10`}>
+          <div className="space-y-8 lg:col-span-5">
             <Rise>
               <DrawLine />
               <h2 className="mt-6 font-display text-[clamp(1.8rem,3.5vw,2.7rem)] font-light leading-tight text-patina">

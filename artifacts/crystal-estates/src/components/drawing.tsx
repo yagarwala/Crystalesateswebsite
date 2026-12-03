@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { EASE } from "@/components/motion";
 
 /**
@@ -21,23 +22,56 @@ export function ElevationDrawing({ className = "", tone = "light" }: { className
     { d: "M80 284 H 470 M100 300 H 450 M120 316 H 430", s: fine, w: 1, dl: 0.8 },
     { d: "M800 268 C 806 230 812 214 830 196 M818 228 C 840 214 852 206 870 206 M830 196 C 822 182 826 172 838 166", s: fine, w: 1, dl: 0.9 },
   ];
+  return <ElevationSvg className={className} paths={paths} reduce={!!reduce} />;
+}
+
+function ElevationSvg({
+  className,
+  paths,
+  reduce,
+}: {
+  className: string;
+  paths: { d: string; s: string; w: number; dl: number }[];
+  reduce: boolean;
+}) {
+  const ref = useRef<SVGSVGElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 90%", "start 40%"] });
   return (
-    <svg viewBox="0 0 1000 330" className={className} role="img" aria-label="Line drawing: elevation study of a low pavilion beside a pool, set against hills">
-      {paths.map((p, i) => (
-        <motion.path
-          key={i}
-          d={p.d}
-          fill="none"
-          stroke={p.s}
-          strokeWidth={p.w}
-          vectorEffect="non-scaling-stroke"
-          strokeLinecap="round"
-          initial={reduce ? false : { pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 1.8, delay: p.dl, ease: EASE }}
-        />
+    <svg ref={ref} viewBox="0 0 1000 330" className={className} role="img" aria-label="Line drawing: elevation study of a low pavilion beside a pool, set against hills">
+      {paths.map((p) => (
+        <DrawnPath key={p.d} d={p.d} stroke={p.s} width={p.w} start={p.dl / 1.4} progress={scrollYProgress} reduce={reduce} />
       ))}
     </svg>
+  );
+}
+
+function DrawnPath({
+  d,
+  stroke,
+  width,
+  start,
+  progress,
+  reduce,
+}: {
+  d: string;
+  stroke: string;
+  width: number;
+  start: number;
+  progress: MotionValue<number>;
+  reduce: boolean;
+}) {
+  const end = Math.min(1, start + 0.42);
+  const length = useTransform(progress, [start, end], [0, 1]);
+  return (
+    <motion.path
+      d={d}
+      fill="none"
+      stroke={stroke}
+      strokeWidth={width}
+      vectorEffect="non-scaling-stroke"
+      strokeLinecap="round"
+      style={{ pathLength: reduce ? 1 : length }}
+      transition={{ ease: EASE }}
+    />
   );
 }

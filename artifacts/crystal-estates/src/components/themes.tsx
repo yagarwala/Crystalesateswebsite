@@ -48,13 +48,13 @@ export function ThemeSelector() {
   const t = THEMES[active];
 
   return (
-    <div className="grid min-w-0 grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
+    <div className="grid min-w-0 grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-7">
       <div className="min-w-0 lg:col-span-5 lg:pr-6">
         <p className="eyebrow text-gold-deep">Three considerations</p>
-        <h2 id="themes-heading" className="mt-6 text-balance font-display text-[clamp(2rem,4vw,3.2rem)] font-light leading-[1.08] text-patina">
+        <h2 id="themes-heading" className="section-title mt-3 text-balance text-patina">
           What we consider in every place we create.
         </h2>
-        <div className="relative mt-12">
+        <div className="relative mt-6">
           {/* the connecting spine between the three considerations */}
           <div aria-hidden data-testid="chapter-spine" className="absolute bottom-[16.6667%] left-[11.5px] top-[16.6667%]">
             <DrawLine direction="v" tone="dark" />
@@ -83,13 +83,13 @@ export function ThemeSelector() {
                   onClick={() => setActive(i)}
                   onKeyDown={(e) => onKey(e, i)}
                   data-testid={`tab-theme-${th.key}`}
-                  className={`group relative flex min-h-[4.5rem] w-full min-w-0 items-center gap-3 py-4 text-left transition-colors duration-500 sm:gap-6 lg:gap-4 xl:gap-6 ${on ? "text-patina" : "text-ink/40 hover:text-ink/75"}`}
+                  className={`group relative flex min-h-[3.25rem] w-full min-w-0 items-center gap-3 py-2.5 text-left transition-colors duration-500 sm:gap-5 ${on ? "text-patina" : "text-ink/40 hover:text-ink/75"}`}
                 >
                   <span className="relative flex h-5 w-5 shrink-0 items-center justify-center sm:h-6 sm:w-6">
                     <span className={`block h-[7px] w-[7px] rotate-45 border transition-colors duration-500 ${on ? "border-gold-deep bg-gold-deep" : "border-ink/30 bg-sand"}`} />
                   </span>
                   <span className="w-5 shrink-0 text-[0.65rem] tracking-[0.12em] text-gold-deep sm:w-6 sm:text-[0.72rem] sm:tracking-[0.18em]">0{i + 1}</span>
-                  <span className="min-w-0 font-display text-[clamp(1.6rem,7.8vw,1.9rem)] font-light leading-none sm:text-[clamp(1.9rem,3.6vw,2.8rem)]">{th.label}</span>
+                  <span className="name min-w-0 text-[1.45rem] leading-none sm:text-[1.6rem]">{th.label}</span>
                   <span className="relative ml-auto h-px w-9 shrink-0 self-center sm:w-14 max-[399px]:hidden">
                     {on && (
                       <motion.span
@@ -121,25 +121,24 @@ export function ThemeSelector() {
                   initial={reduce ? false : { opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: reduce ? 0 : 0.34, ease: EASE }}
+                  transition={{ duration: reduce ? 0 : 0.45, ease: EASE }}
                   data-testid="img-theme"
                 />
               </AnimatePresence>
             </div>
           </figure>
-          <div className="mt-10 grid min-h-[22rem] sm:min-h-[19rem] md:ml-[28%]">
-              <motion.div
-                key={t.key}
-                className="col-start-1 row-start-1"
-                initial={reduce ? false : { opacity: 0.85, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: reduce ? 0 : 0.55, ease: EASE }}
-              >
-                <h3 className="font-display text-[1.75rem] leading-snug text-patina" data-testid="text-theme-title">
-                  {t.title}
-                </h3>
-                <p className="mt-4 text-pretty leading-relaxed text-ink/75">{t.body}</p>
-              </motion.div>
+          <div className="mt-6 grid md:ml-[28%]">
+            {THEMES.map((theme) => {
+              const on = theme.key === t.key;
+              return (
+                <div key={theme.key} className={`col-start-1 row-start-1 ${on ? "" : "invisible"}`} aria-hidden={!on}>
+                  <h3 className="name text-patina" data-testid={on ? "text-theme-title" : undefined}>
+                    {theme.title}
+                  </h3>
+                  <p className="copy mt-3 text-pretty text-ink/75">{theme.body}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

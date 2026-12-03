@@ -24,7 +24,7 @@ export default function Privacy() {
         }
       />
       <section className="on-ivory bg-ivory">
-        <div className={`${wrap} max-w-5xl py-16 lg:py-24`}>
+        <div className={`${wrap} max-w-5xl py-11 lg:py-10`}>
           <article className="space-y-8 text-[0.98rem] leading-[1.8] text-ink/75">
             <section>
               <DrawLine />
