@@ -48,7 +48,7 @@ export function ThemeSelector() {
   const t = THEMES[active];
 
   return (
-    <div className="grid min-w-0 grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
+    <div className="grid min-w-0 grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-7">
       <div className="min-w-0 lg:col-span-5 lg:pr-6">
         <p className="eyebrow text-gold-deep">Three considerations</p>
         <h2 id="themes-heading" className="mt-6 text-balance font-display text-[clamp(2rem,4vw,3.2rem)] font-light leading-[1.08] text-patina">

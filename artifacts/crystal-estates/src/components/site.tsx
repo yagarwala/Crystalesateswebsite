@@ -486,7 +486,7 @@ function Header() {
 function Footer() {
   return (
     <footer className="bg-patina text-ivory">
-      <div className="mx-auto max-w-[1440px] px-5 pb-10 pt-24 sm:px-8 lg:px-14 lg:pt-20">
+      <div className="mx-auto max-w-[1440px] px-5 pb-10 pt-24 sm:px-8 lg:px-14 lg:pt-14">
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <Link href="/" aria-label="Crystal Estates, home" data-testid="link-footer-logo" className="inline-block">
@@ -603,7 +603,7 @@ export function PageHead({ eyebrow, title, intro, testId, banner }: { eyebrow: s
         animate={{ opacity: 0.13, x: 0 }}
         transition={{ duration: 1.6, ease: EASE, delay: 0.1 }}
       />
-      <div className="relative mx-auto grid max-w-[1440px] gap-8 px-5 pb-12 pt-24 sm:px-8 lg:grid-cols-12 lg:px-14 lg:pb-14 lg:pt-28">
+      <div className="relative mx-auto grid max-w-[1440px] gap-8 px-5 pb-12 pt-24 sm:px-8 lg:grid-cols-12 lg:px-14 lg:pb-10 lg:pt-28">
         {banner && <div className="lg:col-span-12">{banner}</div>}
         <div className="flex items-center gap-3 lg:col-span-3 lg:items-start lg:pt-5">
           <Mark className="h-5 md:hidden" />

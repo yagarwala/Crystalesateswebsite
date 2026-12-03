@@ -14,7 +14,7 @@ export default function LandTransactions() {
         <Link href="/experience/" className="link-quiet inline-flex items-center gap-2 pb-1 text-[0.88rem] text-patina">
           <span aria-hidden>←</span> All affiliated experience
         </Link>
-        <header className="mt-5 grid items-start gap-8 lg:mt-6 lg:grid-cols-12 lg:gap-10">
+        <header className="mt-5 grid items-start gap-8 lg:mt-6 lg:grid-cols-12 lg:gap-7">
           <div className="lg:col-span-7">
             <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
               <span className="experience-pill">Land Transactions</span>
@@ -40,7 +40,7 @@ export default function LandTransactions() {
       </div>
       <div className="space-y-10 pb-8 lg:space-y-14">
         {LAND_STUDIES.map((study, index) => (
-          <section id={study.id} key={study.id} className={`${wrap} scroll-mt-28 grid items-center gap-8 lg:grid-cols-12 lg:gap-12`}>
+          <section id={study.id} key={study.id} className={`${wrap} scroll-mt-28 grid items-center gap-8 lg:grid-cols-12 lg:gap-8`}>
             <figure className={index % 2 === 1 ? "lg:col-span-6 lg:col-start-7 lg:row-start-1" : "lg:col-span-6"}>
               <ExperiencePicture
                 image={study.image}
@@ -71,7 +71,7 @@ export default function LandTransactions() {
           </section>
         ))}
       </div>
-      <section className={`${wrap} border-t border-patina/15 py-12`}>
+      <section className={`${wrap} border-t border-patina/15 py-8`}>
         <h2 className="font-display text-[clamp(1.7rem,3vw,2.3rem)] font-light text-patina">What this brings to Crystal Estates</h2>
         <p className="mt-4 max-w-2xl text-[1.02rem] leading-[1.8] text-ink/78">
           Land is where every project begins. Oliver's experience finding off-market property, earning an owner's trust and closing cleanly is the foundation of our acquisitions in California.

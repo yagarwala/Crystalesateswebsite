@@ -28,9 +28,9 @@ export const EXPERIENCE_IMAGES = {
   "crystal-manor-card": {
     "src": "/images/experience/crystal-manor-card.webp",
     "avif": "/images/experience/crystal-manor-card.avif",
-    "width": 800,
-    "height": 1000,
-    "bytes": 74908
+    "width": 1200,
+    "height": 900,
+    "bytes": 89636
   },
   "crystal-manor-brochure-1": {
     "src": "/images/experience/crystal-manor-brochure-1.webp",
@@ -77,9 +77,9 @@ export const EXPERIENCE_IMAGES = {
   "summers-orchid-nirvana-card": {
     "src": "/images/experience/summers-orchid-nirvana-card.webp",
     "avif": "/images/experience/summers-orchid-nirvana-card.avif",
-    "width": 496,
+    "width": 827,
     "height": 620,
-    "bytes": 37824
+    "bytes": 80746
   },
   "divine-serenity-hero": {
     "src": "/images/experience/divine-serenity-hero.webp",
@@ -98,9 +98,9 @@ export const EXPERIENCE_IMAGES = {
   "divine-serenity-card": {
     "src": "/images/experience/divine-serenity-card.webp",
     "avif": "/images/experience/divine-serenity-card.avif",
-    "width": 800,
-    "height": 1000,
-    "bytes": 142646
+    "width": 1200,
+    "height": 900,
+    "bytes": 116940
   },
   "divine-serenity-brochure-1": {
     "src": "/images/experience/divine-serenity-brochure-1.webp",
@@ -126,9 +126,9 @@ export const EXPERIENCE_IMAGES = {
   "clancy-global-card": {
     "src": "/images/experience/clancy-global-card.webp",
     "avif": "/images/experience/clancy-global-card.avif",
-    "width": 800,
-    "height": 1000,
-    "bytes": 52598
+    "width": 1200,
+    "height": 900,
+    "bytes": 62934
   },
   "digital-twin": {
     "src": "/images/experience/digital-twin.webp",
@@ -136,34 +136,6 @@ export const EXPERIENCE_IMAGES = {
     "width": 576,
     "height": 347,
     "bytes": 40248
-  },
-  "alt-drx-hero": {
-    "src": "/images/experience/alt-drx-hero.webp",
-    "avif": "/images/experience/alt-drx-hero.avif",
-    "width": 1600,
-    "height": 763,
-    "bytes": 61190,
-    "srcSet": "/images/experience/alt-drx-hero-800.webp 800w, /images/experience/alt-drx-hero.webp 1600w",
-    "avifSrcSet": "/images/experience/alt-drx-hero-800.avif 800w, /images/experience/alt-drx-hero.avif 1600w",
-    "small": {
-      "width": 800,
-      "height": 382,
-      "bytes": 28142
-    }
-  },
-  "alt-drx-card": {
-    "src": "/images/experience/alt-drx-card.webp",
-    "avif": "/images/experience/alt-drx-card.avif",
-    "width": 1200,
-    "height": 800,
-    "bytes": 41768
-  },
-  "alt-drx-listings": {
-    "src": "/images/experience/alt-drx-listings.webp",
-    "avif": "/images/experience/alt-drx-listings.avif",
-    "width": 1200,
-    "height": 275,
-    "bytes": 35380
   },
   "land-southwest-florida": {
     "src": "/images/experience/land-southwest-florida.webp",
@@ -175,9 +147,9 @@ export const EXPERIENCE_IMAGES = {
   "land-southwest-florida-card": {
     "src": "/images/experience/land-southwest-florida-card.webp",
     "avif": "/images/experience/land-southwest-florida-card.avif",
-    "width": 494,
+    "width": 824,
     "height": 618,
-    "bytes": 73616
+    "bytes": 128048
   },
   "land-chicago": {
     "src": "/images/experience/land-chicago.webp",
@@ -189,9 +161,9 @@ export const EXPERIENCE_IMAGES = {
   "land-chicago-card": {
     "src": "/images/experience/land-chicago-card.webp",
     "avif": "/images/experience/land-chicago-card.avif",
-    "width": 714,
-    "height": 893,
-    "bytes": 129942
+    "width": 854,
+    "height": 641,
+    "bytes": 133080
   },
   "land-upstate-south-carolina": {
     "src": "/images/experience/land-upstate-south-carolina.webp",
@@ -203,9 +175,9 @@ export const EXPERIENCE_IMAGES = {
   "land-upstate-south-carolina-card": {
     "src": "/images/experience/land-upstate-south-carolina-card.webp",
     "avif": "/images/experience/land-upstate-south-carolina-card.avif",
-    "width": 646,
+    "width": 1077,
     "height": 808,
-    "bytes": 152170
+    "bytes": 173250
   },
   "summers-site-plan": {
     "src": "/images/experience/summers-site-plan.webp",
@@ -249,20 +221,6 @@ export const EXPERIENCE_IMAGES = {
       "bytes": 58142
     }
   },
-  "clancy-mep-hvac": {
-    "src": "/images/experience/clancy-mep-hvac.webp",
-    "avif": "/images/experience/clancy-mep-hvac.avif",
-    "width": 1400,
-    "height": 578,
-    "bytes": 48090
-  },
-  "clancy-mep-plumbing": {
-    "src": "/images/experience/clancy-mep-plumbing.webp",
-    "avif": "/images/experience/clancy-mep-plumbing.avif",
-    "width": 1400,
-    "height": 602,
-    "bytes": 42864
-  },
   "goyal-co": {
     "src": "/images/experience/logos/goyal-co.webp",
     "avif": "/images/experience/logos/goyal-co.avif",
@@ -281,11 +239,6 @@ export const EXPERIENCE_IMAGES = {
     "src": "/images/experience/logos/clancy-global.svg",
     "width": 66,
     "height": 66
-  },
-  "alt-drx-logo": {
-    "src": "/images/experience/logos/alt-drx.svg",
-    "width": 1160,
-    "height": 178
   },
   "divine-serenity-wordmark": {
     "src": "/images/experience/logos/divine-serenity-wordmark.svg",

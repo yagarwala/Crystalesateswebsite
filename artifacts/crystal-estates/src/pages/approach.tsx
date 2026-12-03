@@ -63,7 +63,7 @@ export default function Approach() {
       />
 
       <section className="on-ivory bg-ivory">
-        <div className={`${wrap} grid gap-10 py-14 lg:grid-cols-12 lg:py-12`}>
+        <div className={`${wrap} grid gap-7 py-10 lg:grid-cols-12 lg:py-8`}>
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
               <StudyFigure
@@ -118,7 +118,7 @@ export default function Approach() {
       </section>
 
       <section className="bg-patina text-ivory">
-        <div className={`${wrap} grid gap-12 py-14 lg:grid-cols-12 lg:py-12`}>
+        <div className={`${wrap} grid gap-8 py-10 lg:grid-cols-12 lg:py-8`}>
           <h2 className="font-display text-[clamp(2rem,4.2vw,3.4rem)] font-light leading-[1.08] lg:col-span-6">
             If this way of working resonates, we welcome an introduction.
           </h2>

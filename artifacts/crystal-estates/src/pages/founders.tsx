@@ -17,14 +17,14 @@ export default function Founders() {
         }
       />
       <section className="on-ivory bg-ivory">
-        <div className={`${wrap} py-14 lg:py-12`}>
+        <div className={`${wrap} py-10 lg:py-8`}>
           <FounderProfile f={FOUNDERS[0]} index={0} />
           <DrawLine className="my-14 lg:my-20" />
           <FounderProfile f={FOUNDERS[1]} index={1} />
         </div>
       </section>
       <section className="on-ivory bg-sand">
-        <div className={`${wrap} grid gap-12 py-14 lg:grid-cols-12 lg:py-12`}>
+        <div className={`${wrap} grid gap-8 py-10 lg:grid-cols-12 lg:py-8`}>
           <Rise className="lg:col-span-8">
             <p className="eyebrow text-gold-deep">A shared standard</p>
             <p className="mt-8 text-balance font-display text-[clamp(2rem,4.6vw,3.8rem)] font-light leading-[1.12] text-patina">

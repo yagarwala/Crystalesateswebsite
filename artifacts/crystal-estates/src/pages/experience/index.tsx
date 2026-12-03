@@ -15,7 +15,7 @@ export default function ExperienceIndex() {
   useSeo("experience");
   const [filter, setFilter] = useState<ExperienceFilter>("All");
   const cards = useMemo(
-    () => (filter === "All" ? EXPERIENCE_CARDS : EXPERIENCE_CARDS.filter((card) => card.tag === filter)),
+    () => (filter === "All" ? EXPERIENCE_CARDS : EXPERIENCE_CARDS.filter((card) => card.filter === filter)),
     [filter],
   );
 
@@ -30,13 +30,13 @@ export default function ExperienceIndex() {
           <p className="mt-5 font-display text-[clamp(1.5rem,2.6vw,2.2rem)] font-light italic text-sand">
             The ground we build from.
           </p>
-          <p className="mt-8 max-w-2xl text-[1.05rem] leading-[1.75] text-ivory/78">
-            Crystal Estates is a design-led California real estate development company. Its founders, Yuvraj Agarwala and Oliver Spina, bring experience from family residential developments in India and Tanzania, land transactions across the United States, construction technology and proptech. Each project shown here belongs to the company named on it. Together they shape how we acquire land, plan with partners and design for lasting ownership.
+          <p className="mt-5 max-w-2xl text-[1.05rem] leading-[1.75] text-ivory/78">
+            Crystal Estates is a design-led California real estate development company. Its founders, Yuvraj Agarwala and Oliver Spina, bring experience from family residential developments in India and Tanzania, land transactions across the United States, and construction technology. Each project shown here belongs to the company named on it. Together they shape how we acquire land, plan with partners and design for lasting ownership.
           </p>
         </div>
       </section>
       <section className="on-ivory bg-ivory">
-        <div className={`${wrap} py-12 lg:py-16`}>
+        <div className={`${wrap} py-8 lg:py-11`}>
           <div role="group" aria-label="Filter affiliated experience" className="flex flex-wrap gap-2">
             {EXPERIENCE_FILTERS.map((item) => {
               const pressed = filter === item;

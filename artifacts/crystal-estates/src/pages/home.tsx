@@ -72,7 +72,7 @@ export default function Home() {
 
       {/* INTRO */}
       <section className="on-ivory bg-ivory">
-        <div className={`${wrap} grid gap-8 py-14 lg:grid-cols-12 lg:py-14`}>
+        <div className={`${wrap} grid gap-8 py-10 lg:grid-cols-12 lg:py-10`}>
           <Rise className="lg:col-span-7">
             <h2 className="text-balance font-display text-[clamp(2.2rem,5vw,4.4rem)] font-light leading-[1.05] text-patina">
               The spaces we inhabit shape the lives we live.
@@ -95,7 +95,7 @@ export default function Home() {
       </section>
 
       <section className="on-ivory overflow-hidden bg-ivory" aria-labelledby="experience-heading">
-        <div className={`${wrap} border-t border-patina/10 pt-10 lg:pt-14`}>
+        <div className={`${wrap} border-t border-patina/10 pt-10 lg:pt-10`}>
           <p className="eyebrow text-gold-deep">Affiliated Experience</p>
           <h2 id="experience-heading" className="mt-3 font-display text-[clamp(1.7rem,2.35vw,2.35rem)] font-light leading-[1.1] text-patina lg:whitespace-nowrap">
             Experience behind every place we create.
@@ -107,7 +107,7 @@ export default function Home() {
         <div className="mt-5 lg:mt-6">
           <ExperienceCarousel />
         </div>
-        <div className={`${wrap} pb-20 pt-8 lg:pb-16`}>
+        <div className={`${wrap} pb-14 pt-8 lg:pb-11`}>
           <Link href="/experience/" className="link-quiet inline-flex items-center gap-2 pb-1 text-[0.95rem] text-patina">
             View affiliated experience <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden />
           </Link>
@@ -117,14 +117,14 @@ export default function Home() {
 
       {/* BRAND MOMENT */}
       <section className="on-ivory bg-sand" aria-labelledby="mark-heading">
-        <div className={`${wrap} grid gap-10 py-14 lg:grid-cols-12 lg:items-end lg:gap-12 lg:py-12`}>
+        <div className={`${wrap} grid gap-7 py-10 lg:grid-cols-12 lg:items-end lg:gap-8 lg:py-8`}>
           <WallSign className="lg:col-span-8" />
-          <div className="lg:col-span-4 lg:pb-14">
+          <div className="lg:col-span-4 lg:pb-10">
             <Rise>
               <h2 id="mark-heading" className="font-display text-[clamp(1.9rem,3vw,2.6rem)] font-light leading-[1.1] text-patina">
                 A mark cut like stone.
               </h2>
-              <p className="mt-6 text-[1rem] leading-[1.8] text-ink/75">
+              <p className="mt-4 text-[1rem] leading-[1.8] text-ink/75">
                 The crystalline C is made of facets that only hold together because each edge is exact. That is the standard for every place we make: precise where it matters, warm where you live, and always shaped by its setting.
               </p>
             </Rise>
@@ -133,20 +133,20 @@ export default function Home() {
       </section>
 
       <section className="on-ivory bg-ivory" aria-labelledby="themes-heading">
-        <div className={`${wrap} py-14 lg:py-12`}>
+        <div className={`${wrap} py-10 lg:py-8`}>
           <ThemeSelector />
         </div>
       </section>
 
       {/* VISION */}
       <section className="bg-patina text-ivory" aria-labelledby="vision-heading">
-        <div className={`${wrap} pt-24 lg:pt-20`}>
+        <div className={`${wrap} pt-24 lg:pt-14`}>
           <ElevationDrawing className="w-full max-w-5xl" />
         </div>
-        <div className={`${wrap} grid gap-12 pb-8 pt-16 lg:grid-cols-12 lg:pb-10 lg:pt-20`}>
+        <div className={`${wrap} grid gap-8 pb-8 pt-11 lg:grid-cols-12 lg:pb-10 lg:pt-14`}>
           <Rise className="lg:col-span-5">
             <p className="eyebrow text-gold">What we develop</p>
-            <h2 id="vision-heading" className="mt-6 font-display text-[clamp(2.6rem,6vw,5rem)] font-light leading-none">
+            <h2 id="vision-heading" className="mt-4 font-display text-[clamp(2.6rem,6vw,5rem)] font-light leading-none">
               From a single home to a community.
             </h2>
           </Rise>
@@ -182,11 +182,11 @@ export default function Home() {
 
       {/* FOUNDERS */}
       <section className="on-ivory bg-ivory" aria-labelledby="founders-heading">
-        <div className={`${wrap} py-14 lg:py-12`}>
+        <div className={`${wrap} py-10 lg:py-8`}>
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <Rise>
               <p className="eyebrow text-gold-deep">Founders</p>
-              <h2 id="founders-heading" className="mt-6 font-display text-[clamp(2.2rem,4.6vw,3.8rem)] font-light leading-[1.05] text-patina">
+              <h2 id="founders-heading" className="mt-4 font-display text-[clamp(2.2rem,4.6vw,3.8rem)] font-light leading-[1.05] text-patina">
                 The founders.
               </h2>
             </Rise>
@@ -195,7 +195,7 @@ export default function Home() {
             </Link>
           </div>
           <DrawLine className="mt-6" />
-          <div className="mt-6 grid items-start gap-8 md:grid-cols-2 md:gap-12">
+          <div className="mt-6 grid items-start gap-8 md:grid-cols-2 md:gap-8">
             {FOUNDERS.map((f) => (
               <article key={f.id} className="flex items-start gap-4" data-testid={`card-home-founder-${f.id}`}>
                 <div className="w-28 shrink-0 sm:w-32">
@@ -214,10 +214,10 @@ export default function Home() {
 
       {/* PARTNERS */}
       <section className="on-ivory bg-sand" aria-labelledby="partners-heading">
-        <div className={`${wrap} grid gap-8 py-14 lg:grid-cols-12 lg:py-12`}>
+        <div className={`${wrap} grid gap-8 py-10 lg:grid-cols-12 lg:py-8`}>
           <Rise className="lg:col-span-4">
             <p className="eyebrow text-gold-deep">{PARTNER_OVERVIEW.name}</p>
-            <h2 id="partners-heading" className="mt-6 font-display text-[clamp(2.2rem,4.4vw,3.6rem)] font-light leading-[1.05] text-patina">
+            <h2 id="partners-heading" className="mt-4 font-display text-[clamp(2.2rem,4.4vw,3.6rem)] font-light leading-[1.05] text-patina">
               Good places begin with good conversations.
             </h2>
           </Rise>
@@ -228,7 +228,7 @@ export default function Home() {
                 <Link
                   href={partner.ctaHref}
                   data-testid={`link-partner-${partner.name.toLowerCase().replaceAll(" ", "-")}`}
-                  className="group grid gap-3 py-8 transition-colors duration-500 hover:bg-ivory/50 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-8 sm:px-4"
+                  className="group grid gap-3 py-6 transition-colors duration-500 hover:bg-ivory/50 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-6 sm:px-4"
                 >
                   <span>
                     <span className="block font-display text-[1.6rem] leading-tight text-patina sm:text-[1.9rem]">{partner.name}</span>
@@ -258,7 +258,7 @@ export default function Home() {
 
       {/* PRIVATE ACCESS */}
       <section className="on-ivory bg-ivory">
-        <div className={`${wrap} grid items-center gap-8 py-14 lg:grid-cols-12 lg:py-12`}>
+        <div className={`${wrap} grid items-center gap-8 py-10 lg:grid-cols-12 lg:py-8`}>
           <StudyFigure
             src={brand("cedar-garden-gate.webp")}
             alt="A cedar garden gate opens through a limestone wall beneath mature trees"
@@ -268,13 +268,13 @@ export default function Home() {
           />
           <Rise className="lg:col-span-6 lg:col-start-7">
             <p className="eyebrow text-gold-deep">Private Access</p>
-            <h2 className="mt-6 font-display text-[clamp(2.2rem,4.6vw,3.8rem)] font-light leading-[1.05] text-patina">
+            <h2 className="mt-4 font-display text-[clamp(2.2rem,4.6vw,3.8rem)] font-light leading-[1.05] text-patina">
               Privately introduced. Thoughtfully released.
             </h2>
-            <p className="mt-8 max-w-lg text-[1.05rem] leading-[1.8] text-ink/75">
+            <p className="mt-5 max-w-lg text-[1.05rem] leading-[1.8] text-ink/75">
               We introduce residences personally and release them with care, rather than through broad public marketing.
             </p>
-            <div className="mt-10">
+            <div className="mt-7">
               <ArrowLink href="/private-access/" testId="link-home-private-access">
                 Request Private Access
               </ArrowLink>

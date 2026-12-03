@@ -26,7 +26,6 @@ const routes = [
   ["/experience/summers-orchid-nirvana/", "experience/summers-orchid-nirvana/index.html"],
   ["/experience/divine-serenity/", "experience/divine-serenity/index.html"],
   ["/experience/clancy-global/", "experience/clancy-global/index.html"],
-  ["/experience/alt-drx/", "experience/alt-drx/index.html"],
   ["/experience/land-transactions/", "experience/land-transactions/index.html"],
   ["/__crystal_static_not_found__/", "404.html"],
 ];

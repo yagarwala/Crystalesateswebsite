@@ -115,7 +115,7 @@ try {
           null,
           { timeout: 1000 },
         );
-        assert.ok(publicText.includes("Yuvraj brings experience across real estate, construction technology and development strategy. His work spans Clancy Global, real estate investment platform ALT DRX, and his family’s real estate business in India, where he has contributed to structuring acquisitions and development joint ventures."));
+        assert.ok(publicText.includes("Residential developments in India and Tanzania, land transactions across the United States, and the technology that shapes how buildings are planned and delivered."));
       }
       if (route === "/founders/") {
         const founderCards = page.locator('main [data-testid^="card-founder-"]');
@@ -124,7 +124,7 @@ try {
         assert.ok((await page.getByTestId("card-founder-yuvraj").innerText()).includes("01 · Co-founder"));
         assert.ok((await page.getByTestId("card-founder-oliver").innerText()).includes("02 · Co-founder"));
         assert.equal(await page.getByTestId("link-linkedin-yuvraj").getAttribute("href"), "https://www.linkedin.com/in/yuvraj-agarwala-b376572a5/");
-        assert.ok(publicText.includes("Yuvraj’s experience spans construction technology, real estate investment and development strategy. At Clancy Global, a construction technology firm, he worked directly with the founder across business strategy, financial modelling, valuations and investor research. At ALT DRX, a fractional real estate investment platform, he contributed to growth initiatives and explored financing partnerships with financial institutions. Through his family’s real estate business in India, he has worked on structuring property acquisitions and development joint ventures. He brings this perspective to Crystal Estates with a focus on thoughtful development, disciplined commercial decisions and lasting partnerships."));
+        assert.ok(publicText.includes("Yuvraj's experience spans construction technology, real estate investment and development strategy. At Clancy Global, a BIM and engineering consultancy, he worked as founder's associate across business strategy, financial modeling and the implementation of construction technology, and built a 400,000 sq ft digital twin himself. Through his family's real estate business in India, he has worked on property acquisitions and development joint ventures. He brings this perspective to Crystal Estates with a focus on thoughtful development, disciplined commercial decisions and lasting partnerships."));
       } else if (route !== "/") {
         assert.equal(
           await page.locator("header").evaluate((el) => getComputedStyle(el).backgroundColor),

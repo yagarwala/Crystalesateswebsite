@@ -40,7 +40,7 @@ export default function Contact() {
         }
       />
       <section className="on-ivory bg-ivory">
-        <div className={`${wrap} grid gap-10 py-14 lg:grid-cols-12 lg:py-12`}>
+        <div className={`${wrap} grid gap-7 py-10 lg:grid-cols-12 lg:py-8`}>
           <div className="lg:col-span-5">
             <div key={purpose} className="page-in" aria-live="polite">
               <p className="eyebrow text-gold-deep">{touched ? p.label : "Your introduction"}</p>

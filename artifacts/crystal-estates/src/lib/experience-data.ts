@@ -8,16 +8,15 @@ export const FOOTNOTE_FULL =
 export type CountryCode = "in" | "tz" | "us";
 export type ExperienceTag =
   | "Residential Development"
+  | "Residential & Commercial Development"
   | "Land Transactions"
-  | "Construction Technology"
-  | "PropTech";
+  | "Construction Technology";
 
 export const EXPERIENCE_FILTERS = [
   "All",
   "Residential Development",
   "Land Transactions",
   "Construction Technology",
-  "PropTech",
 ] as const;
 
 export type ExperienceFilter = (typeof EXPERIENCE_FILTERS)[number];
@@ -26,11 +25,14 @@ export type ExperienceCard = {
   slug: string;
   order: number;
   tag: ExperienceTag;
+  filter: Exclude<ExperienceFilter, "All">;
   country: CountryCode;
   location: string;
   name: string;
   roleLine: string;
   fact: string;
+  revenue?: string;
+  focus: string;
   image: ExperienceImage;
   alt: string;
   href: string;
@@ -42,12 +44,15 @@ export const EXPERIENCE_CARDS: ExperienceCard[] = [
   {
     slug: "crystal-manor",
     order: 1,
-    tag: "Residential Development",
+    tag: "Residential & Commercial Development",
+    filter: "Residential Development",
     country: "in",
     location: "Guwahati, Northeast India",
     name: "Crystal Manor",
     roleLine: "Family development · Yuvraj Agarwala",
     fact: "32 four-bedroom residences and 22 penthouses · Sold out",
+    revenue: "Est. project revenue $75M",
+    focus: "left center",
     image: img["crystal-manor-card"],
     alt: "Crystal Manor, a cream residential tower with a copper mansard roof at sunset, Guwahati",
     href: "/experience/crystal-manor/",
@@ -56,11 +61,14 @@ export const EXPERIENCE_CARDS: ExperienceCard[] = [
     slug: "summers-orchid-nirvana",
     order: 2,
     tag: "Residential Development",
+    filter: "Residential Development",
     country: "in",
     location: "Bengaluru, India (Silicon Valley of India)",
     name: "Summers @ Orchid Nirvana",
     roleLine: "Joint development with Goyal & Co · Yuvraj Agarwala",
     fact: "14 acres · Plotted community",
+    revenue: "Est. annualized revenue $110M",
+    focus: "center",
     image: img["summers-orchid-nirvana-card"],
     alt: "Summers @ Orchid Nirvana, a plotted residential community in Devanahalli, Bengaluru",
     href: "/experience/summers-orchid-nirvana/",
@@ -69,11 +77,13 @@ export const EXPERIENCE_CARDS: ExperienceCard[] = [
     slug: "land-southwest-florida",
     order: 3,
     tag: "Land Transactions",
+    filter: "Land Transactions",
     country: "us",
     location: "Southwest Florida",
     name: "Waterfront land, Southwest Florida",
     roleLine: "Oliver Spina",
     fact: "0.5 acres · $155,000",
+    focus: "center",
     image: img["land-southwest-florida-card"],
     alt: "Aerial view of a waterfront lot between homes in Southwest Florida",
     href: "/experience/land-transactions/#southwest-florida",
@@ -82,11 +92,13 @@ export const EXPERIENCE_CARDS: ExperienceCard[] = [
     slug: "clancy-global",
     order: 4,
     tag: "Construction Technology",
+    filter: "Construction Technology",
     country: "in",
     location: "Mumbai, India",
     name: "Clancy Global",
     roleLine: "Founder's associate · Yuvraj Agarwala",
     fact: "A 400,000 sq ft digital twin",
+    focus: "center",
     image: img["clancy-global-card"],
     alt: "5D BIM simulation of a building with schedule and cost dashboard, Clancy Global",
     href: "/experience/clancy-global/",
@@ -95,57 +107,51 @@ export const EXPERIENCE_CARDS: ExperienceCard[] = [
     slug: "divine-serenity",
     order: 5,
     tag: "Residential Development",
+    filter: "Residential Development",
     country: "tz",
     location: "Dar es Salaam, Tanzania",
     name: "Divine Serenity",
     roleLine: "Family investment · Yuvraj Agarwala",
     fact: "136 beachside residences in Masaki",
+    revenue: "Est. project revenue $52M",
+    focus: "center",
     image: img["divine-serenity-card"],
-    alt: "Divine Serenity residences in Masaki, Dar es Salaam",
+    alt: "Front elevation of Divine Serenity, a beachside residential building in Masaki, Dar es Salaam",
     href: "/experience/divine-serenity/",
   },
   {
     slug: "land-chicago",
     order: 6,
     tag: "Land Transactions",
+    filter: "Land Transactions",
     country: "us",
     location: "Chicago, Illinois",
     name: "Infill land, Chicago",
     roleLine: "Oliver Spina",
     fact: "0.6 acres · $50,000",
+    focus: "center 55%",
     image: img["land-chicago-card"],
     alt: "Vacant infill lot between brick and greystone buildings in Chicago",
     href: "/experience/land-transactions/#chicago",
   },
   {
-    slug: "alt-drx",
-    order: 7,
-    tag: "PropTech",
-    country: "in",
-    location: "Bengaluru, India",
-    name: "ALT DRX",
-    roleLine: "Yuvraj Agarwala",
-    fact: "Real estate ownership, one square foot at a time",
-    image: img["alt-drx-card"],
-    alt: "ALT DRX platform homepage",
-    href: "/experience/alt-drx/",
-  },
-  {
     slug: "land-upstate-south-carolina",
-    order: 8,
+    order: 7,
     tag: "Land Transactions",
+    filter: "Land Transactions",
     country: "us",
     location: "Upstate South Carolina",
     name: "Residential land, Upstate South Carolina",
     roleLine: "Oliver Spina",
     fact: "1.2 acres · $75,000",
+    focus: "center",
     image: img["land-upstate-south-carolina-card"],
     alt: "Aerial view of a wooded residential lot in an Upstate South Carolina cul-de-sac",
     href: "/experience/land-transactions/#upstate-south-carolina",
   },
 ];
 
-export type Fact = { label: string; value: string };
+export type Fact = { label: string; value: string } | { line: string };
 export type NamedLink = { label: string; href: string; external?: boolean };
 export type CaptionImage = { image: ExperienceImage; alt: string };
 
@@ -174,13 +180,12 @@ export type ProjectDetail = {
   brings: string;
   amenities?: string[];
   features?: string[];
-  capabilities?: { heading: string; items: string[] };
+  capabilities?: { heading: string; rows: [string, string][] };
   gallery?: CaptionImage[];
   youtube?: boolean;
   brochure?: BrochureBlock;
   documents?: { href: string; label: string; sizeLabel: string }[];
   links: NamedLink[];
-  browserFrame?: boolean;
 };
 
 export const PROJECTS: Record<string, ProjectDetail> = {
@@ -188,7 +193,7 @@ export const PROJECTS: Record<string, ProjectDetail> = {
     slug: "crystal-manor",
     hero: img["crystal-manor-hero"],
     heroAlt: "Crystal Manor at sunset, a cream residential tower with a copper mansard roof and rooftop trees, Guwahati",
-    tag: "Residential Development",
+    tag: "Residential & Commercial Development",
     country: "in",
     location: "Guwahati, Northeast India",
     name: "Crystal Manor",
@@ -202,6 +207,7 @@ export const PROJECTS: Record<string, ProjectDetail> = {
       { label: "Four-bedroom sizes", value: "About 2,300 to 2,800 sq ft" },
       { label: "Site", value: "1.4 acres" },
       { label: "Status", value: "Sold out" },
+      { line: "Est. project revenue $75M" },
       { label: "Estimated project revenue", value: "$75 million" },
       { label: "Registration", value: "RERAA KM 77 OF 2022-2023" },
     ],
@@ -210,6 +216,9 @@ export const PROJECTS: Record<string, ProjectDetail> = {
     brings:
       "A working understanding of how apartments, condominiums and penthouses are planned, built and sold at a high standard: structure, building services, shared amenities and the care of a building after handover. It informs the apartment and condominium residences we develop in California.",
     amenities: [
+      "Podium clubhouse",
+      "Open terraces facing four directions",
+      "Landscaped grounds",
       "Temperature-controlled pool with Jacuzzi",
       "Spa and steam room",
       "Gym",
@@ -221,7 +230,6 @@ export const PROJECTS: Record<string, ProjectDetail> = {
       "Cafeteria",
       "Yoga and meditation deck",
       "Pool party deck",
-      "Four open terraces",
       "Children's pool and play area",
       "Rainwater harvesting and water treatment",
     ],
@@ -261,6 +269,7 @@ export const PROJECTS: Record<string, ProjectDetail> = {
       { label: "Format", value: "Plotted residential community" },
       { label: "Launch", value: "April 2026" },
       { label: "Completion", value: "2031" },
+      { line: "Est. annualized revenue $110M" },
       { label: "Estimated annualized project revenue", value: "$110 million" },
       { label: "Registration", value: "PRM/KA/RERA/1250/303/PR/310326/008559" },
     ],
@@ -329,6 +338,7 @@ export const PROJECTS: Record<string, ProjectDetail> = {
       { label: "Developer", value: "Divine Steels Limited (Navdurga Group)" },
       { label: "Location", value: "Haile Selassie Road, Masaki, Dar es Salaam, Tanzania" },
       { label: "Residences", value: "136" },
+      { line: "Est. project revenue — $52 million" },
       { label: "Configurations", value: "Two- and three-bedroom residences, duplexes and penthouses" },
       { label: "Family connection", value: "Investment by Yuvraj's family" },
     ],
@@ -389,50 +399,23 @@ export const PROJECTS: Record<string, ProjectDetail> = {
       "A strong foothold in construction technology. Digital twins and BIM coordination let us test cost, schedule and design on screen before construction begins, and prefabricated and offsite components raise quality and shorten build time where they suit the design. We plan with these tools from the first sketch.",
     capabilities: {
       heading: "What a digital twin enables",
-      items: [
-        "Bills of materials (BOM) co-generated from the model and kept current with every change",
-        "Bills of quantities (BOQ) from 3D quantity take-offs, linked to the schedule and to billing",
-        "In-model clash detection, including sleeves, supports and cut-outs, resolved before construction",
-        "4D scheduling: quantities linked to the Gantt schedule, tracking planned against actual through to as-built",
-        "5D cost tracking against budget, with a forecast at completion",
-        "Two-way site-to-model updates: one source of truth, with geo-located comments and issues raised directly from the model",
-        "Environmental simulations, including energy modeling, daylight, wind and thermal comfort",
-        "Facade simulations for performance and appearance",
-        "Predictive maintenance from an as-built digital twin connected to the building management system, planned across the asset's lifecycle",
-        "Prefab empowerment: tagged kits of parts fabricated offsite or in an on-site workshop from the model's bill of materials, with procurement, delivery and assembly coordinated",
+      rows: [
+        ["Bills of materials (BOM)", "Co-generated from the model and kept current with every change"],
+        ["Bills of quantities (BOQ)", "From 3D quantity take-offs, linked to the schedule and to billing"],
+        ["Clash detection", "In-model, including sleeves, supports and cut-outs, resolved before construction"],
+        ["4D scheduling", "Quantities linked to the Gantt schedule, tracking planned against actual through to as-built"],
+        ["5D cost tracking", "Against budget, with a forecast at completion"],
+        ["Two-way site-to-model updates", "One source of truth, with geo-located comments and issues raised directly from the model"],
+        ["Environmental simulations", "Energy modeling, daylight, wind and thermal comfort"],
+        ["Facade simulations", "For performance and appearance"],
+        ["Predictive maintenance", "From an as-built digital twin connected to the building management system, planned across the asset's lifecycle"],
+        ["Prefab empowerment", "Tagged kits of parts fabricated offsite or in an on-site workshop from the model's bill of materials, with procurement, delivery and assembly coordinated"],
       ],
     },
     gallery: [
       { image: img["digital-twin"], alt: "A building shown half rendered and half as a digital-twin wireframe" },
-      { image: img["clancy-mep-hvac"], alt: "Clancy Global HVAC digital model, with air handling and exhaust systems" },
-      { image: img["clancy-mep-plumbing"], alt: "Clancy Global plumbing digital model, with water, waste and rainwater systems" },
     ],
     links: [{ label: "Visit Clancy Global", href: "https://clancy-global.com/", external: true }],
-  },
-  "alt-drx": {
-    slug: "alt-drx",
-    hero: img["alt-drx-hero"],
-    heroAlt: "ALT DRX platform homepage",
-    tag: "PropTech",
-    country: "in",
-    location: "Bengaluru, India",
-    name: "ALT DRX",
-    subtitle: "Fractional, tokenized real estate ownership",
-    overview:
-      "ALT DRX is a Bengaluru-based digital real estate platform that lets people own real estate one square foot at a time, from about ₹10,000. Each square foot is held as a tokenized digital asset. According to its website, the platform has been admitted to the IFSCA regulatory sandbox at GIFT City, India, and is licensed as a token service provider by the Qatar Financial Centre.",
-    facts: [
-      { label: "Company", value: "ALT DRX" },
-      { label: "Headquarters", value: "Bengaluru, India" },
-      { label: "Focus", value: "Fractional and tokenized real estate ownership" },
-      { label: "Yuvraj's work", value: "Growth and financing partnerships" },
-    ],
-    mark: { kind: "logo", image: img["alt-drx-logo"], alt: "ALT DRX", caption: "Courtesy of ALT DRX" },
-    role: "Yuvraj worked on growth initiatives and explored financing partnerships with banks and other financial institutions, gaining direct exposure to how fractional ownership and tokenized real estate are structured and financed.",
-    brings:
-      "Fluency in how modern real estate is financed, divided and held: fractional ownership, tokenization and lender structures. It helps us shape ownership that is simpler and more transparent for the people who live in our homes.",
-    gallery: [{ image: img["alt-drx-listings"], alt: "ALT DRX listings view" }],
-    browserFrame: true,
-    links: [{ label: "Visit ALT DRX", href: "https://www.altdrx.com/", external: true }],
   },
 };
 
@@ -442,7 +425,6 @@ export const PROJECT_ORDER = [
   "land-transactions",
   "clancy-global",
   "divine-serenity",
-  "alt-drx",
 ] as const;
 
 export type ProjectSlug = (typeof PROJECT_ORDER)[number];
@@ -453,7 +435,6 @@ export const PROJECT_NAV: { slug: ProjectSlug; href: string; name: string }[] = 
   { slug: "land-transactions", href: "/experience/land-transactions/", name: "Land Transactions" },
   { slug: "clancy-global", href: "/experience/clancy-global/", name: "Clancy Global" },
   { slug: "divine-serenity", href: "/experience/divine-serenity/", name: "Divine Serenity" },
-  { slug: "alt-drx", href: "/experience/alt-drx/", name: "ALT DRX" },
 ];
 
 export function neighbors(slug: ProjectSlug) {

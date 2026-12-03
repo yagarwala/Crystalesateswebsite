@@ -21,7 +21,6 @@ const SEO_KEY: Record<string, SeoPageKey> = {
   "summers-orchid-nirvana": "experience-summers",
   "divine-serenity": "experience-divine",
   "clancy-global": "experience-clancy",
-  "alt-drx": "experience-alt-drx",
 };
 
 function Mark({ project }: { project: ProjectDetail }) {
@@ -47,6 +46,21 @@ function Mark({ project }: { project: ProjectDetail }) {
   );
 }
 
+function AmenityList({ items, className = "" }: { items: string[]; className?: string }) {
+  return (
+    <section className={className}>
+      <h2 className="font-display text-[clamp(1.7rem,3vw,2.3rem)] font-light text-patina">Amenities</h2>
+      <ul className="mt-4 columns-1 gap-x-8 sm:columns-2">
+        {items.map((item) => (
+          <li key={item} className="break-inside-avoid border-t border-patina/12 py-2 text-[0.92rem] text-ink/75">
+            {item}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export function ExperienceDetail({ project }: { project: ProjectDetail }) {
   useSeo(SEO_KEY[project.slug]);
   const { prev, next } = neighbors(project.slug as ProjectSlug);
@@ -56,7 +70,7 @@ export function ExperienceDetail({ project }: { project: ProjectDetail }) {
         <Link href="/experience/" className="link-quiet inline-flex items-center gap-2 pb-1 text-[0.88rem] text-patina">
           <span aria-hidden>←</span> All affiliated experience
         </Link>
-        <div className="mt-5 grid items-start gap-8 lg:mt-6 lg:grid-cols-12 lg:gap-10">
+        <div className="mt-5 grid items-start gap-8 lg:mt-6 lg:grid-cols-12 lg:gap-7">
           <header className="lg:col-span-7">
             <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
               <span className="experience-pill">{project.tag}</span>
@@ -82,37 +96,40 @@ export function ExperienceDetail({ project }: { project: ProjectDetail }) {
             )}
             <p className="mt-4 max-w-2xl text-[1rem] leading-[1.7] text-ink/80">{project.overview}</p>
             <dl className="mt-5 border-t border-patina/15">
-              {project.facts.map((fact) => (
-                <div key={fact.label} className="grid grid-cols-1 gap-1 border-b border-patina/15 py-2.5 sm:grid-cols-[9.5rem_1fr] sm:gap-4">
-                  <dt className="text-[0.72rem] uppercase tracking-[0.12em] text-ink/50">{fact.label}</dt>
-                  <dd className="text-[0.92rem] leading-snug text-ink">{fact.value}</dd>
-                </div>
-              ))}
+              {project.facts.map((fact) =>
+                "line" in fact ? (
+                  <div key={fact.line} className="border-b border-patina/15 py-2.5">
+                    <dd className="text-[0.92rem] leading-snug text-ink">{fact.line}</dd>
+                  </div>
+                ) : (
+                  <div key={fact.label} className="grid grid-cols-1 gap-1 border-b border-patina/15 py-2.5 sm:grid-cols-[9.5rem_1fr] sm:gap-4">
+                    <dt className="text-[0.72rem] uppercase tracking-[0.12em] text-ink/50">{fact.label}</dt>
+                    <dd className="text-[0.92rem] leading-snug text-ink">{fact.value}</dd>
+                  </div>
+                ),
+              )}
             </dl>
             <div className="mt-4">
               <Mark project={project} />
             </div>
           </header>
           <figure className="lg:col-span-5">
-            {project.browserFrame ? (
-              <div className="overflow-hidden border border-patina/15 bg-[#141416]">
-                <div className="flex items-center gap-2 border-b border-white/10 px-3 py-2" aria-hidden>
-                  <span className="h-1.5 w-1.5 rounded-full bg-gold/80" />
-                  <span className="h-1.5 w-1.5 rounded-full bg-ivory/30" />
-                  <span className="h-1.5 w-1.5 rounded-full bg-ivory/30" />
-                  <span className="ml-2 truncate text-[0.68rem] tracking-[0.04em] text-ivory/45">altdrx.com</span>
-                </div>
-                <ExperiencePicture image={project.hero} alt={project.heroAlt} eager sizes="(min-width: 1024px) 36vw, 100vw" className="aspect-[4/3] w-full object-top" />
-              </div>
-            ) : (
-              <ExperiencePicture image={project.hero} alt={project.heroAlt} eager sizes="(min-width: 1024px) 36vw, 100vw" className="aspect-[4/3] w-full" />
-            )}
+            <ExperiencePicture image={project.hero} alt={project.heroAlt} eager sizes="(min-width: 1024px) 36vw, 100vw" className="aspect-[4/3] w-full" />
           </figure>
         </div>
       </div>
 
       <div className={`${wrap} space-y-8 py-8 lg:space-y-10 lg:py-10`}>
-        {project.youtube && <YouTubeLite />}
+        {project.youtube && project.amenities ? (
+          <section className="grid items-start gap-6 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-5">
+              <YouTubeLite />
+            </div>
+            <AmenityList items={project.amenities} className="lg:col-span-7" />
+          </section>
+        ) : (
+          project.youtube && <YouTubeLite />
+        )}
         <div className="space-y-8 lg:space-y-10">
           <section>
             <h2 className="font-display text-[clamp(1.7rem,3vw,2.3rem)] font-light text-patina">Role</h2>
@@ -121,47 +138,53 @@ export function ExperienceDetail({ project }: { project: ProjectDetail }) {
 
           {project.gallery && project.gallery.length > 0 && (
             <ul className={`grid gap-4 ${project.gallery.length > 1 ? "sm:grid-cols-2" : ""}`}>
-              {project.gallery.map((shot) => (
-                <li key={shot.alt} className={project.gallery!.length === 3 && shot === project.gallery![0] ? "sm:col-span-2" : ""}>
-                  <figure className="bg-sand">
-                    <ExperiencePicture
-                      image={shot.image}
-                      alt={shot.alt}
-                      sizes="(min-width: 1024px) 40vw, 100vw"
-                      className="max-h-[32rem] w-full"
-                    />
-                  </figure>
-                </li>
-              ))}
+              {project.gallery.map((shot) => {
+                const native = shot.image.width <= 700;
+                return (
+                  <li key={shot.alt}>
+                    <figure>
+                      <ExperiencePicture
+                        image={shot.image}
+                        alt={shot.alt}
+                        sizes={native ? `${shot.image.width}px` : "(min-width: 1024px) 40vw, 100vw"}
+                        className={native ? "h-auto w-auto max-w-full" : "max-h-[32rem] w-full"}
+                      />
+                      {project.slug === "clancy-global" && (
+                        <figcaption className="mt-2 text-[0.75rem] text-ink/55">Courtesy of Clancy Global</figcaption>
+                      )}
+                    </figure>
+                  </li>
+                );
+              })}
             </ul>
           )}
 
           {project.capabilities && (
             <section>
               <h2 className="font-display text-[clamp(1.7rem,3vw,2.3rem)] font-light text-patina">{project.capabilities.heading}</h2>
-              <ul className="mt-5 space-y-3">
-                {project.capabilities.items.map((item) => (
-                  <li key={item} className="grid grid-cols-[0.7rem_1fr] gap-3 text-[0.98rem] leading-[1.7] text-ink/78">
-                    <span aria-hidden className="mt-[0.7em] h-px w-3 bg-gold-deep" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-5 overflow-x-auto">
+                <table className="w-full min-w-[36rem] border-collapse text-left">
+                  <caption className="sr-only">{project.capabilities.heading}</caption>
+                  <thead>
+                    <tr className="border-b border-patina/25 text-[0.72rem] uppercase tracking-[0.12em] text-ink/50">
+                      <th scope="col" className="w-[38%] py-2 pr-4 font-medium">Capability</th>
+                      <th scope="col" className="py-2 font-medium">What it means</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {project.capabilities.rows.map(([capability, meaning]) => (
+                      <tr key={capability} className="border-b border-patina/12 align-top">
+                        <th scope="row" className="py-2.5 pr-4 text-[0.92rem] font-medium text-patina">{capability}</th>
+                        <td className="py-2.5 text-[0.92rem] leading-snug text-ink/78">{meaning}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </section>
           )}
 
-          {project.amenities && (
-            <section>
-              <h2 className="font-display text-[clamp(1.7rem,3vw,2.3rem)] font-light text-patina">Amenities</h2>
-              <ul className="mt-5 columns-1 gap-x-10 sm:columns-2">
-                {project.amenities.map((item) => (
-                  <li key={item} className="break-inside-avoid border-t border-patina/12 py-2.5 text-[0.95rem] text-ink/75">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
+          {project.amenities && !project.youtube && <AmenityList items={project.amenities} />}
 
           {project.features && (
             <section>

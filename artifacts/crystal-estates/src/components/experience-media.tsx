@@ -13,6 +13,7 @@ export function ExperiencePicture({
   eager = false,
   sizes,
   fit = "cover",
+  objectPosition,
 }: {
   image: ExperienceImage;
   alt: string;
@@ -20,6 +21,7 @@ export function ExperiencePicture({
   eager?: boolean;
   sizes?: string;
   fit?: "cover" | "contain";
+  objectPosition?: string;
 }) {
   const src = `${BASE}${image.src}`;
   const srcSet = withBase(image.srcSet);
@@ -41,6 +43,7 @@ export function ExperiencePicture({
         decoding="async"
         fetchPriority={eager ? "high" : undefined}
         draggable={false}
+        style={objectPosition ? { objectPosition } : undefined}
         className={`${fit === "cover" ? "object-cover" : "object-contain"} ${className}`}
       />
     </picture>

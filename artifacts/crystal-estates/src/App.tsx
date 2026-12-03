@@ -17,7 +17,7 @@ import Contact from "@/pages/contact";
 import ExperienceIndex from "@/pages/experience/index";
 import LandTransactions from "@/pages/experience/land";
 import {
-  AltDrxPage,
+  AltDrxRedirect,
   ClancyGlobalPage,
   CrystalManorPage,
   DivineSerenityPage,
@@ -50,7 +50,7 @@ function Router() {
           <Route path="/experience/summers-orchid-nirvana" component={SummersPage} />
           <Route path="/experience/divine-serenity" component={DivineSerenityPage} />
           <Route path="/experience/clancy-global" component={ClancyGlobalPage} />
-          <Route path="/experience/alt-drx" component={AltDrxPage} />
+          <Route path="/experience/alt-drx" component={AltDrxRedirect} />
           <Route path="/experience/land-transactions" component={LandTransactions} />
           <Route component={NotFound} />
           </Switch>

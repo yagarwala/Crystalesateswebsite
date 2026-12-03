@@ -22,7 +22,7 @@ export default function PartnerDevelopment() {
         }
       />
       <section className="on-ivory bg-ivory">
-        <div className={`${wrap} grid gap-10 py-16 lg:grid-cols-12 lg:gap-12 lg:py-14`}>
+        <div className={`${wrap} grid gap-7 py-11 lg:grid-cols-12 lg:gap-8 lg:py-10`}>
           <div className="space-y-8 lg:col-span-5">
             <Rise>
               <DrawLine />

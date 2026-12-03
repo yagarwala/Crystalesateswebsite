@@ -69,7 +69,7 @@ export function FounderProfile({ f, index }: { f: Founder; index: number }) {
   const [more, setMore] = useState(false);
   const first = f.name.split(" ")[0];
   return (
-    <article aria-labelledby={`name-${f.id}`} data-testid={`card-founder-${f.id}`} className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+    <article aria-labelledby={`name-${f.id}`} data-testid={`card-founder-${f.id}`} className="grid gap-7 lg:grid-cols-12 lg:gap-8">
       <div className={`lg:col-span-5 ${index === 1 ? "lg:order-2 lg:col-start-8" : ""}`}>
         <Portrait f={f} className="lg:max-w-[460px]" />
         <p className="mt-3 text-[0.72rem] tracking-[0.05em] text-ink/55">0{index + 1} · Co-founder</p>

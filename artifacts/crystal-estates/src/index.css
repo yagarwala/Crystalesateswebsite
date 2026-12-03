@@ -504,14 +504,16 @@ html { scroll-padding-top: 6.75rem; }
 .experience-pill {
   display: inline-flex;
   align-items: center;
+  max-width: 100%;
   border: 1px solid #b9a486;
   border-radius: 999px;
   padding: 0.32rem 0.7rem;
   font-family: var(--app-font-sans);
   font-size: 11px;
-  letter-spacing: 0.14em;
-  line-height: 1;
+  letter-spacing: 0.1em;
+  line-height: 1.35;
   text-transform: uppercase;
+  white-space: normal;
   color: #8a744f;
 }
 .experience-card-name {
@@ -553,11 +555,5 @@ html { scroll-padding-top: 6.75rem; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-  .experience-viewport { overflow-x: auto; scroll-snap-type: x mandatory; mask-image: none; -webkit-mask-image: none; }
-  .experience-track { transform: none !important; }
-  .experience-duplicate { display: none !important; }
-  .experience-slide { scroll-snap-align: start; }
-  .experience-arrows { display: flex; }
-  .experience-pause { display: none; }
   .technology-glow { animation: none !important; opacity: .16 !important; }
 }

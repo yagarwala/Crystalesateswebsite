@@ -24,10 +24,11 @@ export function ExperienceCardView({
       data-testid={`card-experience-${card.slug}`}
       className={`experience-card group flex h-full flex-col bg-[#fbf8f3] outline-offset-4 ${className}`}
     >
-      <span className={`relative block overflow-hidden bg-sand ${compact ? "aspect-[3/2]" : "aspect-[3/2]"}`}>
+      <span className="relative block aspect-[4/3] overflow-hidden bg-sand">
         <ExperiencePicture
           image={card.image}
           alt={card.alt}
+          objectPosition={card.focus}
           sizes={showReadMore ? "(min-width: 1280px) 22vw, (min-width: 640px) 45vw, 100vw" : "260px"}
           className="experience-card-image absolute inset-0 h-full w-full"
         />
@@ -43,6 +44,7 @@ export function ExperienceCardView({
         </span>
         <span className="mt-1 text-[0.78rem] text-ink/55">{card.roleLine}</span>
         <span className="mt-0.5 text-[0.82rem] text-ink/80">{card.fact}</span>
+        {card.revenue && <span className="mt-1 text-[0.78rem] leading-snug text-ink/70">{card.revenue}</span>}
         {showReadMore && (
           <span className="mt-2.5 inline-flex items-center gap-2 text-[0.78rem] tracking-[0.04em] text-patina">
             Read more

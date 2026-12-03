@@ -9,8 +9,6 @@ export function ExperienceCarousel() {
   const setRef = useRef<HTMLUListElement>(null);
   const offset = useRef(0);
   const paused = useRef(false);
-  const hover = useRef(false);
-  const focus = useRef(false);
   const drag = useRef({ on: false, pointer: 0, x: 0, origin: 0, moved: false });
   const reduce = useRef(false);
   const [isPaused, setPaused] = useState(false);
@@ -28,9 +26,10 @@ export function ExperienceCarousel() {
       const width = setRef.current?.getBoundingClientRect().width ?? 0;
       const dt = Math.min(40, now - last);
       last = now;
-      const hold = reduce.current || paused.current || hover.current || focus.current || drag.current.on;
+      const hold = paused.current || drag.current.on;
+      const loopMs = reduce.current ? 100000 : 46000;
       if (!hold && width > 0 && trackRef.current) {
-        offset.current = (offset.current + (width / 60000) * dt) % width;
+        offset.current = (offset.current + (width / loopMs) * dt) % width;
         trackRef.current.style.transform = `translate3d(${-offset.current}px,0,0)`;
       }
       frame = requestAnimationFrame(tick);
@@ -50,21 +49,7 @@ export function ExperienceCarousel() {
   };
 
   return (
-    <div
-      className="experience-marquee"
-      onMouseEnter={() => {
-        hover.current = true;
-      }}
-      onMouseLeave={() => {
-        hover.current = false;
-      }}
-      onFocusCapture={() => {
-        focus.current = true;
-      }}
-      onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) focus.current = false;
-      }}
-    >
+    <div className="experience-marquee">
       <div className="mb-4 flex justify-end gap-2 px-5 sm:px-8 lg:px-14">
         <div className="experience-arrows flex gap-2">
           <button
@@ -105,7 +90,7 @@ export function ExperienceCarousel() {
           drag.current = { on: true, pointer: event.pointerId, x: event.clientX, origin: offset.current, moved: false };
         }}
         onPointerMove={(event) => {
-          if (!drag.current.on || event.pointerId !== drag.current.pointer || reduce.current) return;
+          if (!drag.current.on || event.pointerId !== drag.current.pointer) return;
           const delta = event.clientX - drag.current.x;
           if (Math.abs(delta) <= 6) return;
           drag.current.moved = true;

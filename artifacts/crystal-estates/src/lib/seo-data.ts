@@ -84,7 +84,7 @@ export const FAQ_ITEMS = [
   {
     question: "What is the Affiliated Experience section?",
     answer:
-      "It shows projects and companies our founders have worked with before Crystal Estates, including family residential developments in India and Tanzania, land transactions in the United States, construction technology and proptech. Each belongs to the company named on it; none is a development of Crystal Estates Development LLC, which develops in California.",
+      "It shows projects and companies our founders have worked with before Crystal Estates, including family residential developments in India and Tanzania, land transactions in the United States, and construction technology. Each belongs to the company named on it; none is a development of Crystal Estates Development LLC, which develops in California.",
     trailingLinkText: "Affiliated Experience",
     trailingLinkHref: "/experience/",
   },
@@ -116,7 +116,6 @@ export type SeoPageKey =
   | "experience-summers"
   | "experience-divine"
   | "experience-clancy"
-  | "experience-alt-drx"
   | "experience-land"
   | "not-found";
 
@@ -225,7 +224,7 @@ export const SEO_PAGES: Record<SeoPageKey, SeoPage> = {
     path: "/experience/",
     title: "Affiliated Experience · Crystal Estates",
     description:
-      "Residential development, land transactions, construction technology and proptech experience that Crystal Estates' founders bring to every California project.",
+      "Residential development, land transactions and construction technology experience that Crystal Estates' founders bring to every California project.",
     breadcrumb: "Affiliated Experience",
     ogImage: `${SITE_ORIGIN}/images/experience/crystal-manor-hero.webp`,
     ogImageAlt: "Crystal Manor at sunset, Guwahati",
@@ -280,18 +279,6 @@ export const SEO_PAGES: Record<SeoPageKey, SeoPage> = {
     ogImageWidth: 1600,
     ogImageHeight: 741,
   },
-  "experience-alt-drx": {
-    path: "/experience/alt-drx/",
-    title: "ALT DRX · PropTech · Affiliated Experience · Crystal Estates",
-    description:
-      "Yuvraj Agarwala's experience at ALT DRX, a Bengaluru platform for fractional, tokenized real estate ownership, and what it brings to Crystal Estates.",
-    breadcrumb: "ALT DRX",
-    breadcrumbParent: { name: "Affiliated Experience", path: "/experience/" },
-    ogImage: `${SITE_ORIGIN}/images/experience/alt-drx-hero.webp`,
-    ogImageAlt: "ALT DRX platform homepage",
-    ogImageWidth: 1600,
-    ogImageHeight: 763,
-  },
   "experience-land": {
     path: "/experience/land-transactions/",
     title: "Land Transactions · Oliver Spina · Crystal Estates",
@@ -340,7 +327,6 @@ const ROUTE_TO_PAGE: Record<string, SeoPageKey> = {
   "/experience/summers-orchid-nirvana": "experience-summers",
   "/experience/divine-serenity": "experience-divine",
   "/experience/clancy-global": "experience-clancy",
-  "/experience/alt-drx": "experience-alt-drx",
   "/experience/land-transactions": "experience-land",
   "/404": "not-found",
 };
@@ -492,7 +478,6 @@ export function structuredData(page: SeoPageKey) {
       ["/experience/summers-orchid-nirvana/", "Summers @ Orchid Nirvana"],
       ["/experience/divine-serenity/", "Divine Serenity"],
       ["/experience/clancy-global/", "Clancy Global"],
-      ["/experience/alt-drx/", "ALT DRX"],
       ["/experience/land-transactions/", "Land Transactions"],
     ] as const;
     graph.push({
@@ -534,11 +519,6 @@ export function structuredData(page: SeoPageKey) {
       "@type": "Organization",
       name: "Clancy Global",
       url: "https://clancy-global.com/",
-    },
-    "experience-alt-drx": {
-      "@type": "Organization",
-      name: "ALT DRX",
-      url: "https://www.altdrx.com/",
     },
     "experience-land": [
       { "@type": "Place", name: "Southwest Florida", address: { "@type": "PostalAddress", addressRegion: "FL", addressCountry: "US" } },

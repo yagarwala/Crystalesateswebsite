@@ -55,18 +55,17 @@ async function pipelineBuffer(file, { extract, resize, modulate, flatten } = {})
 }
 
 function cardBox(width, height) {
-  const ratio = 4 / 5;
-  if (width / height > ratio) {
-    const cropH = height;
-    const cropW = Math.round(cropH * ratio);
-    const outW = Math.min(800, cropW);
-    const outH = Math.round(outW / ratio);
-    return { width: outW, height: outH, fit: "cover" };
+  const ratio = 4 / 3;
+  let outH = Math.min(height, 900);
+  let outW = Math.round(outH * ratio);
+  if (outW > width) {
+    outW = Math.min(width, 1200);
+    outH = Math.round(outW / ratio);
   }
-  const cropW = width;
-  const cropH = Math.round(cropW / ratio);
-  const outW = Math.min(800, cropW);
-  const outH = Math.round(outW / ratio);
+  if (outW > 1200) {
+    outW = 1200;
+    outH = 900;
+  }
   return { width: outW, height: outH, fit: "cover" };
 }
 
@@ -154,11 +153,11 @@ async function main() {
     srcSet: true,
     hardCap: 300 * 1024,
   });
-  const divine = await sharp(path.join(source, "divine-serenity.jpg")).metadata();
-  await addImage("divine-serenity-card", "divine-serenity.jpg", {
-    resize: { ...cardBox(divine.width, divine.height), position: "centre" },
-    maxBytes: 150 * 1024,
-    hardCap: 150 * 1024,
+  const divineFront = await sharp(path.join(source, "extra/divine-serenity-front.jpg")).metadata();
+  await addImage("divine-serenity-card", "extra/divine-serenity-front.jpg", {
+    resize: { ...cardBox(divineFront.width, divineFront.height), position: "centre" },
+    maxBytes: 180 * 1024,
+    hardCap: 180 * 1024,
   });
   await addImage("divine-serenity-brochure-1", "divine-serenity-brochure-cover.jpg", {
     resize: { width: 1200, fit: "inside" },
@@ -173,37 +172,15 @@ async function main() {
     hardCap: 300 * 1024,
   });
   await addImage("clancy-global-card", "clancy-5d-bim.jpg", {
-    extract: { left: 0, top: 248, width: 2400, height: 1112 },
-    resize: { width: 800, height: 1000, fit: "cover", position: "centre" },
-    maxBytes: 150 * 1024,
-    hardCap: 150 * 1024,
+    extract: { left: 480, top: 240, width: 1440, height: 1080 },
+    resize: { width: 1200, height: 900, fit: "cover", position: "centre" },
+    maxBytes: 180 * 1024,
+    hardCap: 180 * 1024,
   });
 
   await addImage("digital-twin", "digital-twin.jpg", {
     resize: { width: 1600, fit: "inside" },
     maxBytes: 180 * 1024,
-  });
-
-  await addImage("alt-drx-hero", "alt-drx-home.jpg", {
-    extract: { left: 0, top: 248, width: 2400, height: 1144 },
-    resize: { width: 1600, fit: "inside" },
-    modulate: { saturation: 0.85 },
-    maxBytes: 280 * 1024,
-    srcSet: true,
-  });
-  await addImage("alt-drx-card", "alt-drx-home.jpg", {
-    // 3:2 window on the logo, headline, and product panel. The old 4:5
-    // attention crop left a black band that filled the shorter cards.
-    extract: { left: 0, top: 244, width: 1560, height: 1040 },
-    resize: { width: 1200, height: 800, fit: "cover", position: "centre" },
-    modulate: { saturation: 0.85 },
-    maxBytes: 150 * 1024,
-    hardCap: 150 * 1024,
-  });
-  await addImage("alt-drx-listings", "alt-drx-listings.jpg", {
-    resize: { width: 1200, fit: "inside" },
-    modulate: { saturation: 0.9 },
-    maxBytes: 220 * 1024,
   });
 
   const florida = await sharp(path.join(source, "land-southwest-florida.jpg")).metadata();
@@ -261,15 +238,6 @@ async function main() {
     maxBytes: 280 * 1024,
     srcSet: true,
   });
-  await addImage("clancy-mep-hvac", "extra/clancy-mep-hvac.jpg", {
-    resize: { width: 1400, fit: "inside" },
-    maxBytes: 260 * 1024,
-  });
-  await addImage("clancy-mep-plumbing", "extra/clancy-mep-plumbing.jpg", {
-    resize: { width: 1400, fit: "inside" },
-    maxBytes: 260 * 1024,
-  });
-
   const goyal = path.join(source, "logos/goyal-co.png");
   await addImage("goyal-co", goyal, {
     dir: logoDir,
@@ -295,10 +263,8 @@ async function main() {
   console.log(`divine-steels ${steelsOut.width}x${steelsOut.height} webp ${kb(steelsOut.webpBytes)}KB`);
 
   await copyFile(path.join(source, "logos/clancy-global.svg"), path.join(logoDir, "clancy-global.svg"));
-  await copyFile(path.join(source, "logos/alt-drx.svg"), path.join(logoDir, "alt-drx.svg"));
   await copyFile(path.join(source, "extra/divine-serenity-wordmark.svg"), path.join(logoDir, "divine-serenity-wordmark.svg"));
   manifest["clancy-global-logo"] = { src: "/images/experience/logos/clancy-global.svg", width: 66, height: 66 };
-  manifest["alt-drx-logo"] = { src: "/images/experience/logos/alt-drx.svg", width: 1160, height: 178 };
   manifest["divine-serenity-wordmark"] = { src: "/images/experience/logos/divine-serenity-wordmark.svg", width: 344, height: 78 };
 
   const brochures = [
@@ -326,6 +292,7 @@ async function main() {
     "  srcSet?: string;",
     "  avifSrcSet?: string;",
     "  bytes?: number;",
+    "  small?: { width: number; height: number; bytes: number };",
     "};",
     "",
     `export const EXPERIENCE_IMAGES = ${JSON.stringify(

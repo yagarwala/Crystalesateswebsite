@@ -112,19 +112,21 @@ export function TechnologyTriangle() {
 
   return (
     <section ref={sectionRef} className="technology-section text-ivory" aria-labelledby="technology-heading">
-      <div className={`${wrap} grid items-center gap-10 pb-16 pt-4 lg:grid-cols-12 lg:gap-8 lg:pb-20 lg:pt-6`}>
-        <div className="lg:col-span-5">
+      <div className={`${wrap} grid items-center gap-6 pb-10 pt-2 lg:grid-cols-12 lg:gap-6 lg:pb-12 lg:pt-3`}>
+        <div className="lg:col-span-12">
           <p className="text-[0.72rem] uppercase tracking-[0.16em] text-gold">Technology</p>
-          <h2 id="technology-heading" className="mt-3 font-display text-[clamp(2rem,3.4vw,3.1rem)] font-light leading-[1.05] text-ivory">
+          <h2 id="technology-heading" className="mt-2 font-display text-[clamp(1.7rem,2.15vw,2.15rem)] font-light leading-[1.08] text-ivory lg:whitespace-nowrap">
             Strong Technological Grounding
           </h2>
-          <p className="mt-4 text-[1.02rem] leading-relaxed text-ivory">
+        </div>
+        <div className="lg:col-span-5">
+          <p className="text-[0.92rem] leading-relaxed text-ivory">
             Every project comes down to three parameters: time, cost and quality.
           </p>
-          <p className="mt-3 max-w-xl text-[0.95rem] leading-[1.65] text-ivory/72">
+          <p className="mt-2 max-w-xl text-[0.86rem] leading-[1.6] text-ivory/72">
             Our team brings hands-on experience with digital twins, prefabricated construction and advanced AI tools for property research, design coordination and project planning. We plan with digital twins and prefabricated components wherever they raise quality and shorten schedules.
           </p>
-          <p className="mt-3 max-w-xl text-[0.92rem] leading-relaxed text-ivory/65">
+          <p className="mt-2 max-w-xl text-[0.84rem] leading-relaxed text-ivory/65">
             Construction is a $12 trillion industry and, by McKinsey's account, among the slowest to digitize. We build with the tools it has been slow to adopt.
           </p>
           <div className="mt-5 max-w-xl">
@@ -137,7 +139,7 @@ export function TechnologyTriangle() {
                 ["Fewer changes on site", "Decisions are made early, while they are still simple to make."],
                 ["Clarity for owners", "A home can be walked through before it is built."],
               ].map(([term, detail]) => (
-                <div key={term} className="grid gap-1 border-b border-ivory/15 py-2 sm:grid-cols-[10.5rem_1fr] sm:gap-4">
+                <div key={term} className="grid gap-1 border-b border-ivory/15 py-1.5 sm:grid-cols-[10.5rem_1fr] sm:gap-4">
                   <dt className="text-[0.82rem] text-ivory">{term}</dt>
                   <dd className="text-[0.8rem] leading-snug text-ivory/68">{detail}</dd>
                 </div>
@@ -154,13 +156,13 @@ export function TechnologyTriangle() {
               McKinsey & Company, &quot;Construction&apos;s digital revolution,&quot; June 2023.
             </a>
           </p>
-          <Link href="/experience/clancy-global/" className="link-quiet mt-8 inline-flex items-center gap-2 pb-1 text-[0.9rem] text-gold">
+          <Link href="/experience/clancy-global/" className="link-quiet mt-5 inline-flex items-center gap-2 pb-1 text-[0.86rem] text-gold">
             Read about Clancy Global
             <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden />
           </Link>
         </div>
         <div className="lg:col-span-7">
-          <svg viewBox="0 0 600 560" role="img" aria-label="Triangle of time, cost and quality with technology at the center, optimizing all three" className="mx-auto w-full max-w-[520px]">
+          <svg viewBox="0 0 600 560" role="img" aria-label="Triangle of time, cost and quality with technology at the center, optimizing all three" className="mx-auto w-full max-w-[440px]">
             <g aria-hidden="true" transform={`translate(${drift} ${parallax})`}>
               <g stroke="#c8b598" strokeWidth="0.6" opacity="0.08" fill="none">
                 {Array.from({ length: 9 }, (_, i) => (

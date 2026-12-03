@@ -20,7 +20,7 @@ export default function PartnerBuyers() {
         }
       />
       <section className="on-ivory bg-ivory">
-        <div className={`${wrap} grid gap-10 py-16 lg:grid-cols-12 lg:gap-12 lg:py-14`}>
+        <div className={`${wrap} grid gap-7 py-11 lg:grid-cols-12 lg:gap-8 lg:py-10`}>
           <Rise className="lg:col-span-5">
             <DrawLine />
             <h2 className="mt-6 font-display text-[clamp(1.8rem,3.5vw,2.7rem)] font-light leading-tight text-patina">
