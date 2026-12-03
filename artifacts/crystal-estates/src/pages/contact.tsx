@@ -27,7 +27,7 @@ export default function Contact() {
     <>
       <PageHead
         eyebrow="Contact"
-        title="Begin the conversation."
+        title="Contact Crystal Estates."
         intro={
           <>
             <p>

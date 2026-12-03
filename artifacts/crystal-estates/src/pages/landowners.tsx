@@ -17,7 +17,7 @@ export default function Landowners() {
         title="For owners of homes and land."
         intro={
           <p>
-            If you own an existing house, a residential lot or land with real character in California, we welcome a private, unhurried conversation about its future.
+            If you own an existing house, a residential lot or land with real character in California, we welcome a private conversation about its future.
           </p>
         }
       />
@@ -48,7 +48,7 @@ export default function Landowners() {
             <section>
               <DrawLine />
               <h2 className="mt-6 font-display text-[clamp(1.8rem,3.5vw,2.8rem)] font-light leading-tight text-patina">
-                How a conversation begins.
+                How it begins.
               </h2>
               <ol className="mt-6 space-y-5 text-[1.02rem] leading-[1.8] text-ink/75">
                 <li className="grid grid-cols-[2.5rem_1fr] gap-3">
@@ -69,10 +69,10 @@ export default function Landowners() {
             <section>
               <DrawLine />
               <h2 className="mt-6 font-display text-[clamp(1.8rem,3.5vw,2.8rem)] font-light leading-tight text-patina">
-                What we do not do.
+                How we work with owners.
               </h2>
               <p className="mt-5 max-w-3xl text-[1.02rem] leading-[1.8] text-ink/75">
-                We do not pressure you, and we do not ask for exclusivity before you are ready.
+                Every conversation is confidential and carries no obligation. You set the pace, you are advised by your own professionals, and every arrangement is agreed in writing before anything proceeds.
               </p>
             </section>
 
@@ -88,7 +88,7 @@ export default function Landowners() {
                 formType="landowner"
                 messageLabel="Anything you would like us to know"
                 messagePlaceholder="Share anything else that may help us understand the property."
-                submitLabel="Begin a conversation"
+                submitLabel="Introduce a property"
                 testId="form-landowner"
               />
               <p className="text-[0.88rem] text-ink/65">

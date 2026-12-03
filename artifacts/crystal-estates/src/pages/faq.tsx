@@ -46,7 +46,7 @@ export default function Faq() {
             ))}
             <div className="border-t border-patina/20 py-7">
               <Link href="/contact/" className="link-quiet inline-flex items-center gap-2 text-[0.92rem] text-patina" data-testid="link-faq-contact">
-                Contact Crystal Estates <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden />
+                Contact us <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden />
               </Link>
             </div>
           </div>

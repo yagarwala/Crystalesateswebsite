@@ -39,11 +39,17 @@ export default function PartnerBrokers() {
               <p className="mt-5 text-[1.02rem] leading-[1.8] text-ink/75">
                 Every introduction is treated privately. We consider outright acquisitions, joint ventures with owners and other structures. Any referral arrangement is discussed openly and agreed in writing before details are shared.
               </p>
+              <p className="mt-5 text-[0.95rem] leading-relaxed text-ink/70">
+                Broker introductions:{" "}
+                <a className="link-quiet email-wrap text-patina" href="mailto:acquisitions@crystalestates.us">
+                  acquisitions@crystalestates.us
+                </a>
+              </p>
             </Rise>
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
             <h2 className="font-display text-[clamp(1.8rem,3.5vw,2.7rem)] font-light leading-tight text-patina">
-              Begin an introduction
+              Introduce a property
             </h2>
             <div className="mt-8">
               <InquiryForm

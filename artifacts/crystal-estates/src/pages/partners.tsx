@@ -32,11 +32,11 @@ export default function Partners() {
                     {partner.oneLiner}
                   </p>
                   <Link
-                    href={partner.href}
+                    href={partner.ctaHref}
                     className="link-quiet mt-6 inline-flex items-center gap-2 pb-1 text-[0.88rem] text-patina"
                     data-testid={`link-partner-${partner.name.toLowerCase().replaceAll(" ", "-")}`}
                   >
-                    Introduce yourself
+                    {partner.ctaLabel}
                     <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden />
                   </Link>
                 </article>
@@ -53,7 +53,7 @@ export default function Partners() {
               className="link-quiet mt-6 inline-flex items-center gap-2 pb-1 text-[0.9rem] text-patina"
               data-testid="link-partners-contact"
             >
-              Contact Crystal Estates
+              Contact us
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden />
             </Link>
           </div>

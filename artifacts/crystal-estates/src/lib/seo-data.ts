@@ -44,7 +44,7 @@ export const FAQ_ITEMS = [
       "In California. We choose each site on its own merits: its setting, its neighborhood and what it can become. Specific places are shared once a site is secured.",
   },
   {
-    question: "What does \"invite-only\" mean?",
+    question: "What does \"privately introduced\" mean?",
     answer:
       "Residences are shared through personal introductions and carefully managed releases, not public listing. Registering interest on the Private Access page is free and commits you to nothing.",
     linkText: "Private Access page",
@@ -77,7 +77,12 @@ export const FAQ_ITEMS = [
   {
     question: "Who are the founders?",
     answer:
-      "Yuvraj Agarwala and Oliver Spina. Oliver was born and raised in Los Angeles and has studied Real Estate Development at the University of Southern California. Yuvraj's background spans construction technology, real estate investment and his family's real estate business in India.",
+      "Yuvraj Agarwala and Oliver Spina. Oliver was born and raised in Los Angeles and studies Real Estate Development at the University of Southern California. Yuvraj's background spans construction technology, real estate investment and his family's real estate business in India.",
+  },
+  {
+    question: "What is the Affiliated Experience section?",
+    answer:
+      "It shows projects and companies our founders have worked with before Crystal Estates, including family residential developments in India and Tanzania, land transactions in the United States, construction technology and proptech. Each belongs to the company named on it; none is a development of Crystal Estates Development LLC, which develops in California.",
   },
   {
     question: "How do I contact Crystal Estates?",
@@ -333,7 +338,7 @@ export function structuredData(page: SeoPageKey) {
       jobTitle: "Co-founder",
       worksFor: { "@id": ORGANIZATION_ID },
       image: `${SITE_ORIGIN}/brand/oliver-portrait.webp`,
-      email: "Oliver@crystalestates.us",
+      email: "oliver@crystalestates.us",
       sameAs: "https://www.linkedin.com/in/oliver-spina/",
     },
   ];

@@ -124,14 +124,14 @@ export default function Approach() {
           </h2>
           <div className="lg:col-span-5 lg:col-start-8">
             <p className="text-[1.05rem] leading-[1.8] text-ivory/80">
-              We work with buyers, brokers, landowners, development partners and investors who share a long view.
+              We work with buyers, brokers, landowners, development partners and investors who share our standards.
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <ArrowLink href="/partners/" variant="gold" testId="link-approach-design">
-                Ecosystem Partners
+                Partners
               </ArrowLink>
               <ArrowLink href="/contact/" variant="light" testId="link-approach-contact">
-                Begin a Conversation
+                Contact us
               </ArrowLink>
             </div>
           </div>

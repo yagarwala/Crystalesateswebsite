@@ -95,7 +95,7 @@ export function FounderProfile({ f, index }: { f: Founder; index: number }) {
           <span className="flex h-7 w-7 items-center justify-center border border-patina/30 transition-colors group-hover:bg-patina group-hover:text-ivory">
             <Plus className={`h-3.5 w-3.5 transition-transform duration-500 ${more ? "rotate-45" : ""}`} strokeWidth={1.5} aria-hidden />
           </span>
-          <span className="link-quiet pb-0.5">{more ? "Close focus" : `${first}'s focus at Crystal Estates`}</span>
+          <span className="link-quiet pb-0.5">{more ? "Close details" : "Read more"}</span>
         </button>
       </div>
     </article>

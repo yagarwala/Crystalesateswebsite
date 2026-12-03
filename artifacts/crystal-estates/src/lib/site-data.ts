@@ -1,5 +1,5 @@
 export const PARTNER_OVERVIEW = {
-  name: "Ecosystem Partners",
+  name: "Partners",
   href: "/partners/",
   navLabel: "Overview",
 } as const;
@@ -9,9 +9,11 @@ export const PARTNER_GROUPS = [
     name: "Buyers",
     href: "/partners/buyers/",
     oneLiner: "For future homeowners: residences shared by personal introduction.",
+    ctaLabel: "Register your interest",
+    ctaHref: "/private-access/",
     purposeSlug: "residences",
     contactContext:
-      "Introduce yourself to be considered for personal introductions to Crystal Estates residences.",
+      "Register your interest to be considered for personal introductions to Crystal Estates residences.",
     contactPrompts: [
       "A little about you",
       "What draws you to a Crystal Estates residence",
@@ -22,6 +24,8 @@ export const PARTNER_GROUPS = [
     name: "Brokers",
     href: "/partners/brokers/",
     oneLiner: "Introductions to homes, development sites and future homeowners, handled privately.",
+    ctaLabel: "Introduce a property",
+    ctaHref: "/partners/brokers/",
     purposeSlug: "broker",
     contactContext:
       "Brokers often know a property long before it is listed. We welcome introductions to single-family rebuild and infill opportunities, apartment and condominium sites, and land for weekend-home communities.",
@@ -35,7 +39,9 @@ export const PARTNER_GROUPS = [
     name: "Landowners",
     href: "/landowners/",
     oneLiner:
-      "If you own an existing home, a lot or land with real character, we welcome an unhurried conversation about its future.",
+      "If you own an existing home, a lot or land with real character, we welcome a private conversation about its future.",
+    ctaLabel: "Introduce a property",
+    ctaHref: "/landowners/",
     purposeSlug: "land",
     contactContext:
       "If you own an existing home, a lot or land with real character, we welcome an unhurried conversation about its setting, history and future.",
@@ -50,6 +56,8 @@ export const PARTNER_GROUPS = [
     href: "/partners/development/",
     oneLiner:
       "Architects, general contractors, engineers, compliance and permitting consultants, and landscape and interior designers.",
+    ctaLabel: "Introduce your practice",
+    ctaHref: "/partners/development/",
     purposeSlug: "development",
     contactContext:
       "We work with architects, general contractors, engineers, compliance and permitting consultants, and landscape and interior designers whose work is quiet, precise and humane.",
@@ -64,6 +72,8 @@ export const PARTNER_GROUPS = [
     href: "/contact/?purpose=investment",
     oneLiner:
       "For partners who value patience, discipline and a long view of what lasting places require.",
+    ctaLabel: "Contact us",
+    ctaHref: "/contact/?purpose=investment",
     purposeSlug: "investment",
     contactContext:
       "We work with partners who share a long view. An introduction is a starting point for mutual understanding, not an offering.",

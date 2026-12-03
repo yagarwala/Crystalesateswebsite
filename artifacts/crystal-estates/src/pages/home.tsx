@@ -54,9 +54,6 @@ function Hero() {
             <ArrowLink href="/about/" variant="gold" testId="link-hero-philosophy">
               Discover Our Philosophy
             </ArrowLink>
-            <ArrowLink href="/contact/" variant="light" testId="link-hero-contact">
-              Begin a Conversation
-            </ArrowLink>
           </motion.div>
         </div>
       </div>
@@ -77,10 +74,6 @@ export default function Home() {
             <h2 className="text-balance font-display text-[clamp(2.2rem,5vw,4.4rem)] font-light leading-[1.05] text-patina">
               The spaces we inhabit shape the lives we live.
             </h2>
-            <p className="mt-8 flex flex-wrap items-baseline gap-x-3 text-patina" aria-label="5+ years of combined team experience" data-testid="text-industry-experience">
-              <span aria-hidden className="font-display text-[3.5rem] font-light leading-none sm:text-[4.25rem]">5+</span>
-              <span className="text-[0.95rem] leading-relaxed text-ink/75">years of combined team experience</span>
-            </p>
           </Rise>
           <div className="relative lg:col-span-4 lg:col-start-9 lg:pl-10 lg:pt-4">
             <div className="absolute inset-y-0 left-0 hidden lg:block">
@@ -105,7 +98,7 @@ export default function Home() {
           <div className="lg:col-span-4 lg:pb-14">
             <Rise>
               <h2 id="mark-heading" className="font-display text-[clamp(1.9rem,3vw,2.6rem)] font-light leading-[1.1] text-patina">
-                A mark cut like stone, set like a joint.
+                A mark cut like stone.
               </h2>
               <p className="mt-6 text-[1rem] leading-[1.8] text-ink/75">
                 The crystalline C is made of facets that only hold together because each edge is exact. That is the standard for every place we make: precise where it matters, warm where you live, and always shaped by its setting.
@@ -157,9 +150,6 @@ export default function Home() {
                 </div>
               </li>
             </ol>
-            <p className="mt-10 font-display text-[1.45rem] font-light italic leading-snug text-sand">
-              We build relationships with people who share a belief in thoughtful places.
-            </p>
           </Rise>
         </div>
       </section>
@@ -171,7 +161,7 @@ export default function Home() {
             <Rise>
               <p className="eyebrow text-gold-deep">Founders</p>
               <h2 id="founders-heading" className="mt-6 font-display text-[clamp(2.2rem,4.6vw,3.8rem)] font-light leading-[1.05] text-patina">
-                Two founders, one long view.
+                The founders.
               </h2>
             </Rise>
             <Link href="/founders/" className="link-quiet inline-flex items-center gap-2 self-start pb-1 text-[0.9rem] text-patina md:self-auto" data-testid="link-home-founders">
@@ -182,9 +172,9 @@ export default function Home() {
           <div className="mt-14 grid gap-20 md:grid-cols-2 md:gap-10 lg:gap-20">
             {FOUNDERS.map((f, k) => (
               <article key={f.id} className={`grid gap-7 sm:grid-cols-[minmax(0,210px)_1fr] sm:gap-8 ${k === 1 ? "md:mt-24" : ""}`} data-testid={`card-home-founder-${f.id}`}>
-                <Link href="/founders/" aria-label={`Read ${f.name}'s full profile`} className="block max-w-[260px] sm:max-w-none" data-testid={`link-home-portrait-${f.id}`}>
+                <div className="block max-w-[260px] sm:max-w-none">
                   <Portrait f={f} />
-                </Link>
+                </div>
                 <div>
                   <h3 className="font-display text-[1.85rem] leading-tight text-patina">{f.name}</h3>
                   <p className="eyebrow mt-2 text-gold-deep">Co-founder</p>
@@ -211,7 +201,7 @@ export default function Home() {
               <li key={partner.href}>
                 <DrawLine delay={i * 0.12} />
                 <Link
-                  href={partner.href}
+                  href={partner.ctaHref}
                   data-testid={`link-partner-${partner.name.toLowerCase().replaceAll(" ", "-")}`}
                   className="group grid gap-3 py-8 transition-colors duration-500 hover:bg-ivory/50 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-8 sm:px-4"
                 >
@@ -220,7 +210,7 @@ export default function Home() {
                     <span className="mt-2 block max-w-xl leading-relaxed text-ink/70">{partner.oneLiner}</span>
                   </span>
                   <span className="inline-flex items-center gap-2 text-[0.8rem] tracking-[0.06em] text-patina">
-                    Introduce yourself
+                    {partner.ctaLabel}
                     <ArrowRight className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1" strokeWidth={1.5} aria-hidden />
                   </span>
                 </Link>
@@ -235,7 +225,7 @@ export default function Home() {
             className="link-quiet mt-2 inline-flex items-center gap-2 pb-1 text-[0.82rem] tracking-[0.06em] text-patina lg:col-span-7 lg:col-start-6"
             data-testid="link-home-all-partners"
           >
-            All ecosystem partners
+            All partners
             <ArrowRight className="h-4 w-4 transition-transform duration-500 hover:translate-x-1" strokeWidth={1.5} aria-hidden />
           </Link>
         </div>
@@ -261,7 +251,7 @@ export default function Home() {
             </p>
             <div className="mt-10">
               <ArrowLink href="/private-access/" testId="link-home-private-access">
-                Register Your Interest
+                Request Private Access
               </ArrowLink>
             </div>
           </Rise>

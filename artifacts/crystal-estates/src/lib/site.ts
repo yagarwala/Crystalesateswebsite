@@ -9,6 +9,7 @@ import {
 import {
   CONTACT_PURPOSES,
   findContactPurpose,
+  PARTNER_GROUPS,
   PARTNER_OVERVIEW,
   type PurposeSlug,
 } from "./site-data";
@@ -31,36 +32,67 @@ export const FOUNDERS = [
     h: 750,
     alt: "Portrait of Yuvraj Agarwala, co-founder of Crystal Estates, in a dark suit by a city window",
     focus: "Strategy · Modeling · Technology",
-    summary:
-      "Yuvraj brings experience across real estate, construction technology and development strategy. His work spans Clancy Global, real estate investment platform ALT DRX, and his family’s real estate business in India, where he has contributed to structuring acquisitions and development joint ventures.",
-    bio: "Yuvraj’s experience spans construction technology, real estate investment and development strategy. At Clancy Global, a construction technology firm, he worked directly with the founder across business strategy, financial modeling, valuations and investor research. At ALT DRX, a fractional real estate investment platform, he contributed to growth initiatives and explored financing partnerships with financial institutions. Through his family’s real estate business in India, he has worked on structuring property acquisitions and development joint ventures. He brings this perspective to Crystal Estates with a focus on thoughtful development, disciplined commercial decisions and lasting partnerships.",
+    summary: "Strategy, modeling and construction technology.",
+    bio: "Yuvraj's experience spans construction technology, real estate investment and development strategy. At Clancy Global, a BIM and engineering consultancy, he worked as founder's associate across business strategy, financial modeling and the implementation of construction technology, and built a 400,000 sq ft digital twin himself. At ALT DRX, a fractional real estate platform, he contributed to growth and explored financing partnerships with financial institutions. Through his family's real estate business in India, he has worked on property acquisitions and development joint ventures. He brings this perspective to Crystal Estates with a focus on thoughtful development, disciplined commercial decisions and lasting partnerships.",
     more: "Yuvraj approaches problems from first principles and across disciplines. At Crystal Estates, he focuses on strategy, modeling and the use of technology to support thoughtful development decisions.",
   },
   {
     id: "oliver",
     name: "Oliver Spina",
-    email: "Oliver@crystalestates.us",
+    email: "oliver@crystalestates.us",
     linkedin: "https://www.linkedin.com/in/oliver-spina/",
     portrait: "oliver-portrait.webp",
     w: 626,
     h: 834,
     alt: "Portrait of Oliver Spina, co-founder of Crystal Estates, in a dark suit and tie",
     focus: "Acquisitions · Markets · Disciplined execution",
-    summary:
-      "Born and raised in Los Angeles, Oliver brings experience in real estate acquisitions and residential property across the United States and United Kingdom. He has studied Real Estate Development at the University of Southern California, combining his academic background with hands-on experience in identifying and pursuing real estate opportunities.",
-    bio: "Born and raised in Los Angeles, Oliver brings experience in real estate acquisitions and residential property across the United States and United Kingdom. He has studied Real Estate Development at the University of Southern California, combining his academic background with hands-on experience in identifying and pursuing real estate opportunities.",
+    summary: "Acquisitions, markets and disciplined execution.",
+    bio: "Born and raised in Los Angeles, Oliver studies Real Estate Development at the University of Southern California. He began in residential property with three years at St Arthur Homes in the United Kingdom, co-founded FST Property Group, a land acquisitions business working across Florida and Illinois, and later interned at Serac Group, a UK property technology company. He brings hands-on experience in sourcing land, negotiating with owners and closing transactions.",
     more: "At Crystal Estates, Oliver focuses on acquisitions, understanding markets and disciplined execution: finding properties with genuine character and making sure every step toward them is handled with care.",
   },
 ] as const;
 
 export type Founder = (typeof FOUNDERS)[number];
 
-export const NAV = [
+export const NAV_GROUPS = [
+  {
+    id: "about",
+    label: "About",
+    links: [
+      { href: "/about/", label: "About Crystal Estates" },
+      { href: "/approach/", label: "Our Approach" },
+      { href: "/founders/", label: "Founders" },
+    ],
+  },
+  {
+    id: "partners",
+    label: PARTNER_OVERVIEW.name,
+    links: [
+      { href: PARTNER_OVERVIEW.href, label: PARTNER_OVERVIEW.navLabel },
+      { href: "/landowners/", label: "Landowners" },
+      { href: "/partners/brokers/", label: "Brokers" },
+      { href: "/partners/development/", label: "Development Partners" },
+      { href: "/contact/?purpose=investment", label: "Investors" },
+      { href: "/private-access/", label: "Buyers" },
+    ],
+  },
+] as const;
+
+export const NAV = [{ href: "/contact/", label: "Contact" }] as const;
+export const PRIVATE_ACCESS_LINK = { href: "/private-access/", label: "Private Access" } as const;
+export const FOOTER_NAV = [
   { href: "/about/", label: "About" },
-  { href: "/approach/", label: "Approach" },
-  { href: PARTNER_OVERVIEW.href, label: PARTNER_OVERVIEW.name },
+  { href: "/approach/", label: "Our Approach" },
   { href: "/founders/", label: "Founders" },
+  { href: PARTNER_OVERVIEW.href, label: PARTNER_OVERVIEW.name },
+  { href: "/landowners/", label: "Landowners" },
+  { href: "/partners/brokers/", label: "Brokers" },
+  { href: "/partners/development/", label: "Development Partners" },
+  { href: "/contact/?purpose=investment", label: "Investors" },
   { href: "/private-access/", label: "Private Access" },
+  { href: "/contact/", label: "Contact" },
+  { href: "/faq/", label: "FAQ" },
+  { href: "/privacy/", label: "Privacy" },
 ] as const;
 
 /**

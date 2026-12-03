@@ -2,13 +2,17 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ChevronDown, X } from "lucide-react";
-import { CONTACT_EMAIL, NAV, PARTNER_GROUPS, PARTNER_OVERVIEW, brand } from "@/lib/site";
+import {
+  CONTACT_EMAIL,
+  FOOTER_NAV,
+  NAV,
+  NAV_GROUPS,
+  PARTNER_GROUPS,
+  PARTNER_OVERVIEW,
+  PRIVATE_ACCESS_LINK,
+  brand,
+} from "@/lib/site";
 import { DrawLine, EASE, Frame } from "@/components/motion";
-
-const partnerMenuItems = [
-  { href: PARTNER_OVERVIEW.href, label: PARTNER_OVERVIEW.navLabel },
-  ...PARTNER_GROUPS.map(({ href, name }) => ({ href, label: name })),
-];
 
 /** Original lockup (trimmed losslessly, 1441x420). Ivory lettering, so only used on patina. */
 export function Lockup({ className = "h-9" }: { className?: string }) {
@@ -85,23 +89,30 @@ export function StudyFigure({
 function Header() {
   const [location] = useLocation();
   const currentPath = location.split("?")[0].replace(/\/+$/, "") || "/";
+  const normalizedPath = currentPath || "/";
   const reduce = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [menuPresent, setMenuPresent] = useState(false);
-  const [partnersOpen, setPartnersOpen] = useState(false);
-  const [mobilePartnersOpen, setMobilePartnersOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<(typeof NAV_GROUPS)[number]["id"] | null>(null);
+  const [mobileOpenGroup, setMobileOpenGroup] = useState<(typeof NAV_GROUPS)[number]["id"] | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const aboutRef = useRef<HTMLDivElement>(null);
   const partnersRef = useRef<HTMLDivElement>(null);
+  const aboutTriggerRef = useRef<HTMLButtonElement>(null);
   const partnersTriggerRef = useRef<HTMLButtonElement>(null);
-  const partnersHoverTimerRef = useRef<number | null>(null);
+  const dropdownHoverTimerRef = useRef<number | null>(null);
   const navigated = useRef(false);
   const lastLoc = useRef(location);
-  const clearPartnersHoverTimer = () => {
-    if (partnersHoverTimerRef.current !== null) {
-      window.clearTimeout(partnersHoverTimerRef.current);
-      partnersHoverTimerRef.current = null;
+  const dropdownRef = (id: (typeof NAV_GROUPS)[number]["id"]) =>
+    id === "about" ? aboutRef : partnersRef;
+  const dropdownTriggerRef = (id: (typeof NAV_GROUPS)[number]["id"]) =>
+    id === "about" ? aboutTriggerRef : partnersTriggerRef;
+  const clearDropdownHoverTimer = () => {
+    if (dropdownHoverTimerRef.current !== null) {
+      window.clearTimeout(dropdownHoverTimerRef.current);
+      dropdownHoverTimerRef.current = null;
     }
   };
 
@@ -123,21 +134,24 @@ function Header() {
   }, [location, open]);
 
   useEffect(() => {
-    clearPartnersHoverTimer();
-    setPartnersOpen(false);
+    clearDropdownHoverTimer();
+    setOpenDropdown(null);
+    setMobileOpenGroup(null);
   }, [location]);
 
   useEffect(() => {
-    if (!partnersOpen) return;
+    if (!openDropdown) return;
+    const activeRef = dropdownRef(openDropdown);
+    const activeTrigger = dropdownTriggerRef(openDropdown);
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        clearPartnersHoverTimer();
-        setPartnersOpen(false);
-        partnersTriggerRef.current?.focus({ preventScroll: true });
+        clearDropdownHoverTimer();
+        setOpenDropdown(null);
+        activeTrigger.current?.focus({ preventScroll: true });
       }
     };
     const onPointer = (event: PointerEvent) => {
-      if (!partnersRef.current?.contains(event.target as Node)) setPartnersOpen(false);
+      if (!activeRef.current?.contains(event.target as Node)) setOpenDropdown(null);
     };
     document.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", onPointer);
@@ -145,7 +159,7 @@ function Header() {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onPointer);
     };
-  }, [partnersOpen]);
+  }, [openDropdown]);
 
   useEffect(() => {
     if (!menuPresent) return;
@@ -195,11 +209,22 @@ function Header() {
     triggerRef.current?.focus({ preventScroll: true });
   };
 
-  const items = [...NAV, { href: "/contact/", label: "Begin a Conversation" }];
+  const mobileMenuItems = [
+    ...NAV_GROUPS.map((group) => ({ kind: "group" as const, group })),
+    ...NAV.map((link) => ({ kind: "link" as const, link })),
+    { kind: "link" as const, link: PRIVATE_ACCESS_LINK },
+  ];
   const isHome = location === "/";
-  const normalizedPath = currentPath.replace(/\/+$/, "") || "/";
+  const isHrefActive = (href: string) => {
+    const [path, query] = href.split("?");
+    if (query) return currentPath === path.replace(/\/+$/, "") && location.includes(query);
+    return normalizedPath === path.replace(/\/+$/, "");
+  };
+  const aboutActive = ["/about", "/approach", "/founders"].includes(normalizedPath);
   const partnerActive =
     normalizedPath === PARTNER_OVERVIEW.href.replace(/\/+$/, "") ||
+    normalizedPath === PRIVATE_ACCESS_LINK.href.replace(/\/+$/, "") ||
+    (currentPath === "/contact" && location.includes("purpose=investment")) ||
     PARTNER_GROUPS.some(
       (group) =>
         !group.href.includes("?") &&
@@ -222,64 +247,72 @@ function Header() {
           </span>
         </Link>
         <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex xl:gap-9">
-          {NAV.map((n) => n.href === "/partners/" ? (
+          {NAV_GROUPS.map((group) => {
+            const isOpen = openDropdown === group.id;
+            const isActive = group.id === "about" ? aboutActive : partnerActive;
+            return (
             <div
-              key={n.href}
-              ref={partnersRef}
+              key={group.id}
+              ref={(node) => { dropdownRef(group.id).current = node; }}
               className="relative"
               onMouseEnter={() => {
-                clearPartnersHoverTimer();
-                partnersHoverTimerRef.current = window.setTimeout(() => {
-                  setPartnersOpen(true);
-                  partnersHoverTimerRef.current = null;
+                clearDropdownHoverTimer();
+                dropdownHoverTimerRef.current = window.setTimeout(() => {
+                  setOpenDropdown(group.id);
+                  dropdownHoverTimerRef.current = null;
                 }, 180);
               }}
-              onPointerDown={clearPartnersHoverTimer}
+              onPointerDown={clearDropdownHoverTimer}
               onMouseLeave={() => {
-                clearPartnersHoverTimer();
-                if (!partnersRef.current?.contains(document.activeElement)) setPartnersOpen(false);
+                clearDropdownHoverTimer();
+                if (!dropdownRef(group.id).current?.contains(document.activeElement)) {
+                  setOpenDropdown((value) => value === group.id ? null : value);
+                }
               }}
               onBlur={(event) => {
                 if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-                  clearPartnersHoverTimer();
-                  setPartnersOpen(false);
+                  clearDropdownHoverTimer();
+                  setOpenDropdown((value) => value === group.id ? null : value);
                 }
               }}
             >
               <button
-                ref={partnersTriggerRef}
+                ref={(node) => { dropdownTriggerRef(group.id).current = node; }}
                 type="button"
-                data-testid="button-nav-ecosystem-partners"
-                aria-expanded={partnersOpen}
-                aria-controls="desktop-partners-menu"
-                onClick={() => setPartnersOpen((value) => !value)}
+                data-testid={`button-nav-${group.id}`}
+                aria-expanded={isOpen}
+                aria-controls={`desktop-${group.id}-menu`}
+                aria-haspopup="true"
+                onClick={() => setOpenDropdown((value) => value === group.id ? null : group.id)}
                 onKeyDown={(event) => {
                   if (event.key === "ArrowDown") {
                     event.preventDefault();
-                    setPartnersOpen(true);
-                    requestAnimationFrame(() => partnersRef.current?.querySelector<HTMLAnchorElement>("#desktop-partners-menu a")?.focus());
+                    setOpenDropdown(group.id);
+                    requestAnimationFrame(() =>
+                      dropdownRef(group.id).current?.querySelector<HTMLAnchorElement>(`#desktop-${group.id}-menu a`)?.focus(),
+                    );
                   }
                 }}
                 className={`link-quiet inline-flex items-center gap-1.5 whitespace-nowrap pb-0.5 text-[0.84rem] tracking-[0.03em] hover:text-ivory ${
-                  partnerActive ? "!bg-[length:100%_1px] text-ivory" : "text-ivory/80"
+                  isActive ? "!bg-[length:100%_1px] text-ivory" : "text-ivory/80"
                 }`}
               >
-                {n.label}
-                <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-300 ${partnersOpen ? "rotate-180" : ""}`} strokeWidth={1.5} aria-hidden />
+                {group.label}
+                <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} strokeWidth={1.5} aria-hidden />
               </button>
               <div
-                id="desktop-partners-menu"
+                id={`desktop-${group.id}-menu`}
                 role="group"
-                aria-label="Ecosystem partner pages"
-                hidden={!partnersOpen}
+                aria-label={`${group.label} pages`}
+                hidden={!isOpen}
                 className="absolute left-0 top-full z-50 mt-3 min-w-64 border-t border-gold/45 bg-patina py-2 shadow-[0_14px_32px_rgba(0,0,0,0.18)]"
               >
-                {partnerMenuItems.map((item) => (
+                {group.links.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
-                    data-testid={`link-nav-${item.href.slice(1).replace(/\/$/, "").replaceAll("/", "-")}`}
-                    aria-current={currentPath === item.href.replace(/\/+$/, "") ? "page" : undefined}
+                    data-testid={`link-nav-${group.id}-${item.href.slice(1).replace(/\/$/, "").replaceAll("/", "-")}`}
+                    aria-current={isHrefActive(item.href) ? "page" : undefined}
                     className="link-quiet block whitespace-nowrap px-5 py-3 text-[0.82rem] tracking-[0.02em] text-ivory/80 hover:bg-ivory/5 hover:text-ivory"
                   >
                     {item.label}
@@ -287,7 +320,9 @@ function Header() {
                 ))}
               </div>
             </div>
-          ) : (
+            );
+          })}
+          {NAV.map((n) => (
             <Link
               key={n.href}
               href={n.href}
@@ -301,12 +336,12 @@ function Header() {
             </Link>
           ))}
           <Link
-            href="/contact/"
-            data-testid="link-nav-contact"
-            aria-current={currentPath === "/contact" ? "page" : undefined}
+            href={PRIVATE_ACCESS_LINK.href}
+            data-testid="link-nav-private-access"
+            aria-current={isHrefActive(PRIVATE_ACCESS_LINK.href) ? "page" : undefined}
             className="cta-arrow btn-press inline-flex items-center gap-3 whitespace-nowrap border border-gold/70 px-5 py-2.5 text-[0.8rem] tracking-[0.06em] text-ivory hover:bg-gold hover:text-ink"
           >
-            Begin a Conversation <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden />
+            {PRIVATE_ACCESS_LINK.label} <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden />
           </Link>
         </nav>
         <button
@@ -316,7 +351,7 @@ function Header() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => {
-            setMobilePartnersOpen(false);
+            setMobileOpenGroup(null);
             setMenuPresent(true);
             setOpen(true);
           }}
@@ -358,72 +393,72 @@ function Header() {
               </button>
             </div>
             <nav aria-label="Mobile" className="mt-12 flex flex-col">
-              {items.map((n, i) => n.href === PARTNER_OVERVIEW.href ? (
-                <motion.div
-                  key={n.href}
-                  initial={reduce ? false : { opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.18 + i * 0.05, ease: EASE } }}
-                  exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8, transition: { duration: 0.2, delay: (items.length - i) * 0.025 } }}
-                  className="relative"
-                >
-                  <button
-                    type="button"
-                    aria-expanded={mobilePartnersOpen}
-                    aria-controls="mobile-partners-submenu"
-                    aria-current={partnerActive ? "location" : undefined}
-                    data-testid="button-menu-ecosystem-partners"
-                    onClick={() => setMobilePartnersOpen((value) => !value)}
-                    className="flex w-full items-baseline justify-between gap-5 py-5 text-left text-ivory"
-                  >
-                    <span className="flex items-baseline gap-5">
-                      <span className="w-6 text-[0.7rem] tracking-[0.2em] text-gold">0{i + 1}</span>
-                      <span className={`font-display text-[clamp(1.8rem,7vw,2.4rem)] font-light leading-none ${partnerActive ? "text-sand" : ""}`}>{n.label}</span>
-                    </span>
-                    <ChevronDown className={`mr-2 h-5 w-5 shrink-0 transition-transform duration-300 ${mobilePartnersOpen ? "rotate-180" : ""}`} strokeWidth={1.5} aria-hidden />
-                  </button>
-                  <motion.div
-                    id="mobile-partners-submenu"
-                    aria-hidden={!mobilePartnersOpen}
-                    initial={false}
-                    animate={mobilePartnersOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
-                    transition={{ duration: reduce ? 0 : 0.32, ease: EASE }}
-                    className="overflow-hidden pl-11"
-                  >
-                    {partnerMenuItems.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        tabIndex={mobilePartnersOpen ? undefined : -1}
-                        aria-current={currentPath === item.href.replace(/\/+$/, "") ? "page" : undefined}
-                        data-testid={`link-menu-${item.href.slice(1).replace(/\/$/, "").replaceAll("/", "-")}`}
-                        className="block py-3 font-display text-[1.2rem] font-light text-ivory/80 hover:text-ivory"
+              {mobileMenuItems.map((item, i) => {
+                const motionProps = {
+                  initial: reduce ? false as const : { opacity: 0, y: 18 },
+                  animate: { opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.18 + i * 0.05, ease: EASE } },
+                  exit: reduce ? { opacity: 0 } : { opacity: 0, y: -8, transition: { duration: 0.2, delay: (mobileMenuItems.length - i) * 0.025 } },
+                };
+                if (item.kind === "group") {
+                  const isGroupOpen = mobileOpenGroup === item.group.id;
+                  const isActive = item.group.id === "about" ? aboutActive : partnerActive;
+                  return (
+                    <motion.div key={`group-${item.group.id}`} {...motionProps} className="relative">
+                      <button
+                        type="button"
+                        aria-expanded={isGroupOpen}
+                        aria-controls={`mobile-${item.group.id}-submenu`}
+                        aria-current={isActive ? "location" : undefined}
+                        data-testid={`button-menu-${item.group.id}`}
+                        onClick={() => setMobileOpenGroup((value) => value === item.group.id ? null : item.group.id)}
+                        className="flex w-full items-baseline justify-between gap-5 py-5 text-left text-ivory"
                       >
-                        {item.label}
-                      </Link>
-                    ))}
+                        <span className="flex items-baseline gap-5">
+                          <span className="w-6 text-[0.7rem] tracking-[0.2em] text-gold">0{i + 1}</span>
+                          <span className={`font-display text-[clamp(1.8rem,7vw,2.4rem)] font-light leading-none ${isActive ? "text-sand" : ""}`}>{item.group.label}</span>
+                        </span>
+                        <ChevronDown className={`mr-2 h-5 w-5 shrink-0 transition-transform duration-300 ${isGroupOpen ? "rotate-180" : ""}`} strokeWidth={1.5} aria-hidden />
+                      </button>
+                      <motion.div
+                        id={`mobile-${item.group.id}-submenu`}
+                        aria-hidden={!isGroupOpen}
+                        initial={false}
+                        animate={isGroupOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
+                        transition={{ duration: reduce ? 0 : 0.32, ease: EASE }}
+                        className="overflow-hidden pl-11"
+                      >
+                        {item.group.links.map((link) => (
+                          <Link
+                            key={link.href}
+                            href={link.href}
+                            tabIndex={isGroupOpen ? undefined : -1}
+                            aria-current={isHrefActive(link.href) ? "page" : undefined}
+                            data-testid={`link-menu-${item.group.id}-${link.href.slice(1).replace(/\/$/, "").replaceAll("/", "-")}`}
+                            className="block py-3 font-display text-[1.2rem] font-light text-ivory/80 hover:text-ivory"
+                          >
+                            {link.label}
+                          </Link>
+                        ))}
+                      </motion.div>
+                      <DrawLine tone="light" delay={0.25 + i * 0.05} />
+                    </motion.div>
+                  );
+                }
+                return (
+                  <motion.div key={`link-${item.link.href}`} {...motionProps} className="relative">
+                    <Link
+                      href={item.link.href}
+                      data-testid={`link-menu-${item.link.href.slice(1).replace(/\/$/, "").replaceAll("/", "-")}`}
+                      aria-current={isHrefActive(item.link.href) ? "page" : undefined}
+                      className="flex items-baseline gap-5 py-5 text-ivory"
+                    >
+                      <span className="w-6 text-[0.7rem] tracking-[0.2em] text-gold">0{i + 1}</span>
+                      <span className={`font-display text-[clamp(1.8rem,7vw,2.4rem)] font-light leading-none ${item.link.href === PRIVATE_ACCESS_LINK.href ? "italic text-sand" : ""}`}>{item.link.label}</span>
+                    </Link>
+                    <DrawLine tone="light" delay={0.25 + i * 0.05} />
                   </motion.div>
-                  <DrawLine tone="light" delay={0.25 + i * 0.05} />
-                </motion.div>
-              ) : (
-                <motion.div
-                  key={n.href}
-                  initial={reduce ? false : { opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.18 + i * 0.05, ease: EASE } }}
-                  exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8, transition: { duration: 0.2, delay: (items.length - i) * 0.025 } }}
-                  className="relative"
-                >
-                  <Link
-                    href={n.href}
-                    data-testid={`link-menu-${n.href.slice(1).replace(/\/$/, "")}`}
-                    aria-current={currentPath === n.href.replace(/\/+$/, "") ? "page" : undefined}
-                    className="flex items-baseline gap-5 py-5 text-ivory"
-                  >
-                    <span className="w-6 text-[0.7rem] tracking-[0.2em] text-gold">0{i + 1}</span>
-                    <span className={`font-display text-[clamp(1.8rem,7vw,2.4rem)] font-light leading-none ${i === items.length - 1 ? "italic text-sand" : ""}`}>{n.label}</span>
-                  </Link>
-                  <DrawLine tone="light" delay={0.25 + i * 0.05} />
-                </motion.div>
-              ))}
+                );
+              })}
             </nav>
             <motion.div
               className="mt-auto pt-12"
@@ -466,21 +501,13 @@ function Footer() {
         <DrawLine tone="light" className="mt-20" />
         <div className="flex flex-col gap-8 pt-8 md:flex-row md:items-center md:justify-between">
           <nav aria-label="Footer" className="flex flex-wrap gap-x-8 gap-y-3">
-            {[
-              ...NAV,
-              ...PARTNER_GROUPS.map(({ href, name }) => ({ href, label: name })),
-              { href: "/contact/", label: "Contact" },
-            ].map((n) => (
+            {FOOTER_NAV.map((n) => (
               <Link key={n.href} href={n.href} className="link-quiet pb-0.5 text-[0.82rem] text-ivory/75 hover:text-ivory" data-testid={`link-footer-${n.href.slice(1).replace(/\/$/, "").replaceAll("/", "-")}`}>
                 {n.label}
               </Link>
             ))}
           </nav>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <nav aria-label="Information" className="flex gap-x-5">
-              <Link href="/faq/" className="link-quiet pb-0.5 text-[0.75rem] text-ivory/60 hover:text-ivory" data-testid="link-footer-faq">FAQ</Link>
-              <Link href="/privacy/" className="link-quiet pb-0.5 text-[0.75rem] text-ivory/60 hover:text-ivory" data-testid="link-footer-privacy">Privacy</Link>
-            </nav>
             <p className="text-[0.75rem] tracking-[0.04em] text-ivory/50">© 2026 Crystal Estates Development LLC · Design-led real estate development · California</p>
           </div>
         </div>

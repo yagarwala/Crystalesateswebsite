@@ -42,7 +42,7 @@ export default function PartnerBuyers() {
             </p>
             <div className="mt-8">
               <ArrowLink href="/private-access/" testId="link-buyers-private-access">
-                Register through Private Access
+                Register your interest
               </ArrowLink>
             </div>
           </Rise>

@@ -1,5 +1,3 @@
-import { Link } from "wouter";
-import { ArrowRight } from "lucide-react";
 import { ArrowLink, PageHead, StudyFigure, wrap } from "@/components/site";
 import { brand, useSeo } from "@/lib/site";
 import { DrawLine, Frame, Rise } from "@/components/motion";
@@ -106,12 +104,6 @@ export default function About() {
               Meet the Founders
             </ArrowLink>
           </div>
-          <p className="mt-10 text-center text-[0.9rem] text-ink/60">
-            Or{" "}
-            <Link href="/contact/" className="link-quiet inline-flex items-center gap-1 text-patina" data-testid="link-about-contact">
-              begin a conversation <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden />
-            </Link>
-          </p>
         </div>
       </section>
     </>

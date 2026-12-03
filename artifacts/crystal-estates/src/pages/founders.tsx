@@ -33,7 +33,7 @@ export default function Founders() {
           </Rise>
           <div className="lg:col-span-3 lg:col-start-10 lg:self-end">
             <ArrowLink href="/contact/" testId="link-founders-contact">
-              Begin a Conversation
+              Contact us
             </ArrowLink>
           </div>
         </div>

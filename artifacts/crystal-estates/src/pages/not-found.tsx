@@ -13,7 +13,7 @@ export default function NotFound() {
         <p className="mt-8 max-w-lg text-ivory/75">The page you were looking for has moved or does not exist. Let us take you somewhere considered.</p>
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
           <ArrowLink href="/" variant="gold" testId="link-404-home">Return home</ArrowLink>
-          <ArrowLink href="/contact/" variant="light" testId="link-404-contact">Begin a Conversation</ArrowLink>
+          <ArrowLink href="/contact/" variant="light" testId="link-404-contact">Contact us</ArrowLink>
         </div>
       </div>
     </section>
