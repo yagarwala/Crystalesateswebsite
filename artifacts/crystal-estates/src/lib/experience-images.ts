@@ -154,9 +154,9 @@ export const EXPERIENCE_IMAGES = {
   "alt-drx-card": {
     "src": "/images/experience/alt-drx-card.webp",
     "avif": "/images/experience/alt-drx-card.avif",
-    "width": 800,
-    "height": 1000,
-    "bytes": 30524
+    "width": 1200,
+    "height": 800,
+    "bytes": 41768
   },
   "alt-drx-listings": {
     "src": "/images/experience/alt-drx-listings.webp",

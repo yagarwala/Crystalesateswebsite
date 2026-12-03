@@ -192,8 +192,10 @@ async function main() {
     srcSet: true,
   });
   await addImage("alt-drx-card", "alt-drx-home.jpg", {
-    extract: { left: 0, top: 248, width: 2400, height: 1144 },
-    resize: { width: 800, height: 1000, fit: "cover", position: "attention" },
+    // 3:2 window on the logo, headline, and product panel. The old 4:5
+    // attention crop left a black band that filled the shorter cards.
+    extract: { left: 0, top: 244, width: 1560, height: 1040 },
+    resize: { width: 1200, height: 800, fit: "cover", position: "centre" },
     modulate: { saturation: 0.85 },
     maxBytes: 150 * 1024,
     hardCap: 150 * 1024,
