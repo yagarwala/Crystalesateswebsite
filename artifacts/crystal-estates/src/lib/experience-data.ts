@@ -238,7 +238,7 @@ export const PROJECTS: Record<string, ProjectDetail> = {
     links: [
       {
         label: "Watch the film on YouTube",
-        href: "https://www.youtube.com/watch?v=uLtT2VnqIOg&t=88s",
+        href: "https://www.youtube.com/watch?v=uLtT2VnqIOg",
         external: true,
       },
     ],

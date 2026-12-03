@@ -101,19 +101,25 @@ export function ExperienceCarousel() {
         ref={viewportRef}
         className="experience-viewport"
         onPointerDown={(event) => {
-          if (reduce.current || event.pointerType === "mouse" && event.button !== 0) return;
+          if (event.button !== 0) return;
           drag.current = { on: true, pointer: event.pointerId, x: event.clientX, origin: offset.current, moved: false };
-          event.currentTarget.setPointerCapture(event.pointerId);
         }}
         onPointerMove={(event) => {
-          if (!drag.current.on || event.pointerId !== drag.current.pointer) return;
+          if (!drag.current.on || event.pointerId !== drag.current.pointer || reduce.current) return;
           const delta = event.clientX - drag.current.x;
-          if (Math.abs(delta) > 6) drag.current.moved = true;
+          if (Math.abs(delta) <= 6) return;
+          drag.current.moved = true;
+          if (!event.currentTarget.hasPointerCapture(event.pointerId)) {
+            event.currentTarget.setPointerCapture(event.pointerId);
+          }
           wrap(drag.current.origin - delta);
         }}
         onPointerUp={(event) => {
           if (event.pointerId !== drag.current.pointer) return;
           drag.current.on = false;
+          if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+            event.currentTarget.releasePointerCapture(event.pointerId);
+          }
         }}
         onPointerCancel={() => {
           drag.current.on = false;
@@ -129,14 +135,14 @@ export function ExperienceCarousel() {
           <ul ref={setRef} className="experience-set">
             {EXPERIENCE_CARDS.map((card) => (
               <li key={card.slug} className="experience-slide">
-                <ExperienceCardView card={card} />
+                <ExperienceCardView card={card} compact />
               </li>
             ))}
           </ul>
           <ul className="experience-set experience-duplicate" aria-hidden="true">
             {EXPERIENCE_CARDS.map((card) => (
               <li key={`${card.slug}-clone`} className="experience-slide">
-                <ExperienceCardView card={card} tabIndex={-1} />
+                <ExperienceCardView card={card} compact tabIndex={-1} />
               </li>
             ))}
           </ul>

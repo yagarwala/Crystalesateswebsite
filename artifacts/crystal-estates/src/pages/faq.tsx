@@ -27,7 +27,7 @@ export default function Faq() {
     <>
       <PageHead eyebrow="FAQ" title="Questions, answered plainly." />
       <section className="on-ivory bg-ivory">
-        <div className={`${wrap} py-16 lg:py-24`}>
+        <div className={`${wrap} py-16 lg:py-14`}>
           <div className="faq-list max-w-4xl">
             {FAQ_ITEMS.map((item, index) => (
               <details

@@ -52,89 +52,68 @@ export function ExperienceDetail({ project }: { project: ProjectDetail }) {
   const { prev, next } = neighbors(project.slug as ProjectSlug);
   return (
     <article className="on-ivory bg-ivory">
-      <div className={`${wrap} pt-28 lg:pt-36`}>
+      <div className={`${wrap} pt-24 lg:pt-28`}>
         <Link href="/experience/" className="link-quiet inline-flex items-center gap-2 pb-1 text-[0.88rem] text-patina">
           <span aria-hidden>←</span> All affiliated experience
         </Link>
-      </div>
-      <div className={`${wrap} pt-6`}>
-        <figure className={project.browserFrame ? "mx-auto max-w-5xl" : ""}>
-          {project.browserFrame ? (
-            <div className="overflow-hidden border border-patina/15 bg-[#141416]">
-              <div className="flex items-center gap-2 border-b border-white/10 px-4 py-2.5" aria-hidden>
-                <span className="h-1.5 w-1.5 rounded-full bg-gold/80" />
-                <span className="h-1.5 w-1.5 rounded-full bg-ivory/30" />
-                <span className="h-1.5 w-1.5 rounded-full bg-ivory/30" />
-                <span className="ml-3 truncate text-[0.68rem] tracking-[0.04em] text-ivory/45">altdrx.com</span>
-              </div>
-              <ExperiencePicture
-                image={project.hero}
-                alt={project.heroAlt}
-                eager
-                sizes="(min-width: 1024px) 64rem, 100vw"
-                className="w-full object-top"
-                fit="contain"
+        <div className="mt-5 grid items-start gap-8 lg:mt-6 lg:grid-cols-12 lg:gap-10">
+          <header className="lg:col-span-7">
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <span className="experience-pill">{project.tag}</span>
+              <span className="inline-flex items-center gap-1.5 text-[0.92rem] text-ink/70">
+                <Flag country={project.country} />
+                {project.location}
+              </span>
+            </p>
+            <h1 className="mt-3 font-display text-[clamp(2.2rem,4vw,3.6rem)] font-light leading-[1.02] text-patina">
+              {project.name}
+            </h1>
+            <p className="mt-2 font-display text-[clamp(1.15rem,1.8vw,1.45rem)] font-light italic leading-snug text-gold-deep">
+              {project.subtitle}
+            </p>
+            {project.slug === "divine-serenity" && (
+              <img
+                src={`${BASE}${DIVINE_WORDMARK.src}`}
+                alt=""
+                width={DIVINE_WORDMARK.width}
+                height={DIVINE_WORDMARK.height}
+                className="mt-4 h-7 w-auto"
               />
+            )}
+            <p className="mt-4 max-w-2xl text-[1rem] leading-[1.7] text-ink/80">{project.overview}</p>
+            <dl className="mt-5 border-t border-patina/15">
+              {project.facts.map((fact) => (
+                <div key={fact.label} className="grid grid-cols-1 gap-1 border-b border-patina/15 py-2.5 sm:grid-cols-[9.5rem_1fr] sm:gap-4">
+                  <dt className="text-[0.72rem] uppercase tracking-[0.12em] text-ink/50">{fact.label}</dt>
+                  <dd className="text-[0.92rem] leading-snug text-ink">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-4">
+              <Mark project={project} />
             </div>
-          ) : (
-            <ExperiencePicture
-              image={project.hero}
-              alt={project.heroAlt}
-              eager
-              sizes="(min-width: 1440px) 1328px, 100vw"
-              className="w-full"
-            />
-          )}
-        </figure>
+          </header>
+          <figure className="lg:col-span-5">
+            {project.browserFrame ? (
+              <div className="overflow-hidden border border-patina/15 bg-[#141416]">
+                <div className="flex items-center gap-2 border-b border-white/10 px-3 py-2" aria-hidden>
+                  <span className="h-1.5 w-1.5 rounded-full bg-gold/80" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-ivory/30" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-ivory/30" />
+                  <span className="ml-2 truncate text-[0.68rem] tracking-[0.04em] text-ivory/45">altdrx.com</span>
+                </div>
+                <ExperiencePicture image={project.hero} alt={project.heroAlt} eager sizes="(min-width: 1024px) 36vw, 100vw" className="aspect-[4/3] w-full object-top" />
+              </div>
+            ) : (
+              <ExperiencePicture image={project.hero} alt={project.heroAlt} eager sizes="(min-width: 1024px) 36vw, 100vw" className="aspect-[4/3] w-full" />
+            )}
+          </figure>
+        </div>
       </div>
 
-      <div className={`${wrap} grid gap-12 py-14 lg:grid-cols-12 lg:gap-16 lg:py-20`}>
-        <header className="lg:col-span-7">
-          <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <span className="experience-pill">{project.tag}</span>
-            <span className="inline-flex items-center gap-1.5 text-[0.92rem] text-ink/70">
-              <Flag country={project.country} />
-              {project.location}
-            </span>
-          </p>
-          <h1 className="mt-5 font-display text-[clamp(2.8rem,6vw,5rem)] font-light leading-[0.98] text-patina">
-            {project.name}
-          </h1>
-          <p className="mt-4 font-display text-[clamp(1.25rem,2vw,1.7rem)] font-light italic leading-snug text-gold-deep">
-            {project.subtitle}
-          </p>
-          {project.slug === "divine-serenity" && (
-            <img
-              src={`${BASE}${DIVINE_WORDMARK.src}`}
-              alt=""
-              width={DIVINE_WORDMARK.width}
-              height={DIVINE_WORDMARK.height}
-              className="mt-6 h-8 w-auto"
-            />
-          )}
-          <p className="mt-8 max-w-2xl text-[1.05rem] leading-[1.8] text-ink/80">{project.overview}</p>
-          {project.youtube && (
-            <div className="mt-10">
-              <YouTubeLite />
-            </div>
-          )}
-        </header>
-
-        <aside className="h-fit bg-sand p-6 sm:p-8 lg:sticky lg:top-28 lg:col-span-5">
-          <dl>
-            {project.facts.map((fact) => (
-              <div key={fact.label} className="grid grid-cols-1 gap-1 border-t border-patina/15 py-3.5 sm:grid-cols-[9.5rem_1fr] sm:gap-4">
-                <dt className="text-[0.78rem] uppercase tracking-[0.12em] text-ink/50">{fact.label}</dt>
-                <dd className="text-[0.98rem] leading-snug text-ink">{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="mt-6 border-t border-patina/15 pt-6">
-            <Mark project={project} />
-          </div>
-        </aside>
-
-        <div className="space-y-12 lg:col-span-7">
+      <div className={`${wrap} space-y-8 py-8 lg:space-y-10 lg:py-10`}>
+        {project.youtube && <YouTubeLite />}
+        <div className="space-y-8 lg:space-y-10">
           <section>
             <h2 className="font-display text-[clamp(1.7rem,3vw,2.3rem)] font-light text-patina">Role</h2>
             <p className="mt-4 text-[1.02rem] leading-[1.8] text-ink/78">{project.role}</p>
@@ -205,7 +184,7 @@ export function ExperienceDetail({ project }: { project: ProjectDetail }) {
       </div>
 
       {(project.brochure || (project.documents && project.documents.length > 0) || project.links.length > 0) && (
-        <div className={`${wrap} space-y-12 border-t border-patina/15 pb-8 pt-12`}>
+        <div className={`${wrap} space-y-8 border-t border-patina/15 pb-8 pt-12`}>
           {project.brochure && <BrochurePreview brochure={project.brochure} />}
           <ul className="flex flex-col gap-3">
             {project.links.map((link) => (

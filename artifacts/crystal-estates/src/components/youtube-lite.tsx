@@ -10,7 +10,7 @@ export function YouTubeLite() {
       <div className="relative aspect-video overflow-hidden bg-patina">
         {play ? (
           <iframe
-            src="https://www.youtube-nocookie.com/embed/uLtT2VnqIOg?start=88&autoplay=1&rel=0"
+            src="https://www.youtube-nocookie.com/embed/uLtT2VnqIOg?autoplay=1&rel=0"
             title="Crystal Manor film"
             allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
@@ -40,7 +40,7 @@ export function YouTubeLite() {
       <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-3 text-[0.82rem] text-ink/60">
         <span>Project film by The Carpet Area Consultants.</span>
         <a
-          href="https://www.youtube.com/watch?v=uLtT2VnqIOg&t=88s"
+          href="https://www.youtube.com/watch?v=uLtT2VnqIOg"
           target="_blank"
           rel="noopener noreferrer"
           className="link-quiet text-patina"

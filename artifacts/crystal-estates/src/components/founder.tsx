@@ -6,12 +6,12 @@ import { brand, type Founder } from "@/lib/site";
 import { Collapse, EASE } from "@/components/motion";
 
 /** Real founder portrait, 3:4, eye-lines matched by the prepared crops. Never upscaled beyond source. */
-export function Portrait({ f, className = "" }: { f: Founder; className?: string }) {
+export function Portrait({ f, className = "", maxWidth }: { f: Founder; className?: string; maxWidth?: number }) {
   const reduce = useReducedMotion();
   return (
     <motion.div
       className={`group/p relative aspect-[3/4] w-full overflow-hidden bg-patina ${className}`}
-      style={{ maxWidth: f.w }}
+      style={{ maxWidth: maxWidth ?? f.w }}
       initial={reduce ? false : { clipPath: "inset(0% 0% 8% 0%)" }}
       whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
       viewport={{ once: true, amount: 0.2 }}
@@ -35,10 +35,10 @@ export function Portrait({ f, className = "" }: { f: Founder; className?: string
   );
 }
 
-export function FounderEmail({ f, tone = "dark" }: { f: Founder; tone?: "dark" | "light" }) {
+export function FounderEmail({ f, tone = "dark", compact = false }: { f: Founder; tone?: "dark" | "light"; compact?: boolean }) {
   const linkTone = tone === "dark" ? "text-patina" : "text-gold";
   return (
-    <div className={`mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.95rem] ${linkTone}`}>
+    <div className={`${compact ? "mt-3 gap-x-4 text-[0.88rem]" : "mt-6 gap-x-5 text-[0.95rem]"} flex flex-wrap items-center gap-y-2 ${linkTone}`}>
       <a
         href={`mailto:${f.email}`}
         className="link-quiet email-wrap inline-flex items-center gap-2.5 pb-0.5"

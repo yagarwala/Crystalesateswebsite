@@ -10,32 +10,35 @@ export default function LandTransactions() {
   const { prev, next } = neighbors("land-transactions");
   return (
     <article className="on-ivory bg-ivory">
-      <div className={`${wrap} pt-28 lg:pt-36`}>
+      <div className={`${wrap} pt-24 lg:pt-28`}>
         <Link href="/experience/" className="link-quiet inline-flex items-center gap-2 pb-1 text-[0.88rem] text-patina">
           <span aria-hidden>←</span> All affiliated experience
         </Link>
+        <header className="mt-5 grid items-start gap-8 lg:mt-6 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-7">
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <span className="experience-pill">Land Transactions</span>
+              <span className="inline-flex items-center gap-1.5 text-[0.92rem] text-ink/70">
+                <Flag country="us" />
+                United States
+              </span>
+            </p>
+            <h1 className="mt-3 font-display text-[clamp(2.2rem,4vw,3.6rem)] font-light leading-[1.02] text-patina">
+              Land Transactions
+            </h1>
+            <p className="mt-2 font-display text-[clamp(1.15rem,1.8vw,1.45rem)] font-light italic text-gold-deep">
+              Off-market land, sourced and facilitated by Oliver Spina
+            </p>
+            <p className="mt-4 max-w-2xl text-[1rem] leading-[1.7] text-ink/80">
+              Oliver Spina has sourced and facilitated off-market land transactions across the United States, working directly with owners from the first outreach through negotiation and closing. Each transaction below began with an owner rather than a listing, and each was carried through with care on both sides of the table. The same discipline guides how Crystal Estates finds homes and land in California.
+            </p>
+          </div>
+          <figure className="lg:col-span-5">
+            <ExperiencePicture image={LAND_STUDIES[0].image} alt={LAND_STUDIES[0].alt} eager sizes="(min-width: 1024px) 36vw, 100vw" className="aspect-[4/3] w-full" />
+          </figure>
+        </header>
       </div>
-      <header className={`${wrap} grid gap-8 pb-8 pt-8 lg:grid-cols-12 lg:pt-12`}>
-        <div className="lg:col-span-7">
-          <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <span className="experience-pill">Land Transactions</span>
-            <span className="inline-flex items-center gap-1.5 text-[0.92rem] text-ink/70">
-              <Flag country="us" />
-              United States
-            </span>
-          </p>
-          <h1 className="mt-5 font-display text-[clamp(2.8rem,6vw,5rem)] font-light leading-[0.98] text-patina">
-            Land Transactions
-          </h1>
-          <p className="mt-4 font-display text-[clamp(1.25rem,2vw,1.7rem)] font-light italic text-gold-deep">
-            Off-market land, sourced and facilitated by Oliver Spina
-          </p>
-          <p className="mt-8 max-w-2xl text-[1.05rem] leading-[1.8] text-ink/80">
-            Oliver Spina has sourced and facilitated off-market land transactions across the United States, working directly with owners from the first outreach through negotiation and closing. Each transaction below began with an owner rather than a listing, and each was carried through with care on both sides of the table. The same discipline guides how Crystal Estates finds homes and land in California.
-          </p>
-        </div>
-      </header>
-      <div className="space-y-16 pb-8 lg:space-y-24">
+      <div className="space-y-10 pb-8 lg:space-y-14">
         {LAND_STUDIES.map((study, index) => (
           <section id={study.id} key={study.id} className={`${wrap} scroll-mt-28 grid items-center gap-8 lg:grid-cols-12 lg:gap-12`}>
             <figure className={index % 2 === 1 ? "lg:col-span-6 lg:col-start-7 lg:row-start-1" : "lg:col-span-6"}>

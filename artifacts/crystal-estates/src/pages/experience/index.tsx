@@ -22,7 +22,7 @@ export default function ExperienceIndex() {
   return (
     <>
       <section className="bg-patina text-ivory">
-        <div className={`${wrap} pb-16 pt-32 lg:pb-24 lg:pt-44`}>
+        <div className={`${wrap} pb-10 pt-24 lg:pb-12 lg:pt-28`}>
           <p className="eyebrow text-gold">Affiliated Experience</p>
           <h1 className="mt-6 max-w-4xl font-display text-[clamp(2.8rem,6.4vw,5.6rem)] font-light leading-[0.98]">
             Affiliated Experience
@@ -55,7 +55,7 @@ export default function ExperienceIndex() {
               );
             })}
           </div>
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
             {cards.map((card) => (
               <li key={card.slug}>
                 <ExperienceCardView card={card} showReadMore className="h-full border border-patina/10" />

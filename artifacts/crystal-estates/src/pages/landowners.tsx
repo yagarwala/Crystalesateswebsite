@@ -23,8 +23,8 @@ export default function Landowners() {
       />
 
       <section className="on-ivory bg-ivory">
-        <div className={`${wrap} grid gap-14 py-20 lg:grid-cols-12 lg:py-28`}>
-          <div className="space-y-12 lg:col-span-8 lg:col-start-4">
+        <div className={`${wrap} grid gap-8 py-12 lg:grid-cols-12 lg:py-16`}>
+          <div className="space-y-8 lg:col-span-8 lg:col-start-4">
             <section>
               <DrawLine />
               <h2 className="mt-6 font-display text-[clamp(1.8rem,3.5vw,2.8rem)] font-light leading-tight text-patina">

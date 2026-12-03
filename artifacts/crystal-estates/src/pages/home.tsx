@@ -35,7 +35,7 @@ function Hero() {
         data-testid="img-home-hero"
       />
       <div className="hero-shade pointer-events-none absolute inset-0" aria-hidden />
-      <div className={`${wrap} hero-layout relative z-10 flex w-full items-center pt-28 pb-12 sm:pt-32 lg:pt-36 lg:pb-16`}>
+      <div className={`${wrap} hero-layout relative z-10 flex w-full items-center pt-24 pb-10 sm:pt-28 lg:pt-32 lg:pb-12`}>
         <div className="max-w-[54rem]">
           <motion.div {...enter(0, 6)}>
             <p className="hero-eyebrow eyebrow normal-case tracking-[0.08em] text-ivory/90" data-testid="text-hero-eyebrow">
@@ -72,7 +72,7 @@ export default function Home() {
 
       {/* INTRO */}
       <section className="on-ivory bg-ivory">
-        <div className={`${wrap} grid gap-14 py-24 lg:grid-cols-12 lg:py-40`}>
+        <div className={`${wrap} grid gap-8 py-14 lg:grid-cols-12 lg:py-14`}>
           <Rise className="lg:col-span-7">
             <h2 className="text-balance font-display text-[clamp(2.2rem,5vw,4.4rem)] font-light leading-[1.05] text-patina">
               The spaces we inhabit shape the lives we live.
@@ -95,19 +95,19 @@ export default function Home() {
       </section>
 
       <section className="on-ivory overflow-hidden bg-ivory" aria-labelledby="experience-heading">
-        <div className={`${wrap} border-t border-patina/10 pt-20 lg:pt-28`}>
+        <div className={`${wrap} border-t border-patina/10 pt-10 lg:pt-14`}>
           <p className="eyebrow text-gold-deep">Affiliated Experience</p>
-          <h2 id="experience-heading" className="mt-5 max-w-3xl font-display text-[clamp(2.2rem,4.8vw,4rem)] font-light leading-[1.05] text-patina">
+          <h2 id="experience-heading" className="mt-3 font-display text-[clamp(1.7rem,2.35vw,2.35rem)] font-light leading-[1.1] text-patina lg:whitespace-nowrap">
             Experience behind every place we create.
           </h2>
-          <p className="mt-6 max-w-2xl text-[1.05rem] leading-[1.75] text-ink/75">
+          <p className="mt-3 max-w-2xl text-[1rem] leading-[1.6] text-ink/75">
             Residential developments in India and Tanzania, land transactions across the United States, and the technology that shapes how buildings are planned and delivered.
           </p>
         </div>
-        <div className="mt-10 lg:mt-14">
+        <div className="mt-5 lg:mt-6">
           <ExperienceCarousel />
         </div>
-        <div className={`${wrap} pb-20 pt-8 lg:pb-28`}>
+        <div className={`${wrap} pb-20 pt-8 lg:pb-16`}>
           <Link href="/experience/" className="link-quiet inline-flex items-center gap-2 pb-1 text-[0.95rem] text-patina">
             View affiliated experience <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden />
           </Link>
@@ -117,7 +117,7 @@ export default function Home() {
 
       {/* BRAND MOMENT */}
       <section className="on-ivory bg-sand" aria-labelledby="mark-heading">
-        <div className={`${wrap} grid gap-10 py-24 lg:grid-cols-12 lg:items-end lg:gap-12 lg:py-32`}>
+        <div className={`${wrap} grid gap-10 py-14 lg:grid-cols-12 lg:items-end lg:gap-12 lg:py-12`}>
           <WallSign className="lg:col-span-8" />
           <div className="lg:col-span-4 lg:pb-14">
             <Rise>
@@ -133,14 +133,14 @@ export default function Home() {
       </section>
 
       <section className="on-ivory bg-ivory" aria-labelledby="themes-heading">
-        <div className={`${wrap} py-24 lg:py-36`}>
+        <div className={`${wrap} py-14 lg:py-12`}>
           <ThemeSelector />
         </div>
       </section>
 
       {/* VISION */}
       <section className="bg-patina text-ivory" aria-labelledby="vision-heading">
-        <div className={`${wrap} pt-24 lg:pt-32`}>
+        <div className={`${wrap} pt-24 lg:pt-20`}>
           <ElevationDrawing className="w-full max-w-5xl" />
         </div>
         <div className={`${wrap} grid gap-12 pb-8 pt-16 lg:grid-cols-12 lg:pb-10 lg:pt-20`}>
@@ -182,7 +182,7 @@ export default function Home() {
 
       {/* FOUNDERS */}
       <section className="on-ivory bg-ivory" aria-labelledby="founders-heading">
-        <div className={`${wrap} py-24 lg:py-36`}>
+        <div className={`${wrap} py-14 lg:py-12`}>
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <Rise>
               <p className="eyebrow text-gold-deep">Founders</p>
@@ -194,18 +194,17 @@ export default function Home() {
               Meet the founders <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden />
             </Link>
           </div>
-          <DrawLine className="mt-12" />
-          <div className="mt-14 grid gap-20 md:grid-cols-2 md:gap-10 lg:gap-20">
-            {FOUNDERS.map((f, k) => (
-              <article key={f.id} className={`grid gap-7 sm:grid-cols-[minmax(0,210px)_1fr] sm:gap-8 ${k === 1 ? "md:mt-24" : ""}`} data-testid={`card-home-founder-${f.id}`}>
-                <div className="block max-w-[260px] sm:max-w-none">
-                  <Portrait f={f} />
+          <DrawLine className="mt-6" />
+          <div className="mt-6 grid items-start gap-8 md:grid-cols-2 md:gap-12">
+            {FOUNDERS.map((f) => (
+              <article key={f.id} className="flex items-start gap-4" data-testid={`card-home-founder-${f.id}`}>
+                <div className="w-28 shrink-0 sm:w-32">
+                  <Portrait f={f} maxWidth={160} />
                 </div>
-                <div>
-                  <h3 className="font-display text-[1.85rem] leading-tight text-patina">{f.name}</h3>
-                  <p className="eyebrow mt-2 text-gold-deep">Co-founder</p>
-                  <FounderEmail f={f} />
-                  <p className="mt-6 leading-relaxed text-ink/75">{f.summary}</p>
+                <div className="min-w-0 pt-1">
+                  <h3 className="font-display text-[1.45rem] leading-tight text-patina sm:text-[1.6rem]">{f.name}</h3>
+                  <p className="eyebrow mt-1.5 text-gold-deep">Co-founder</p>
+                  <FounderEmail f={f} compact />
                 </div>
               </article>
             ))}
@@ -215,7 +214,7 @@ export default function Home() {
 
       {/* PARTNERS */}
       <section className="on-ivory bg-sand" aria-labelledby="partners-heading">
-        <div className={`${wrap} grid gap-14 py-24 lg:grid-cols-12 lg:py-36`}>
+        <div className={`${wrap} grid gap-8 py-14 lg:grid-cols-12 lg:py-12`}>
           <Rise className="lg:col-span-4">
             <p className="eyebrow text-gold-deep">{PARTNER_OVERVIEW.name}</p>
             <h2 id="partners-heading" className="mt-6 font-display text-[clamp(2.2rem,4.4vw,3.6rem)] font-light leading-[1.05] text-patina">
@@ -259,7 +258,7 @@ export default function Home() {
 
       {/* PRIVATE ACCESS */}
       <section className="on-ivory bg-ivory">
-        <div className={`${wrap} grid items-center gap-14 py-24 lg:grid-cols-12 lg:py-36`}>
+        <div className={`${wrap} grid items-center gap-8 py-14 lg:grid-cols-12 lg:py-12`}>
           <StudyFigure
             src={brand("cedar-garden-gate.webp")}
             alt="A cedar garden gate opens through a limestone wall beneath mature trees"

@@ -534,7 +534,7 @@ html { scroll-padding-top: 6.75rem; }
 }
 .experience-track { display: flex; width: max-content; will-change: transform; }
 .experience-set { display: flex; gap: 1.25rem; padding-left: 1.75rem; padding-right: 1.25rem; }
-.experience-slide { width: min(78vw, 22rem); flex: none; }
+.experience-slide { width: min(68vw, 15.75rem); flex: none; }
 .experience-pause, .experience-icon-btn {
   display: inline-flex;
   height: 2.5rem;
