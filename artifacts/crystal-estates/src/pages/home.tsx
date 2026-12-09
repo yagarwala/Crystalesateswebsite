@@ -38,26 +38,20 @@ function Hero() {
         <div className="max-w-[54rem]">
           <p className="hero-mask">
             <span className="hero-mask-line kicker block text-ivory/85" style={{ animationDelay: "0.08s" }} data-testid="text-hero-eyebrow">
-              Design-led real estate development, based in California.
+              California
             </span>
           </p>
-          <h1 id="hero-heading" className="mt-6 font-display text-[clamp(2.6rem,5.2vw,5.4rem)] font-light leading-[1.02]">
+          <h1 id="hero-heading" className="mt-6 max-w-[12em] font-display text-[clamp(2.35rem,4.4vw,4.35rem)] font-light leading-[1.08]">
             <span className="hero-mask block">
               <span className="hero-mask-line block" style={{ animationDelay: "0.16s" }}>
-                Exceptional Places.
+                Creating exceptional residential properties.
               </span>
             </span>
-            <em className="hero-cut block font-light text-sand">Effortless Living.</em>
           </h1>
-          <p className="hero-mask mt-6 max-w-md">
-            <span className="hero-mask-line copy block text-ivory/80" style={{ animationDelay: "0.42s" }}>
-              Thoughtfully designed homes and residential communities, shaped by architecture, nature and effortless ownership.
-            </span>
-          </p>
           <div className="hero-mask mt-9">
-            <span className="hero-mask-line inline-flex" style={{ animationDelay: "0.64s" }}>
-              <ArrowLink href="/about/" variant="gold" testId="link-hero-philosophy">
-                Discover Our Philosophy
+            <span className="hero-mask-line inline-flex" style={{ animationDelay: "0.42s" }}>
+              <ArrowLink href="/private-access/" variant="gold" testId="link-hero-philosophy">
+                Request Access
               </ArrowLink>
             </span>
           </div>
