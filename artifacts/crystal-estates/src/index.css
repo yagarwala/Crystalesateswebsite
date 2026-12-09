@@ -495,7 +495,7 @@ body { background: #F4EFE6; color: #1C1B1A; font-feature-settings: "ss01", "kern
 @keyframes tech-node-in { from { opacity: 0; } to { opacity: 1; } }
 .hero-eyebrow { text-transform: none; }
 .hero-shade {
-  background: linear-gradient(90deg, rgba(16, 41, 31, .62) 0%, rgba(16, 41, 31, .4) 38%, rgba(16, 41, 31, .12) 70%, rgba(16, 41, 31, 0) 100%);
+  background: linear-gradient(90deg, rgba(16, 41, 31, .58) 0%, rgba(16, 41, 31, .28) 28%, rgba(16, 41, 31, 0) 50%);
 }
 @keyframes page-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .page-in { animation: page-in .8s cubic-bezier(.2,.7,.2,1) both; }
@@ -527,7 +527,7 @@ body { background: #F4EFE6; color: #1C1B1A; font-feature-settings: "ss01", "kern
   .architectural-photo { transform: none !important; height: 100% !important; top: 0 !important; }
   .hero-image { object-position: 45% 50%; }
   .hero-shade {
-    background: linear-gradient(90deg, rgba(16, 41, 31, .58) 0%, rgba(16, 41, 31, .4) 55%, rgba(16, 41, 31, .24) 100%);
+    background: linear-gradient(90deg, rgba(16, 41, 31, .62) 0%, rgba(16, 41, 31, .32) 34%, rgba(16, 41, 31, 0) 52%);
   }
   .home-hero .hero-layout { padding-top: 7rem; padding-bottom: 2.5rem; }
 }
