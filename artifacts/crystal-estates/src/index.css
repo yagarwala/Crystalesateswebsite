@@ -463,14 +463,26 @@ body { background: #F4EFE6; color: #1C1B1A; font-feature-settings: "ss01", "kern
 .cta-arrow:hover svg, .cta-arrow:focus-visible svg { transform: translateX(4px); }
 .home-hero { min-height: 100vh; min-height: 100svh; }
 .home-hero .hero-layout { min-height: 100vh; min-height: 100svh; }
+@media (min-width: 1024px) {
+  .home-hero,
+  .home-hero .hero-layout { min-height: 66vh; height: 66vh; }
+}
 .hero-image { object-position: 50% 50%; }
 .hero-ken { transform-origin: 50% 60%; animation: hero-ken 16s cubic-bezier(.22,.7,.18,1) both; }
 @keyframes hero-ken { from { transform: scale(1.1); } to { transform: scale(1); } }
-.hero-mask { display: block; overflow: hidden; }
-.hero-mask-line { display: block; animation: hero-rise 1.05s cubic-bezier(.22,.7,.18,1) both; }
-.hero-cut { animation: hero-cut 1.35s cubic-bezier(.77,0,.18,1) .2s both; }
-@keyframes hero-cut { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes hero-rise { from { transform: translateY(115%); } to { transform: none; } }
+.hero-wipe { animation: hero-wipe 1.05s cubic-bezier(.16, 1, .3, 1) both; }
+.hero-company {
+  font-family: var(--app-font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  font-variant-caps: all-small-caps;
+}
+@keyframes hero-wipe {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); }
+}
 .tech-triangle { width: 100%; height: auto; }
 @media (min-width: 1024px) {
   .tech-triangle { width: min(100%, 30rem); margin-left: auto; }
@@ -593,8 +605,8 @@ html { scroll-padding-top: 6.75rem; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   .technology-glow { animation: none !important; opacity: .16 !important; }
-  .hero-ken, .hero-mask-line, .hero-cut, .tech-edge, .tech-spoke, .tech-travel, .tech-label, .tech-node, .tech-grid { animation: none !important; }
-  .hero-cut { clip-path: none !important; }
-  .hero-mask-line, .tech-label, .tech-node { opacity: 1 !important; transform: none !important; }
+  .hero-ken, .hero-wipe, .tech-edge, .tech-spoke, .tech-travel, .tech-label, .tech-node, .tech-grid { animation: none !important; }
+  .hero-wipe { opacity: 1 !important; clip-path: none !important; }
+  .tech-label, .tech-node { opacity: 1 !important; transform: none !important; }
   .tech-edge, .tech-spoke, .tech-travel { stroke-dashoffset: 0 !important; }
 }

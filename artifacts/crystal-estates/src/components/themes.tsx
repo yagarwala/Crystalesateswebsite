@@ -48,13 +48,13 @@ export function ThemeSelector() {
   const t = THEMES[active];
 
   return (
-    <div className="grid min-w-0 grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-7">
+    <div className="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7">
       <div className="min-w-0 lg:col-span-5 lg:pr-6">
         <p className="eyebrow text-gold-deep">Three considerations</p>
         <h2 id="themes-heading" className="section-title mt-3 text-balance text-patina">
           What we consider in every place we create.
         </h2>
-        <div className="relative mt-6">
+        <div className="relative mt-4">
           {/* the connecting spine between the three considerations */}
           <div aria-hidden data-testid="chapter-spine" className="absolute bottom-[16.6667%] left-[11.5px] top-[16.6667%]">
             <DrawLine direction="v" tone="dark" />
@@ -88,8 +88,8 @@ export function ThemeSelector() {
                   <span className="relative flex h-5 w-5 shrink-0 items-center justify-center sm:h-6 sm:w-6">
                     <span className={`block h-[7px] w-[7px] rotate-45 border transition-colors duration-500 ${on ? "border-gold-deep bg-gold-deep" : "border-ink/30 bg-sand"}`} />
                   </span>
-                  <span className="w-5 shrink-0 text-[0.65rem] tracking-[0.12em] text-gold-deep sm:w-6 sm:text-[0.72rem] sm:tracking-[0.18em]">0{i + 1}</span>
-                  <span className="name min-w-0 text-[1.45rem] leading-none sm:text-[1.6rem]">{th.label}</span>
+                  <span className="eyebrow w-6 shrink-0 text-gold-deep">0{i + 1}</span>
+                  <span className="name min-w-0 leading-none">{th.label}</span>
                   <span className="relative ml-auto h-px w-9 shrink-0 self-center sm:w-14 max-[399px]:hidden">
                     {on && (
                       <motion.span
@@ -127,7 +127,7 @@ export function ThemeSelector() {
               </AnimatePresence>
             </div>
           </figure>
-          <div className="mt-6 grid md:ml-[28%]">
+          <div className="mt-4 grid md:ml-[28%]">
             {THEMES.map((theme) => {
               const on = theme.key === t.key;
               return (
