@@ -463,14 +463,27 @@ body { background: #F4EFE6; color: #1C1B1A; font-feature-settings: "ss01", "kern
 .cta-arrow:hover svg, .cta-arrow:focus-visible svg { transform: translateX(4px); }
 .home-hero { min-height: 100vh; min-height: 100svh; }
 .home-hero .hero-layout { min-height: 100vh; min-height: 100svh; }
+@media (min-width: 1024px) {
+  .home-hero,
+  .home-hero .hero-layout { min-height: 66vh; height: 66vh; }
+}
 .hero-image { object-position: 50% 50%; }
 .hero-ken { transform-origin: 50% 60%; animation: hero-ken 16s cubic-bezier(.22,.7,.18,1) both; }
 @keyframes hero-ken { from { transform: scale(1.1); } to { transform: scale(1); } }
-.hero-mask { display: block; overflow: hidden; }
-.hero-mask-line { display: block; animation: hero-rise 1.05s cubic-bezier(.22,.7,.18,1) both; }
-.hero-cut { animation: hero-cut 1.35s cubic-bezier(.77,0,.18,1) .2s both; }
-@keyframes hero-cut { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes hero-rise { from { transform: translateY(115%); } to { transform: none; } }
+.hero-wipe { animation: hero-wipe 1.05s cubic-bezier(.16, 1, .3, 1) both; }
+.hero-company {
+  font-family: var(--app-font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.45;
+  font-variant-caps: all-small-caps;
+  color: rgba(244, 239, 230, 0.94);
+}
+@keyframes hero-wipe {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); }
+}
 .tech-triangle { width: 100%; height: auto; }
 @media (min-width: 1024px) {
   .tech-triangle { width: min(100%, 30rem); margin-left: auto; }
@@ -495,7 +508,7 @@ body { background: #F4EFE6; color: #1C1B1A; font-feature-settings: "ss01", "kern
 @keyframes tech-node-in { from { opacity: 0; } to { opacity: 1; } }
 .hero-eyebrow { text-transform: none; }
 .hero-shade {
-  background: linear-gradient(90deg, rgba(16, 41, 31, .58) 0%, rgba(16, 41, 31, .28) 28%, rgba(16, 41, 31, 0) 50%);
+  background: linear-gradient(90deg, rgba(6, 8, 7, .82) 0%, rgba(10, 14, 12, .58) 18%, rgba(16, 28, 24, .26) 36%, rgba(16, 41, 31, 0) 50%);
 }
 @keyframes page-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .page-in { animation: page-in .8s cubic-bezier(.2,.7,.2,1) both; }
@@ -527,13 +540,13 @@ body { background: #F4EFE6; color: #1C1B1A; font-feature-settings: "ss01", "kern
   .architectural-photo { transform: none !important; height: 100% !important; top: 0 !important; }
   .hero-image { object-position: 45% 50%; }
   .hero-shade {
-    background: linear-gradient(90deg, rgba(16, 41, 31, .62) 0%, rgba(16, 41, 31, .32) 34%, rgba(16, 41, 31, 0) 52%);
+    background: linear-gradient(90deg, rgba(6, 8, 7, .84) 0%, rgba(10, 14, 12, .62) 24%, rgba(16, 28, 24, .3) 42%, rgba(16, 41, 31, 0) 58%);
   }
   .home-hero .hero-layout { padding-top: 7rem; padding-bottom: 2.5rem; }
 }
 @media (min-width: 1024px) and (max-height: 760px) {
   .home-hero .hero-layout { padding-top: 7rem; padding-bottom: 2.5rem; }
-  .home-hero h1 { margin-top: 1.25rem; font-size: clamp(2.5rem, 6.8vh, 3.5rem); }
+  .home-hero h1 { margin-top: 1rem; font-size: clamp(2.05rem, 5.8vh, 3.15rem); }
   .hero-purpose { margin-top: 1.25rem; font-size: 1rem; }
   .hero-actions { margin-top: 1.5rem; }
 }
@@ -593,8 +606,8 @@ html { scroll-padding-top: 6.75rem; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   .technology-glow { animation: none !important; opacity: .16 !important; }
-  .hero-ken, .hero-mask-line, .hero-cut, .tech-edge, .tech-spoke, .tech-travel, .tech-label, .tech-node, .tech-grid { animation: none !important; }
-  .hero-cut { clip-path: none !important; }
-  .hero-mask-line, .tech-label, .tech-node { opacity: 1 !important; transform: none !important; }
+  .hero-ken, .hero-wipe, .tech-edge, .tech-spoke, .tech-travel, .tech-label, .tech-node, .tech-grid { animation: none !important; }
+  .hero-wipe { opacity: 1 !important; clip-path: none !important; }
+  .tech-label, .tech-node { opacity: 1 !important; transform: none !important; }
   .tech-edge, .tech-spoke, .tech-travel { stroke-dashoffset: 0 !important; }
 }

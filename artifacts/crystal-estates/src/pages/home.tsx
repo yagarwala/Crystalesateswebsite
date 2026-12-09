@@ -34,26 +34,23 @@ function Hero() {
         />
       </div>
       <div className="hero-shade pointer-events-none absolute inset-0" aria-hidden />
-      <div className={`${wrap} hero-layout relative z-10 flex w-full items-center pt-24 pb-10 sm:pt-28 lg:pt-32 lg:pb-12`}>
+      <div className={`${wrap} hero-layout relative z-10 flex w-full items-center pt-24 pb-10 sm:pt-28 lg:pt-28 lg:pb-10`}>
         <div className="max-w-[54rem]">
-          <p className="hero-mask">
-            <span className="hero-mask-line kicker block text-ivory/85" style={{ animationDelay: "0.08s" }} data-testid="text-hero-eyebrow">
-              California
+          <p className="hero-wipe" style={{ animationDelay: "0.05s" }}>
+            <span className="kicker block text-ivory/85" data-testid="text-hero-eyebrow">
+              Design-led real estate developer in California
             </span>
           </p>
-          <h1 id="hero-heading" className="mt-6 max-w-[12em] font-display text-[clamp(2.35rem,4.4vw,4.35rem)] font-light leading-[1.08]">
-            <span className="hero-mask block">
-              <span className="hero-mask-line block" style={{ animationDelay: "0.16s" }}>
-                Creating exceptional residential properties.
-              </span>
-            </span>
+          <h1 id="hero-heading" className="hero-wipe mt-4 max-w-[12em] font-display text-[clamp(2.12rem,3.96vw,3.92rem)] font-light leading-[1.08]" style={{ animationDelay: "0.16s" }}>
+            Creating exceptional residential properties.
           </h1>
-          <div className="hero-mask mt-9">
-            <span className="hero-mask-line inline-flex" style={{ animationDelay: "0.42s" }}>
-              <ArrowLink href="/private-access/" variant="gold" testId="link-hero-philosophy">
-                Request Access
-              </ArrowLink>
-            </span>
+          <p className="hero-wipe hero-company mt-3.5" style={{ animationDelay: "0.28s" }}>
+            Crystal Estates Development LLC
+          </p>
+          <div className="hero-wipe mt-6" style={{ animationDelay: "0.4s" }}>
+            <ArrowLink href="/private-access/" variant="gold" testId="link-hero-philosophy">
+              Request Access
+            </ArrowLink>
           </div>
         </div>
       </div>
@@ -69,7 +66,7 @@ export default function Home() {
 
       {/* INTRO */}
       <section className="on-ivory bg-ivory">
-        <div className={`${wrap} grid gap-8 py-8 lg:grid-cols-12 lg:py-10`}>
+        <div className={`${wrap} grid gap-6 py-6 lg:grid-cols-12 lg:py-8`}>
           <Rise className="lg:col-span-7">
             <h2 className="section-title text-balance text-patina">
               The spaces we inhabit shape the lives we live.
@@ -92,7 +89,7 @@ export default function Home() {
       </section>
 
       <section className="on-ivory overflow-hidden bg-ivory" aria-labelledby="experience-heading">
-        <div className={`${wrap} border-t border-patina/10 pt-8 lg:pt-10`}>
+        <div className={`${wrap} border-t border-patina/10 pt-6 lg:pt-8`}>
           <p className="eyebrow text-gold-deep">Affiliated Experience</p>
           <h2 id="experience-heading" className="section-title mt-3 text-patina">
             Experience behind every place we create.
@@ -104,7 +101,7 @@ export default function Home() {
         <div className="mt-5 lg:mt-6">
           <ExperienceCarousel />
         </div>
-        <div className={`${wrap} pb-8 pt-6 lg:pb-10`}>
+        <div className={`${wrap} pb-6 pt-4 lg:pb-8`}>
           <Link href="/experience/" className="link-quiet link-text inline-flex items-center gap-2 pb-1 text-patina">
             View affiliated experience <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden />
           </Link>
@@ -114,7 +111,7 @@ export default function Home() {
 
       {/* BRAND MOMENT */}
       <section className="on-ivory bg-sand" aria-labelledby="mark-heading">
-        <div className={`${wrap} grid items-end gap-6 py-8 lg:grid-cols-12 lg:gap-8 lg:py-10`}>
+        <div className={`${wrap} grid items-end gap-6 py-6 lg:grid-cols-12 lg:gap-8 lg:py-8`}>
           <WallSign className="lg:col-span-8" />
           <div className="lg:col-span-4">
             <h2 id="mark-heading" className="section-title text-patina">
@@ -128,17 +125,17 @@ export default function Home() {
       </section>
 
       <section className="on-ivory bg-ivory" aria-labelledby="themes-heading">
-        <div className={`${wrap} py-8 lg:py-10`}>
+        <div className={`${wrap} py-6 lg:py-8`}>
           <ThemeSelector />
         </div>
       </section>
 
       {/* VISION */}
       <section className="bg-patina text-ivory" aria-labelledby="vision-heading">
-        <div className={`${wrap} pt-8 lg:pt-10`}>
+        <div className={`${wrap} pt-6 lg:pt-8`}>
           <ElevationDrawing className="w-full max-w-5xl" />
         </div>
-        <div className={`${wrap} grid gap-8 pb-8 pt-6 lg:grid-cols-12 lg:pb-10 lg:pt-8`}>
+        <div className={`${wrap} grid gap-6 pb-6 pt-4 lg:grid-cols-12 lg:pb-8 lg:pt-6`}>
           <Rise className="lg:col-span-5">
             <p className="eyebrow text-gold">What we develop</p>
             <h2 id="vision-heading" className="section-title mt-3">
@@ -167,7 +164,7 @@ export default function Home() {
 
       {/* FOUNDERS */}
       <section className="on-ivory bg-ivory" aria-labelledby="founders-heading">
-        <div className={`${wrap} py-8 lg:py-10`}>
+        <div className={`${wrap} py-6 lg:py-8`}>
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <h2 id="founders-heading" className="section-title text-patina">
               The founders.
@@ -177,7 +174,7 @@ export default function Home() {
             </Link>
           </div>
           <DrawLine className="mt-6" />
-          <div className="mt-6 grid items-start gap-8 md:grid-cols-2 md:gap-8">
+          <div className="mt-5 grid items-start gap-6 md:grid-cols-2">
             {FOUNDERS.map((f) => (
               <article key={f.id} className="flex items-start gap-4" data-testid={`card-home-founder-${f.id}`}>
                 <div className="w-28 shrink-0 sm:w-32">
@@ -196,7 +193,7 @@ export default function Home() {
 
       {/* PARTNERS */}
       <section className="on-ivory bg-sand" aria-labelledby="partners-heading">
-        <div className={`${wrap} grid gap-6 py-8 lg:grid-cols-12 lg:py-10`}>
+        <div className={`${wrap} grid gap-6 py-6 lg:grid-cols-12 lg:py-8`}>
           <Rise className="lg:col-span-4">
             <p className="eyebrow text-gold-deep">{PARTNER_OVERVIEW.name}</p>
             <h2 id="partners-heading" className="section-title mt-3 text-patina">
@@ -208,7 +205,7 @@ export default function Home() {
               <li key={partner.name} className="border-t border-patina/15">
                 <div className="grid gap-1 py-3 sm:grid-cols-[14rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-x-6">
                   <h3 className="name text-patina">{partner.name}</h3>
-                  <p className="text-[0.9375rem] leading-snug text-ink/70">{partner.oneLiner}</p>
+                  <p className="copy text-ink/70">{partner.oneLiner}</p>
                   <Link
                     href={partner.ctaHref}
                     data-testid={`link-partner-${partner.name.toLowerCase().replaceAll(" ", "-")}`}
@@ -234,7 +231,7 @@ export default function Home() {
 
       {/* PRIVATE ACCESS */}
       <section className="on-ivory bg-ivory">
-        <div className={`${wrap} grid items-center gap-8 py-8 lg:grid-cols-12 lg:py-10`}>
+        <div className={`${wrap} grid items-center gap-6 py-6 lg:grid-cols-12 lg:py-8`}>
           <StudyFigure
             src={brand("cedar-garden-gate.webp")}
             alt="A cedar garden gate opens through a limestone wall beneath mature trees"
@@ -250,7 +247,7 @@ export default function Home() {
             <p className="copy mt-4 max-w-lg text-ink/75">
               We introduce residences personally and release them with care, rather than through broad public marketing.
             </p>
-            <div className="mt-7">
+            <div className="mt-6">
               <ArrowLink href="/private-access/" testId="link-home-private-access">
                 Request Private Access
               </ArrowLink>

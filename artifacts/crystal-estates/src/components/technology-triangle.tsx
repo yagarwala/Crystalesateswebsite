@@ -58,7 +58,7 @@ export function TechnologyTriangle() {
 
   return (
     <section ref={sectionRef} className="technology-section technology-figure text-ivory" aria-labelledby="technology-heading">
-      <div className={`${wrap} grid items-start gap-8 py-8 lg:grid-cols-2 lg:gap-x-16 lg:py-9`}>
+      <div className={`${wrap} grid items-start gap-6 py-6 lg:grid-cols-2 lg:gap-x-12 lg:py-8`}>
         <div>
           <p className="eyebrow text-gold">Technology</p>
           <h2 id="technology-heading" className="section-title mt-3 text-ivory">
