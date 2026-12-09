@@ -464,8 +464,10 @@ body { background: #F4EFE6; color: #1C1B1A; font-feature-settings: "ss01", "kern
 .home-hero { min-height: 100vh; min-height: 100svh; }
 .home-hero .hero-layout { min-height: 100vh; min-height: 100svh; }
 @media (min-width: 1024px) {
-  .home-hero,
-  .home-hero .hero-layout { min-height: 66vh; height: 66vh; }
+  .home-open { display: flex; flex-direction: column; height: 100svh; height: 100dvh; }
+  .home-hero { flex: 1 1 auto; min-height: 0; height: auto; }
+  .home-hero .hero-layout { min-height: 0; height: 100%; }
+  .home-philosophy { flex: 0 0 auto; }
 }
 .hero-image { object-position: 50% 50%; }
 .hero-ken { transform-origin: 50% 60%; animation: hero-ken 16s cubic-bezier(.22,.7,.18,1) both; }

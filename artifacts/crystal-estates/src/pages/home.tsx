@@ -62,17 +62,18 @@ export default function Home() {
   useSeo("home");
   return (
     <>
-      <Hero />
+      <div className="home-open">
+        <Hero />
 
-      {/* INTRO */}
-      <section className="on-ivory bg-ivory">
-        <div className={`${wrap} grid gap-6 py-6 lg:grid-cols-12 lg:py-8`}>
+        {/* INTRO */}
+        <section className="home-philosophy on-ivory bg-ivory">
+        <div className={`${wrap} grid items-center gap-4 py-4 lg:grid-cols-12 lg:gap-8 lg:py-5`}>
           <Rise className="lg:col-span-7">
             <h2 className="section-title text-balance text-patina">
               The spaces we inhabit shape the lives we live.
             </h2>
           </Rise>
-          <div className="relative lg:col-span-4 lg:col-start-9 lg:pl-10 lg:pt-2">
+          <div className="relative lg:col-span-4 lg:col-start-9 lg:pl-10">
             <div className="absolute inset-y-0 left-0 hidden lg:block">
               <DrawLine direction="v" />
             </div>
@@ -80,13 +81,14 @@ export default function Home() {
               <p className="copy text-ink/80">
                 We believe thoughtful architecture, natural surroundings and a long view of what makes a home feel exceptional belong together.
               </p>
-              <Link href="/about/" className="link-quiet link-text mt-6 inline-flex items-center gap-2 pb-1 text-patina" data-testid="link-intro-about">
+              <Link href="/about/" className="link-quiet link-text mt-4 inline-flex items-center gap-2 pb-1 text-patina" data-testid="link-intro-about">
                 Read about our philosophy <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden />
               </Link>
             </Rise>
           </div>
         </div>
-      </section>
+        </section>
+      </div>
 
       <section className="on-ivory overflow-hidden bg-ivory" aria-labelledby="experience-heading">
         <div className={`${wrap} border-t border-patina/10 pt-6 lg:pt-8`}>
