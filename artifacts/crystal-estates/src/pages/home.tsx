@@ -41,13 +41,13 @@ function Hero() {
               Design-led real estate developer in California
             </span>
           </p>
-          <h1 id="hero-heading" className="hero-wipe mt-5 max-w-[12em] font-display text-[clamp(2.35rem,4.4vw,4.35rem)] font-light leading-[1.08]" style={{ animationDelay: "0.16s" }}>
+          <h1 id="hero-heading" className="hero-wipe mt-4 max-w-[12em] font-display text-[clamp(2.12rem,3.96vw,3.92rem)] font-light leading-[1.08]" style={{ animationDelay: "0.16s" }}>
             Creating exceptional residential properties.
           </h1>
-          <p className="hero-wipe hero-company mt-4 text-ivory/75" style={{ animationDelay: "0.28s" }}>
+          <p className="hero-wipe hero-company mt-3.5" style={{ animationDelay: "0.28s" }}>
             Crystal Estates Development LLC
           </p>
-          <div className="hero-wipe mt-8" style={{ animationDelay: "0.4s" }}>
+          <div className="hero-wipe mt-6" style={{ animationDelay: "0.4s" }}>
             <ArrowLink href="/private-access/" variant="gold" testId="link-hero-philosophy">
               Request Access
             </ArrowLink>
