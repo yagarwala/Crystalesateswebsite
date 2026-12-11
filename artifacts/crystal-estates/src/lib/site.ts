@@ -48,7 +48,7 @@ export const FOUNDERS = [
     alt: "Portrait of Oliver Spina, co-founder of Crystal Estates, in a dark suit and tie",
     focus: "Acquisitions · Markets · Disciplined execution",
     summary: "Acquisitions, markets and disciplined execution.",
-    bio: "Born and raised in Los Angeles, Oliver studies Real Estate Development at the University of Southern California. He began in residential property with three years at St Arthur Homes in the United Kingdom, co-founded FST Property Group, a land acquisitions business working across Florida and Illinois, and later interned at Serac Group, a UK property technology company. He brings hands-on experience in sourcing land, negotiating with owners and closing transactions.",
+    bio: "Born and raised in Los Angeles, Oliver studied Real Estate Development at the University of Southern California. He began in residential property with three years at St Arthur Homes in the United Kingdom, co-founded FST Property Group, a land acquisitions business working across Florida and Illinois, and later interned at Serac Group, a UK property technology company. He brings hands-on experience in sourcing land, negotiating with owners and closing transactions across the United States and United Kingdom.",
     more: "At Crystal Estates, Oliver focuses on acquisitions, understanding markets and disciplined execution: finding properties with genuine character and making sure every step toward them is handled with care.",
   },
 ] as const;

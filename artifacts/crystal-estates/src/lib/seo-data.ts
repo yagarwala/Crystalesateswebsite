@@ -79,7 +79,7 @@ export const FAQ_ITEMS = [
   {
     question: "Who are the founders?",
     answer:
-      "Yuvraj Agarwala and Oliver Spina. Oliver was born and raised in Los Angeles and studies Real Estate Development at the University of Southern California. Yuvraj's background spans construction technology, real estate investment and his family's real estate business in India.",
+      "Yuvraj Agarwala and Oliver Spina. Born and raised in Los Angeles, Oliver studied Real Estate Development at the University of Southern California. He began in residential property with three years at St Arthur Homes in the United Kingdom, co-founded FST Property Group, a land acquisitions business working across Florida and Illinois, and later interned at Serac Group, a UK property technology company. He brings hands-on experience in sourcing land, negotiating with owners and closing transactions across the United States and United Kingdom. Yuvraj's background spans construction technology, real estate investment and his family's real estate business in India.",
   },
   {
     question: "What is the Affiliated Experience section?",
