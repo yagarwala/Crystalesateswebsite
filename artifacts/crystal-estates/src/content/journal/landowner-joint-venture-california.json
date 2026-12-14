@@ -1,0 +1,529 @@
+{
+  "title": "Share in Your Land's Upside: How a Landowner Joint Venture Works",
+  "titleTag": "Landowner Joint Venture: Share in Your Land's Upside",
+  "metaDescription": "A developer buys land because the project works. A joint venture lets you share in that upside. Time, money and risk, with a worked California example.",
+  "slug": "landowner-joint-venture-california",
+  "canonicalPath": "/journal/landowner-joint-venture-california/",
+  "datePublished": "2026-12-13",
+  "author": "Crystal Estates",
+  "subtitle": "A guide for California owners weighing a sale against a share in what the land becomes.",
+  "excerpt": "A developer buys land because the project is expected to work. A joint venture lets the owner share in that value instead of selling at today's price. Time, money and risk, side by side, with an illustrative example.",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "variant": "lead",
+      "text": "A developer buys land for one reason: the project is expected to work. The finished homes should sell for more than the land and the build cost together, and that difference is what the developer is really paying for."
+    },
+    {
+      "type": "paragraph",
+      "text": "So the owner's question is a fair one. If your land is about to create value, why not share in it? A joint venture lets you contribute the land to the project and take part in the result, instead of selling it at today's price."
+    },
+    {
+      "type": "paragraph",
+      "text": "Neither path is wrong. They simply trade three things differently, in this order of importance: time, money and risk."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "at-a-glance",
+      "text": "Time, money and risk at a glance"
+    },
+    {
+      "type": "table",
+      "variant": "glance",
+      "columns": [
+        "Priority",
+        "Outright sale",
+        "Joint venture"
+      ],
+      "rows": [
+        [
+          "Time: when you are paid",
+          "At closing",
+          "As homes sell, over about 4.5 years in our example"
+        ],
+        [
+          "Money: illustrative example",
+          "$4.0M",
+          "$5.62M in the base case"
+        ],
+        [
+          "Risk: what you carry",
+          "Nothing after closing. The price is certain.",
+          "Your result depends on the project. Consent rights, reporting and exit terms in the agreement protect you."
+        ]
+      ],
+      "caption": "Illustrative example for the same parcel. Not a forecast and not Crystal Estates terms. The numbers are worked through below."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-decision",
+      "text": "The decision in front of you"
+    },
+    {
+      "type": "paragraph",
+      "text": "A sale gives you a known sum, once, soon. A joint venture gives you a share of what the land becomes, later. The right choice turns on how much certainty you need, how long you can wait and how much you want to take part."
+    },
+    {
+      "type": "paragraph",
+      "text": "A joint venture tends to suit owners who do not need to sell this year and have advisors in place. A sale suits an owner who needs the proceeds soon, has debt to clear or wants no further involvement. A good developer will tell you which applies."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "what-it-is",
+      "text": "What a land joint venture is"
+    },
+    {
+      "type": "paragraph",
+      "text": "You and a developer form a single-purpose company, usually an LLC, to build and sell a project on your land. You contribute the land at an agreed value. The developer contributes the work and, usually, most of the cash: design, approvals, financing, construction and sales. As homes sell, debt is repaid, each partner's capital is returned and profit is divided by a formula in the operating agreement."
+    },
+    {
+      "type": "paragraph",
+      "text": "The agreed land value matters most. An appraisal usually reflects today's zoning and approvals, which can sit well below what the land is worth once approvals are in place, so many agreements revisit the number after entitlement.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "structures",
+      "text": "Four common structures"
+    },
+    {
+      "type": "table",
+      "columns": [
+        "Structure",
+        "You contribute",
+        "You are paid",
+        "You carry"
+      ],
+      "rows": [
+        [
+          "Land contribution for equity (LLC)",
+          "The land, at an agreed value",
+          "As homes sell, after debt and capital are repaid",
+          "Project risk: costs, prices, approvals and timing"
+        ],
+        [
+          "Revenue share or area share",
+          "The land, for a share of sales or of the finished homes or lots",
+          "As sales close",
+          "Sales price and timing; construction cost falls mainly on the developer"
+        ],
+        [
+          "Ground lease",
+          "Use of the land for a long term, typically 49 to 99 years; you keep title",
+          "Periodic rent, sometimes with a share of income",
+          "Lease terms and tenant performance"
+        ],
+        [
+          "Land sale with participation",
+          "The land, sold at a fixed price plus a later payment",
+          "Price at closing, participation later",
+          "The price is certain; the later payment is not"
+        ]
+      ],
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "This guide follows the first row. At Crystal Estates the starting points are an outright acquisition or a joint venture, and other structures are shaped together with the owner."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "timeline",
+      "text": "From first conversation to final distribution"
+    },
+    {
+      "type": "timeline",
+      "caption": "Illustrative timeline for a small for-sale project. Each site sets its own.",
+      "steps": [
+        {
+          "label": "First conversation",
+          "monthStart": 0,
+          "monthEnd": 1,
+          "months": "Months 0 to 1",
+          "text": "A private review of the property."
+        },
+        {
+          "label": "Terms and agreements",
+          "monthStart": 1,
+          "monthEnd": 4,
+          "months": "Months 1 to 4",
+          "text": "Value, profit share and consent rights are agreed in writing. Your attorney and CPA review."
+        },
+        {
+          "label": "Entitlement",
+          "monthStart": 4,
+          "monthEnd": 22,
+          "months": "Months 4 to 22",
+          "text": "Design, planning applications, environmental review and public hearings."
+        },
+        {
+          "label": "Site work and financing",
+          "monthStart": 22,
+          "monthEnd": 34,
+          "months": "Months 22 to 34",
+          "text": "Roads, utilities and grading; construction financing is arranged."
+        },
+        {
+          "label": "Construction",
+          "monthStart": 28,
+          "monthEnd": 46,
+          "months": "Months 28 to 46",
+          "text": "Homes are built, often in phases."
+        },
+        {
+          "label": "Sale or hold",
+          "monthStart": 40,
+          "monthEnd": 54,
+          "months": "Months 40 to 54",
+          "text": "Homes are sold as they are completed."
+        },
+        {
+          "label": "Distribution",
+          "monthStart": 40,
+          "monthEnd": 54,
+          "months": "Months 40 to 54",
+          "text": "Debt is repaid, capital is returned and profit is divided."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Early on you hold every option. At signing you move from owner to partner. After that you are kept informed, consulted on what the agreement reserves to you, and paid as homes close. Until the first closings, a joint venture typically pays nothing unless the agreement says otherwise."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "money",
+      "text": "How the money is split: a worked example"
+    },
+    {
+      "type": "paragraph",
+      "text": "One parcel, two paths. Ten acres, planned for 20 weekend homes at an average of $2,000,000. The land is valued at $4,000,000 either way. The developer funds every other cost. After capital is returned, you receive 20% of profit. All figures are illustrative."
+    },
+    {
+      "type": "stats",
+      "items": [
+        {
+          "value": "$4.0M",
+          "label": "Outright sale",
+          "note": "Paid at closing"
+        },
+        {
+          "value": "$5.62M",
+          "label": "Joint venture, base case",
+          "note": "$4.0M land value plus 20% of $8.1M profit, over 54 months"
+        },
+        {
+          "value": "$4.77M",
+          "label": "Sale proceeds reinvested",
+          "note": "$4.0M at an assumed 4% a year for 4.5 years"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "columns": [
+        "Project budget",
+        "Amount"
+      ],
+      "rows": [
+        [
+          "Revenue: 20 homes × $2,000,000",
+          "$40,000,000"
+        ],
+        [
+          "Land at agreed value",
+          "$4,000,000"
+        ],
+        [
+          "Entitlements and design",
+          "$1,500,000"
+        ],
+        [
+          "Site work and utilities: 20 lots × $150,000",
+          "$3,000,000"
+        ],
+        [
+          "Construction: 20 homes × $900,000",
+          "$18,000,000"
+        ],
+        [
+          "Sales and closing: 6% of revenue",
+          "$2,400,000"
+        ],
+        [
+          "Financing and other soft costs",
+          "$3,000,000"
+        ],
+        [
+          "Total cost",
+          "$31,900,000"
+        ],
+        [
+          "Project profit: $40,000,000 − $31,900,000",
+          "$8,100,000"
+        ]
+      ],
+      "caption": "You receive $4,000,000 + (20% × $8,100,000) = $5,620,000."
+    },
+    {
+      "type": "table",
+      "columns": [
+        "Case",
+        "Average price",
+        "Build cost per home",
+        "Project profit",
+        "You receive",
+        "Versus $4.0M sale",
+        "Versus sale at 4% ($4.77M)"
+      ],
+      "rows": [
+        [
+          "Base",
+          "$2,000,000",
+          "$900,000",
+          "$8,100,000",
+          "$5,620,000",
+          "+$1,620,000",
+          "+$850,000"
+        ],
+        [
+          "Lower",
+          "$1,700,000 (−15%)",
+          "$990,000 (+10%)",
+          "$660,000",
+          "$4,132,000",
+          "+$132,000",
+          "−$640,000"
+        ],
+        [
+          "Stress",
+          "$1,500,000 (−25%)",
+          "$990,000 (+10%)",
+          "−$3,100,000",
+          "$3,625,000",
+          "−$375,000",
+          "−$1,147,000"
+        ]
+      ],
+      "caption": "Before taxes, fees and property tax. In the stress case all capital shares the loss in proportion; lenders are repaid first in practice, so a real loss would likely be worse."
+    },
+    {
+      "type": "paragraph",
+      "text": "Read the rows together. In the base case the joint venture leads even after allowing for the time value of money. In the lower case a reinvested sale would have paid more. A joint venture earns its added complexity when the expected gain, after time and risk, justifies the wait."
+    },
+    {
+      "type": "paragraph",
+      "text": "The 20% share is a negotiated term chosen for the example. A pro-rata share of 12.5%, matching the land's part of total cost, would pay $1.02M of profit instead of $1.62M."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "trade-offs",
+      "text": "Benefits and trade-offs"
+    },
+    {
+      "type": "table",
+      "columns": [
+        "What a joint venture offers",
+        "What it asks of you"
+      ],
+      "rows": [
+        [
+          "A share of the value that approvals and construction create",
+          "Years, not months, before most proceeds arrive"
+        ],
+        [
+          "No need to fund construction in this structure",
+          "Execution risk: approvals, costs, financing and prices"
+        ],
+        [
+          "Written rights: consent, reporting and exit terms",
+          "Less liquidity while the land is committed to the project"
+        ],
+        [
+          "Possible deferral of tax on contribution",
+          "A partner to depend on, and more complex documents and tax"
+        ]
+      ],
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "title": "Ask your attorney and CPA",
+      "items": [
+        {
+          "label": "Prop 13",
+          "text": "Contributing land to an LLC is generally a change in ownership unless each owner's share of each property stays the same. Expect reappraisal and ask who bears the tax.",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "label": "721 and 1031",
+          "text": "Contribution to a partnership defers gain under Section 721, but cash paid back within two years can be treated as a sale. A 1031 exchange covers real property, not partnership interests, so the two are separate routes.",
+          "cite": [
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "label": "CEQA",
+          "text": "For private projects the lead agency has 180 days for a negative declaration and one year for an EIR from a complete application, each extendable once by 90 days. Hearings and revisions add time.",
+          "cite": [
+            8,
+            9
+          ]
+        }
+      ],
+      "note": "General points only. Your facts decide how they apply."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "questions",
+      "text": "Questions to ask any developer"
+    },
+    {
+      "type": "checklist",
+      "items": [
+        "How is the land valued going in, and does the number reset after entitlement?",
+        "What is the order of payment, and can I see the waterfall in a spreadsheet?",
+        "Which decisions need my written consent?",
+        "What happens if approvals are denied or delayed?",
+        "What happens if costs overrun? Am I asked for cash, or diluted?",
+        "Will my land secure the developer's loan?",
+        "What fees do the developer and its affiliates earn?",
+        "What are my exit rights?",
+        "What reports do I receive, and can I see the books?",
+        "Who pays the property tax after reappraisal?"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "where-to-start",
+      "text": "Where to start"
+    },
+    {
+      "type": "paragraph",
+      "text": "If you own land in California and are weighing a sale against a joint venture, we welcome a private conversation. It is confidential and carries no obligation. You set the pace, you are advised by your own professionals, and every arrangement is agreed in writing before anything proceeds."
+    },
+    {
+      "type": "paragraph",
+      "text": "Begin at /landowners/ or write to us through /contact/?purpose=land.",
+      "links": [
+        {
+          "text": "our landowners page",
+          "href": "/landowners/"
+        },
+        {
+          "text": "write to us",
+          "href": "/contact/?purpose=land"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "variant": "brand",
+      "text": "Exceptional Places. Effortless Living."
+    },
+    {
+      "type": "paragraph",
+      "variant": "disclaimer",
+      "text": "This article is general information, not legal or tax advice. The example is illustrative."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "faq",
+      "text": "Frequently asked questions"
+    },
+    {
+      "type": "faq",
+      "items": [
+        {
+          "question": "What is a landowner joint venture?",
+          "answer": "A landowner and a developer form a company, usually an LLC, to build and sell a project on the owner's land. The owner contributes the land at an agreed value, the developer supplies the work and most of the cash, and profit is divided by a formula in the operating agreement."
+        },
+        {
+          "question": "Is contributing land to a joint venture a taxable sale?",
+          "answer": "Under Section 721, no gain or loss is recognized when property is contributed to a partnership for an interest in it. Cash paid back within two years can be presumed a sale under the disguised-sale rules. Confirm the treatment with a CPA."
+        },
+        {
+          "question": "Does putting land into an LLC trigger a property tax reassessment in California?",
+          "answer": "Often. The State Board of Equalization treats a transfer of real property to an LLC as a change in ownership, except where each owner's proportional interest in each property stays the same. When a landowner and a developer bring different assets, that exception generally does not apply. Confirm with an attorney."
+        },
+        {
+          "question": "Can I use a 1031 exchange to put land into a joint venture?",
+          "answer": "Section 1031 applies to exchanges of real property for like-kind real property. Interests in a partnership are not real property for this purpose, so a contribution to an LLC and a 1031 exchange are separate routes to tax deferral. Ask your CPA which fits."
+        },
+        {
+          "question": "How long does a land joint venture take?",
+          "answer": "It depends mainly on entitlement. The worked example assumes 54 months from first conversation to final distribution. California limits the environmental document on a private project to 180 days or one year once the application is complete, but hearings and revisions add time."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "label": "Lorincz Law: Real Estate Joint Ventures, So You Have the Land and You Want to Stay in the Deal",
+      "url": "https://lorinczlaw.com/insights/real-estate-joint-ventures-land-contributions.html"
+    },
+    {
+      "id": 2,
+      "label": "BKREA: Hybrid Ground Lease vs. Joint Venture with a Developer",
+      "url": "https://bkrea.com/the-bkrea-market-intelligence/hybrid-ground-lease-vs-joint-venture-with-a-developer"
+    },
+    {
+      "id": 3,
+      "label": "California State Board of Equalization: Property Tax Rule 462.180, Change in Ownership, Legal Entities",
+      "url": "https://www.boe.ca.gov/proptaxes/pdf/rules/rule462_180.pdf"
+    },
+    {
+      "id": 4,
+      "label": "26 U.S.C. section 721, Nonrecognition of gain or loss on contribution",
+      "url": "https://www.law.cornell.edu/uscode/text/26/721"
+    },
+    {
+      "id": 5,
+      "label": "26 CFR 1.707-3, Disguised sales of property to partnership",
+      "url": "https://www.ecfr.gov/current/title-26/section-1.707-3"
+    },
+    {
+      "id": 6,
+      "label": "26 U.S.C. section 1031, Exchange of real property held for productive use or investment",
+      "url": "https://www.law.cornell.edu/uscode/text/26/1031"
+    },
+    {
+      "id": 7,
+      "label": "26 CFR 1.1031(a)-3, Definition of real property",
+      "url": "https://www.ecfr.gov/current/title-26/section-1.1031(a)-3"
+    },
+    {
+      "id": 8,
+      "label": "14 CCR 15107, Completion of negative declaration for certain private projects",
+      "url": "https://www.law.cornell.edu/regulations/california/14-CCR-15107"
+    },
+    {
+      "id": 9,
+      "label": "14 CCR 15108, Completion and certification of EIR",
+      "url": "https://www.law.cornell.edu/regulations/california/14-CCR-15108"
+    }
+  ]
+}

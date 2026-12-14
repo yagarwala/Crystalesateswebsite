@@ -23,6 +23,8 @@ import {
   DivineSerenityPage,
   SummersPage,
 } from "@/pages/experience/project";
+import JournalIndex from "@/pages/journal";
+import LandownerJointVentureArticle from "@/pages/journal/landowner-joint-venture";
 import NotFound from "@/pages/not-found";
 import { Route, Switch, Router as WouterRouter } from "wouter";
 
@@ -42,6 +44,8 @@ function Router() {
           <Route path="/landowners" component={Landowners} />
           <Route path="/founders" component={Founders} />
           <Route path="/faq" component={Faq} />
+          <Route path="/journal" component={JournalIndex} />
+          <Route path="/journal/landowner-joint-venture-california" component={LandownerJointVentureArticle} />
           <Route path="/privacy" component={Privacy} />
           <Route path="/private-access" component={PrivateAccess} />
           <Route path="/contact" component={Contact} />

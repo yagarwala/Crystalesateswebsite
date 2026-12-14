@@ -80,6 +80,7 @@ export const NAV_GROUPS = [
 ] as const;
 
 export const EXPERIENCE_NAV = { href: "/experience/", label: "Affiliated Experience" } as const;
+export const JOURNAL_NAV = { href: "/journal/", label: "Journal" } as const;
 export const NAV = [{ href: "/contact/", label: "Contact" }] as const;
 export const PRIVATE_ACCESS_LINK = { href: "/private-access/", label: "Private Access" } as const;
 export const FOOTER_NAV = [
@@ -87,6 +88,7 @@ export const FOOTER_NAV = [
   { href: "/approach/", label: "Our Approach" },
   { href: "/founders/", label: "Founders" },
   { href: EXPERIENCE_NAV.href, label: EXPERIENCE_NAV.label },
+  { href: JOURNAL_NAV.href, label: JOURNAL_NAV.label },
   { href: PARTNER_OVERVIEW.href, label: PARTNER_OVERVIEW.name },
   { href: "/landowners/", label: "Landowners" },
   { href: "/partners/brokers/", label: "Brokers" },
