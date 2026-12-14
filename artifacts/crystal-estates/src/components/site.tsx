@@ -6,7 +6,6 @@ import {
   COMPANY_LINKEDIN,
   CONTACT_EMAIL,
   EXPERIENCE_NAV,
-  JOURNAL_NAV,
   FOOTER_NAV,
   NAV,
   NAV_GROUPS,
@@ -215,7 +214,6 @@ function Header() {
   const mobileMenuItems = [
     { kind: "group" as const, group: NAV_GROUPS[0] },
     { kind: "link" as const, link: EXPERIENCE_NAV },
-    { kind: "link" as const, link: JOURNAL_NAV },
     { kind: "group" as const, group: NAV_GROUPS[1] },
     ...NAV.map((link) => ({ kind: "link" as const, link })),
     { kind: "link" as const, link: PRIVATE_ACCESS_LINK },
@@ -226,9 +224,8 @@ function Header() {
     if (query) return currentPath === path.replace(/\/+$/, "") && location.includes(query);
     return normalizedPath === path.replace(/\/+$/, "");
   };
-  const aboutActive = ["/about", "/approach", "/founders"].includes(normalizedPath);
+  const aboutActive = ["/about", "/approach", "/founders", "/journal"].includes(normalizedPath) || normalizedPath.startsWith("/journal/");
   const experienceActive = normalizedPath === "/experience" || normalizedPath.startsWith("/experience/");
-  const journalActive = normalizedPath === "/journal" || normalizedPath.startsWith("/journal/");
   const partnerActive =
     normalizedPath === PARTNER_OVERVIEW.href.replace(/\/+$/, "") ||
     normalizedPath === PRIVATE_ACCESS_LINK.href.replace(/\/+$/, "") ||
@@ -329,7 +326,6 @@ function Header() {
               </div>
             </div>
               {group.id === "about" && (
-                <>
                 <Link
                   href={EXPERIENCE_NAV.href}
                   data-testid="link-nav-experience"
@@ -340,17 +336,6 @@ function Header() {
                 >
                   {EXPERIENCE_NAV.label}
                 </Link>
-                <Link
-                  href={JOURNAL_NAV.href}
-                  data-testid="link-nav-journal"
-                  aria-current={journalActive ? "page" : undefined}
-                  className={`link-quiet whitespace-nowrap pb-0.5 text-[0.78rem] tracking-[0.01em] hover:text-ivory xl:text-[0.84rem] xl:tracking-[0.02em] ${
-                    journalActive ? "!bg-[length:100%_1px] text-ivory" : "text-ivory"
-                  }`}
-                >
-                  {JOURNAL_NAV.label}
-                </Link>
-                </>
               )}
             </div>
             );

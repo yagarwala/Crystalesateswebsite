@@ -55,6 +55,8 @@ export const FOUNDERS = [
 
 export type Founder = (typeof FOUNDERS)[number];
 
+export const JOURNAL_NAV = { href: "/journal/", label: "Journal" } as const;
+
 export const NAV_GROUPS = [
   {
     id: "about",
@@ -63,6 +65,7 @@ export const NAV_GROUPS = [
       { href: "/about/", label: "About Crystal Estates" },
       { href: "/approach/", label: "Our Approach" },
       { href: "/founders/", label: "Founders" },
+      { href: JOURNAL_NAV.href, label: JOURNAL_NAV.label },
     ],
   },
   {
@@ -80,7 +83,6 @@ export const NAV_GROUPS = [
 ] as const;
 
 export const EXPERIENCE_NAV = { href: "/experience/", label: "Affiliated Experience" } as const;
-export const JOURNAL_NAV = { href: "/journal/", label: "Journal" } as const;
 export const NAV = [{ href: "/contact/", label: "Contact" }] as const;
 export const PRIVATE_ACCESS_LINK = { href: "/private-access/", label: "Private Access" } as const;
 export const FOOTER_NAV = [
