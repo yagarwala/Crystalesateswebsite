@@ -1,8 +1,11 @@
+import { JOURNAL_ARTICLES } from "../content/journal";
 import {
   getPartnerGroup,
   PARTNER_GROUPS,
   PARTNER_OVERVIEW,
 } from "./site-data";
+
+const LANDOWNER_ARTICLE = JOURNAL_ARTICLES.find((article) => article.slug === "landowner-joint-venture-california");
 
 export const SITE_ORIGIN = "https://crystalestates.us";
 export const ORGANIZATION_ID = `${SITE_ORIGIN}/#organization`;
@@ -117,6 +120,8 @@ export type SeoPageKey =
   | "experience-divine"
   | "experience-clancy"
   | "experience-land"
+  | "journal"
+  | "journal-landowner"
   | "not-found";
 
 type SeoPage = {
@@ -299,6 +304,19 @@ export const SEO_PAGES: Record<SeoPageKey, SeoPage> = {
     breadcrumb: "Privacy",
     robots: "noindex, follow",
   },
+  journal: {
+    path: "/journal/",
+    title: "Journal · Crystal Estates",
+    description: "Essays from Crystal Estates for California landowners and partners.",
+    breadcrumb: "Journal",
+  },
+  "journal-landowner": {
+    path: "/journal/landowner-joint-venture-california/",
+    title: LANDOWNER_ARTICLE?.titleTag ?? "Journal · Crystal Estates",
+    description: LANDOWNER_ARTICLE?.metaDescription ?? "",
+    breadcrumb: LANDOWNER_ARTICLE?.title ?? "Journal",
+    breadcrumbParent: { name: "Journal", path: "/journal/" },
+  },
   "not-found": {
     path: null,
     title: "Page Not Found · Crystal Estates",
@@ -328,6 +346,8 @@ const ROUTE_TO_PAGE: Record<string, SeoPageKey> = {
   "/experience/divine-serenity": "experience-divine",
   "/experience/clancy-global": "experience-clancy",
   "/experience/land-transactions": "experience-land",
+  "/journal": "journal",
+  "/journal/landowner-joint-venture-california": "journal-landowner",
   "/404": "not-found",
 };
 
@@ -456,6 +476,28 @@ export function structuredData(page: SeoPageKey) {
         item: `${SITE_ORIGIN}${crumb.path}`,
       })),
     });
+  }
+
+  if (page === "journal-landowner" && pageUrl && LANDOWNER_ARTICLE) {
+    graph.push({
+      "@type": "Article",
+      headline: LANDOWNER_ARTICLE.title,
+      datePublished: LANDOWNER_ARTICLE.datePublished,
+      author: { "@type": "Organization", name: "Crystal Estates", "@id": ORGANIZATION_ID },
+      publisher: { "@id": ORGANIZATION_ID },
+      mainEntityOfPage: pageUrl,
+    });
+    const faq = LANDOWNER_ARTICLE.blocks.find((block) => block.type === "faq");
+    if (faq && faq.type === "faq") {
+      graph.push({
+        "@type": "FAQPage",
+        mainEntity: faq.items.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: { "@type": "Answer", text: item.answer },
+        })),
+      });
+    }
   }
 
   if (page === "faq") {

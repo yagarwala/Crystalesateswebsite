@@ -20,6 +20,8 @@ const routes = [
   ["/private-access/", "private-access/index.html"],
   ["/contact/", "contact/index.html"],
   ["/faq/", "faq/index.html"],
+  ["/journal/", "journal/index.html"],
+  ["/journal/landowner-joint-venture-california/", "journal/landowner-joint-venture-california/index.html"],
   ["/privacy/", "privacy/index.html"],
   ["/experience/", "experience/index.html"],
   ["/experience/crystal-manor/", "experience/crystal-manor/index.html"],
